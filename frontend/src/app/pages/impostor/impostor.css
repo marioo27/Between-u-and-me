@@ -23,6 +23,7 @@
 
 .game__bar {
   position: relative;
+  z-index: 40;
   flex-shrink: 0;
   height: 3.5rem;
   border-bottom: var(--rule-bar) solid var(--color-ink);

@@ -16,6 +16,8 @@
 }
 
 .room__bar {
+  position: relative;
+  z-index: 40;
   height: 3.5rem;
   border-bottom: var(--rule-bar) solid var(--color-ink);
   background: transparent;

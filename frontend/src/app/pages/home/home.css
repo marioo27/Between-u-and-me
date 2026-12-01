@@ -15,10 +15,9 @@
   z-index: 1;
 }
 
-/* Must beat `.home > :not(.atmosphere)` specificity so the menu panel
-   paints above the hero (dropdown overlaps the video). */
+/* Must beat `.home > :not(.atmosphere)` so the ☰ panel paints above the page. */
 .home > .masthead {
-  z-index: 20;
+  z-index: 40;
 }
 
 .masthead {

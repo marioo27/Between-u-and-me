@@ -6,12 +6,19 @@
   z-index: 1000;
 }
 
+/* While open, stay above every in-page layer (headers already elevated). */
+:host(.site-menu-host--open) {
+  z-index: 5000;
+}
+
 .site-menu {
   position: relative;
   z-index: 2;
 }
 
 .site-menu__trigger {
+  position: relative;
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 2.5rem;
@@ -44,7 +51,7 @@
   position: absolute;
   top: calc(100% + 0.4rem);
   right: 0;
-  z-index: 3;
+  z-index: 4;
   width: min(18.5rem, calc(100vw - 1.5rem));
   max-height: min(70dvh, 28rem);
   overflow: auto;
@@ -120,6 +127,7 @@
   color: var(--color-muted);
 }
 
+/* Full-screen hit target under the panel; closes on outside tap. */
 .site-menu__backdrop {
   position: fixed;
   inset: 0;

@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  HostBinding,
   HostListener,
   inject,
   signal,
@@ -21,6 +22,11 @@ export class SiteMenu {
   protected readonly open = signal(false);
   protected readonly locale = this.i18n.locale;
   protected readonly t = this.i18n.t;
+
+  @HostBinding('class.site-menu-host--open')
+  protected get hostOpen(): boolean {
+    return this.open();
+  }
 
   protected toggle(): void {
     this.open.update((v) => !v);

@@ -33,13 +33,11 @@ Language (ES ↔ EN) lives in the **settings menu (☰)** in the header. Each ga
 
 ### Screenshots (examples)
 
+Settings menu (☰) is shown once in the [Español](#capturas-ejemplos) screenshots — same panel for both languages.
+
 #### Home
 
 ![Home](docs/screenshots/home-en.png)
-
-#### Settings menu (language + shortcuts)
-
-![Settings menu](docs/screenshots/menu-en.png)
 
 #### Never Have I Ever
 
@@ -49,6 +47,14 @@ Language (ES ↔ EN) lives in the **settings menu (☰)** in the header. Each ga
 
 ![Impostor — setup](docs/screenshots/impostor-setup-en.png)
 
+#### Impostor — civilian (secret word)
+
+![Impostor — civilian](docs/screenshots/impostor-civilian-en.png)
+
+#### Impostor — impostor (role + hint)
+
+![Impostor — impostor](docs/screenshots/impostor-impostor-en.png)
+
 #### Who Am I — setup
 
 ![Who Am I — setup](docs/screenshots/whoami-setup-en.png)
@@ -56,6 +62,10 @@ Language (ES ↔ EN) lives in the **settings menu (☰)** in the header. Each ga
 #### Who Am I — memorize / play (hold to reveal)
 
 ![Who Am I — play](docs/screenshots/whoami-play-en.png)
+
+#### Who Am I — players with character portraits
+
+![Who Am I — portraits](docs/screenshots/whoami-portraits-en.png)
 
 #### Room — create or join
 
@@ -224,7 +234,7 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego 
 
 ![Portada](docs/screenshots/home-es.png)
 
-#### Menú de ajustes (idioma + atajos)
+#### Menú ☰ (idioma + atajos; una sola captura para ES/EN)
 
 ![Menú](docs/screenshots/menu-es.png)
 
@@ -236,6 +246,14 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego 
 
 ![Impostor — setup](docs/screenshots/impostor-setup-es.png)
 
+#### Impostor — civil (palabra secreta)
+
+![Impostor — civil](docs/screenshots/impostor-civilian-es.png)
+
+#### Impostor — impostor (rol + pista)
+
+![Impostor — impostor](docs/screenshots/impostor-impostor-es.png)
+
 #### Quién soy — setup
 
 ![Quién soy — setup](docs/screenshots/whoami-setup-es.png)
@@ -243,6 +261,10 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego 
 #### Quién soy — memorizar / jugar (mantener pulsado)
 
 ![Quién soy — partida](docs/screenshots/whoami-play-es.png)
+
+#### Quién soy — jugadores con fotos de personaje
+
+![Quién soy — retratos](docs/screenshots/whoami-portraits-es.png)
 
 #### Sala — crear o unirse
 

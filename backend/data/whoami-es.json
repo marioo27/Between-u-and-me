@@ -2710,14 +2710,16 @@
     "wiki": "Remy_(Ratatouille)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/remy-ratatouille.jpg"
   },
   {
     "name": "Carl Fredricksen",
     "wiki": "Carl_Fredricksen",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/carl-fredricksen.jpg"
   },
   {
     "name": "Dug (Up)",
@@ -2731,21 +2733,24 @@
     "wiki": "Mr._Incredible",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/mr-incredible.jpg"
   },
   {
     "name": "Elastigirl",
     "wiki": "Elastigirl",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/elastigirl.jpg"
   },
   {
     "name": "Síndrome",
     "wiki": "Syndrome_(The_Incredibles)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/syndrome.jpg"
   },
   {
     "name": "Miguel (Coco)",
@@ -2766,14 +2771,16 @@
     "wiki": "Ernesto_de_la_Cruz",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/ernesto-de-la-cruz.jpg"
   },
   {
     "name": "Bella",
     "wiki": "Belle_(Disney_character)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/belle.jpg"
   },
   {
     "name": "Bestia",
@@ -2787,70 +2794,80 @@
     "wiki": "Gaston_(Beauty_and_the_Beast)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/gaston.jpg"
   },
   {
     "name": "Lumière",
     "wiki": "Lumiere_(Beauty_and_the_Beast)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/lumiere.jpg"
   },
   {
     "name": "Ariel",
     "wiki": "Ariel_(The_Little_Mermaid)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/ariel.jpg"
   },
   {
     "name": "Sebastián (La sirenita)",
     "wiki": "Sebastian_(The_Little_Mermaid)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/sebastian-the-little-mermaid.jpg"
   },
   {
     "name": "Flounder",
     "wiki": "Flounder_(The_Little_Mermaid)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/flounder.jpg"
   },
   {
     "name": "Peter Pan",
     "wiki": "Peter_Pan_(Disney_character)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/peter-pan.jpg"
   },
   {
     "name": "Capitán Garfio",
     "wiki": "Captain_Hook",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/captain-hook.jpg"
   },
   {
     "name": "Hades (Hércules)",
     "wiki": "Hades_(Disney)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/hades-hercules.jpg"
   },
   {
     "name": "Hércules",
     "wiki": "Hercules_(Disney_character)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/hercules.jpg"
   },
   {
     "name": "Megara",
     "wiki": "Megara_(Disney)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/megara.jpg"
   },
   {
     "name": "Quasimodo",
@@ -2864,7 +2881,8 @@
     "wiki": "Judge_Claude_Frollo",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/frollo.jpg"
   },
   {
     "name": "Jack Skellington",
@@ -2878,21 +2896,24 @@
     "wiki": "Sally_(The_Nightmare_Before_Christmas)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/sally.jpg"
   },
   {
     "name": "Mérida",
     "wiki": "Merida_(Brave)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/merida.jpg"
   },
   {
     "name": "Flynn Rider",
     "wiki": "Flynn_Rider",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/flynn-rider.jpg"
   },
   {
     "name": "Pinocho",
@@ -2900,42 +2921,48 @@
     "tags": [
       "disney",
       "books"
-    ]
+    ],
+    "image": "/portraits/pinocchio.jpg"
   },
   {
     "name": "Pepito Grillo",
     "wiki": "Jiminy_Cricket",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/jiminy-cricket.jpg"
   },
   {
     "name": "Dumbo",
     "wiki": "Dumbo",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/dumbo.jpg"
   },
   {
     "name": "Bambi",
     "wiki": "Bambi",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/bambi.jpg"
   },
   {
     "name": "Tambor (Bambi)",
     "wiki": "Thumper_(Bambi)",
     "tags": [
       "disney"
-    ]
+    ],
+    "image": "/portraits/thumper.jpg"
   },
   {
     "name": "Po (Kung Fu Panda)",
     "wiki": "Po_(Kung_Fu_Panda)",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/po-kung-fu-panda.jpg"
   },
   {
     "name": "Maestro Shifu",
@@ -2956,14 +2983,16 @@
     "wiki": "Hiccup_Horrendous_Haddock_III",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/hiccup.jpg"
   },
   {
     "name": "Gru",
     "wiki": "Gru_(Despicable_Me)",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/gru.jpg"
   },
   {
     "name": "Minion",
@@ -2998,7 +3027,8 @@
     "wiki": "Scrat",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/scrat.jpg"
   },
   {
     "name": "Manny (Ice Age)",
@@ -3013,7 +3043,8 @@
     "tags": [
       "movies",
       "books"
-    ]
+    ],
+    "image": "/portraits/willy-wonka.jpg"
   },
   {
     "name": "Mary Poppins",
