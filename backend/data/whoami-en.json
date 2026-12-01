@@ -3060,7 +3060,8 @@
     "tags": [
       "movies",
       "books"
-    ]
+    ],
+    "image": "/portraits/matilda.jpg"
   },
   {
     "name": "Coraline",
@@ -3068,35 +3069,40 @@
     "tags": [
       "movies",
       "books"
-    ]
+    ],
+    "image": "/portraits/coraline.jpg"
   },
   {
     "name": "Edward Scissorhands",
     "wiki": "Edward_Scissorhands_(character)",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/edward-scissorhands.jpg"
   },
   {
     "name": "Neo",
     "wiki": "Neo_(The_Matrix)",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/neo.jpg"
   },
   {
     "name": "Morpheus",
     "wiki": "Morpheus_(The_Matrix)",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/morpheus.jpg"
   },
   {
     "name": "Trinity",
     "wiki": "Trinity_(The_Matrix)",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/trinity.jpg"
   },
   {
     "name": "Rocky Balboa",
