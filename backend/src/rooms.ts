@@ -8,7 +8,12 @@ import {
   impostorSecretsFor,
   startImpostorRound,
 } from './games/impostor.js';
-import { startWhoAmI, whoamiStartPlay, whoamiVisibleFor } from './games/whoami.js';
+import {
+  startWhoAmI,
+  whoamiRerollCharacter,
+  whoamiStartPlay,
+  whoamiVisibleFor,
+} from './games/whoami.js';
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ROOM_TTL_MS = 1000 * 60 * 60 * 3;
@@ -270,6 +275,7 @@ export function gameAction(
       impostorReveal(room);
     } else if (action === 'finishClaim') {
       if (!isHostSocket(room, socketId)) throw new Error('Only host continues');
+      assertAllSeatsClaimed(room);
       room.phase = 'playing';
       if (room.impostor) room.impostor.public.phase = 'reveal';
     }
@@ -279,9 +285,25 @@ export function gameAction(
   if (room.game === 'whoami') {
     if (action === 'finishClaim' || action === 'startPlay') {
       if (!isHostSocket(room, socketId)) throw new Error('Only host continues');
+      assertAllSeatsClaimed(room);
       whoamiStartPlay(room);
+    } else if (action === 'rerollCharacter') {
+      if (!isHostSocket(room, socketId)) throw new Error('Only host can reroll');
+      const seatId = String(data?.seatId ?? '');
+      if (!seatId) throw new Error('Missing seat');
+      whoamiRerollCharacter(room, seatId);
     }
-    void data;
+  }
+}
+
+/** Every seat must be claimed before leaving the claim phase. */
+function assertAllSeatsClaimed(room: Room): void {
+  const claimed = new Set<string>();
+  for (const seats of room.claims.values()) {
+    for (const id of seats) claimed.add(id);
+  }
+  if (!room.seats.every((s) => claimed.has(s.id))) {
+    throw new Error('All seats must be claimed');
   }
 }
 

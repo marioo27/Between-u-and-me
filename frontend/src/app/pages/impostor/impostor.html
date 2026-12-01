@@ -203,16 +203,21 @@
           [class.flip-card--impostor]="holding() && player.isImpostor && !round()?.discreet"
           [class.flip-card--civilian]="holding() && !player.isImpostor && !round()?.discreet"
           [class.flip-card--discreet]="!!round()?.discreet"
+          [attr.aria-label]="
+            holding()
+              ? null
+              : (player.name.length ? player.name : '·') + '. ' + t().impostorHold
+          "
           (pointerdown)="holdStart($event)"
           (pointerup)="holdEnd()"
           (pointerleave)="holdEnd()"
           (pointercancel)="holdEnd()"
         >
-          <span class="flip-card__face flip-card__face--back">
+          <span class="flip-card__face flip-card__face--back" [attr.aria-hidden]="holding() ? true : null">
             <span class="flip-card__name">{{ player.name.length ? player.name : '·' }}</span>
             <span class="flip-card__hold">{{ t().impostorHold }}</span>
           </span>
-          <span class="flip-card__face flip-card__face--front">
+          <span class="flip-card__face flip-card__face--front" [attr.aria-hidden]="holding() ? null : true">
             @if (player.isImpostor) {
               <span class="flip-card__role flip-card__role--impostor">{{ t().impostorRoleImpostor }}</span>
               @if (player.revealHintMode === 'category') {

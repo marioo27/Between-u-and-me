@@ -103,7 +103,16 @@ export class RoomShell implements OnInit, OnDestroy {
       name: this.seatName()(id),
       character: typeof character === 'string' ? character : character.name,
       wiki: typeof character === 'string' ? undefined : character.wiki,
+      image: typeof character === 'string' ? undefined : character.image,
     }));
+  });
+
+  /** True when every lobby seat appears in some device's saved claims. */
+  protected readonly allSeatsClaimed = computed(() => {
+    const st = this.state();
+    if (!st || st.seats.length === 0) return false;
+    const claimed = new Set(Object.values(st.claims).flat());
+    return st.seats.every((s) => claimed.has(s.id));
   });
 
   protected readonly whoamiPortraitSize = computed<PortraitSize>(() => {
@@ -286,6 +295,7 @@ export class RoomShell implements OnInit, OnDestroy {
   }
 
   protected async finishClaim(): Promise<void> {
+    if (!this.allSeatsClaimed()) return;
     await this.rooms.action('finishClaim');
     this.hasRevealed.set(false);
   }
@@ -310,6 +320,18 @@ export class RoomShell implements OnInit, OnDestroy {
 
   protected async revealImpostors(): Promise<void> {
     await this.rooms.action('revealImpostors');
+  }
+
+  protected canRerollWhoami(seatId: string): boolean {
+    const whoami = this.state()?.whoami;
+    if (!whoami) return false;
+    if (whoami.phase !== 'play') return true;
+    return !(whoami.rerollsUsed ?? []).includes(seatId);
+  }
+
+  protected async rerollWhoami(seatId: string): Promise<void> {
+    if (!this.canRerollWhoami(seatId)) return;
+    await this.rooms.action('rerollCharacter', { seatId });
   }
 
   protected holdStart(event: Event): void {

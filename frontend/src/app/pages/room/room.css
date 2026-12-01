@@ -314,6 +314,36 @@
   font-size: clamp(1.4rem, 5vw, 2rem);
 }
 
+.whoami__reroll {
+  margin-top: 0.15rem;
+  padding: 0.25rem 0.55rem;
+  border: 1.5px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  font: 700 var(--text-xs, 0.7rem) / 1.1 var(--font-outlier);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.whoami__reroll:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.whoami__reroll-mine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block: var(--space-sm) 0;
+}
+
+.whoami__reroll--mine {
+  padding: 0.4rem 0.7rem;
+}
+
 .chip {
   min-height: 2.75rem;
   padding: 0.65rem 0.9rem;

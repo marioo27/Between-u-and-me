@@ -69,16 +69,17 @@
         type="button"
         class="flip-card"
         [class.flip-card--open]="holding()"
+        [attr.aria-label]="holding() ? null : mem.viewer + '. ' + t().whoamiHold"
         (pointerdown)="holdStart($event)"
         (pointerup)="holdEnd()"
         (pointerleave)="holdEnd()"
         (pointercancel)="holdEnd()"
       >
-        <span class="flip-card__face flip-card__face--back">
+        <span class="flip-card__face flip-card__face--back" [attr.aria-hidden]="holding() ? true : null">
           <span class="flip-card__name">{{ mem.viewer }}</span>
           <span class="flip-card__hold">{{ t().whoamiHold }}</span>
         </span>
-        <span class="flip-card__face flip-card__face--front">
+        <span class="flip-card__face flip-card__face--front" [attr.aria-hidden]="holding() ? null : true">
           <ul class="whoami__seen" [attr.data-count]="mem.others.length">
             @for (o of mem.others; track o.name) {
               <li class="whoami__seen-item">
@@ -86,6 +87,7 @@
                 <app-whoami-portrait
                   [name]="o.character"
                   [wiki]="o.wiki"
+                  [image]="o.image"
                   [size]="portraitSize()"
                 />
               </li>
@@ -93,7 +95,14 @@
           </ul>
         </span>
       </button>
-      <button type="button" class="die" (click)="nextMemorize()">{{ t().whoamiNext }}</button>
+      <button
+        type="button"
+        class="die"
+        [disabled]="!hasRevealed()"
+        (click)="nextMemorize()"
+      >
+        {{ t().whoamiNext }}
+      </button>
     }
 
     @if (phase() === 'play') {

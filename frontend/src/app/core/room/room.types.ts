@@ -53,6 +53,8 @@ export interface PublicRoomState {
   whoami?: {
     phase: 'memorize' | 'play';
     memorizeIndex: number;
-    visibleCharacters?: Record<string, { name: string; wiki?: string }>;
+    /** Seat ids that already used their play-phase character reroll. */
+    rerollsUsed?: string[];
+    visibleCharacters?: Record<string, { name: string; wiki?: string; image?: string }>;
   };
 }

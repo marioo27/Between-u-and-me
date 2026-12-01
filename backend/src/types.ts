@@ -49,11 +49,15 @@ export interface ImpostorPublicState {
 export interface WhoamiCharacter {
   name: string;
   wiki?: string;
+  /** Bundled portrait path (e.g. /portraits/batman.jpg) or absolute URL. */
+  image?: string;
 }
 
 export interface WhoAmIPublicState {
   phase: 'memorize' | 'play';
   memorizeIndex: number;
+  /** Seat ids that already used their play-phase character reroll. */
+  rerollsUsed: string[];
 }
 
 export interface Room {
@@ -85,6 +89,8 @@ export interface Room {
   whoami?: {
     locale: 'es' | 'en';
     characters: Map<string, WhoamiCharacter>;
+    /** Seat ids that already used a play-phase reroll. */
+    rerollsUsed: Set<string>;
     public: WhoAmIPublicState;
   };
 }

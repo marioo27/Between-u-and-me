@@ -3,6 +3,8 @@ import { Injectable, signal } from '@angular/core';
 export type WhoamiCharacter = {
   name: string;
   wiki?: string;
+  /** Bundled `/portraits/...` or absolute Wikimedia URL; preferred over live wiki. */
+  image?: string;
   tags?: string[];
 };
 
@@ -21,6 +23,15 @@ export class WhoamiPortraitService {
 
   /** Reactive map wiki → image URL (or empty string if missing). */
   readonly urls = signal<Record<string, string>>({});
+
+  /**
+   * Prefer curated `image`, then cached/live Wikipedia thumb for `wiki`.
+   */
+  srcFor(image: string | undefined | null, wiki: string | undefined | null): string {
+    const baked = (image ?? '').trim();
+    if (baked) return baked;
+    return this.urlFor(wiki);
+  }
 
   resolve(wiki: string | undefined | null): void {
     const key = (wiki ?? '').trim();
@@ -63,15 +74,12 @@ export class WhoamiPortraitService {
 
     const original = data.originalimage?.source;
     const thumb = data.thumbnail?.source;
-    // Prefer a larger derived thumb when Commons serves thumbnail URLs.
     const upgraded = this.upgradeThumbSize(thumb) ?? this.upgradeThumbSize(original);
     return upgraded ?? original ?? thumb ?? null;
   }
 
-  /** Bump Wikipedia/Commons thumb width when the URL supports `/thumb/` sizing. */
   private upgradeThumbSize(url: string | undefined): string | null {
     if (!url) return null;
-    // e.g. .../thumb/a/ab/File.jpg/220px-File.jpg → 640px
     const bumped = url.replace(/\/(\d{2,4})px-/i, '/640px-');
     return bumped !== url ? bumped : url;
   }

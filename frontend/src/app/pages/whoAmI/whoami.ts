@@ -61,6 +61,7 @@ export class WhoAmI {
   protected readonly characters = signal<Record<string, WhoamiCharacter>>({});
   protected readonly memorizeIndex = signal(0);
   protected readonly holding = signal(false);
+  protected readonly hasRevealed = signal(false);
   protected readonly showHowTo = signal(false);
   protected readonly cancelConfirm = signal<CancelConfirm>('idle');
 
@@ -81,6 +82,7 @@ export class WhoAmI {
           name: p.name,
           character: ch?.name ?? '·',
           wiki: ch?.wiki,
+          image: ch?.image,
         };
       });
     return { viewer: viewer.name, others };
@@ -130,21 +132,26 @@ export class WhoAmI {
     });
     this.characters.set(chars);
     this.memorizeIndex.set(0);
+    this.holding.set(false);
+    this.hasRevealed.set(false);
     this.phase.set('memorize');
   }
 
   protected nextMemorize(): void {
+    if (!this.hasRevealed()) return;
     if (this.memorizeIndex() >= this.players().length - 1) {
       this.phase.set('play');
       return;
     }
     this.holding.set(false);
+    this.hasRevealed.set(false);
     this.memorizeIndex.update((i) => i + 1);
   }
 
   protected holdStart(event: Event): void {
     event.preventDefault();
     this.holding.set(true);
+    this.hasRevealed.set(true);
   }
 
   protected holdEnd(): void {

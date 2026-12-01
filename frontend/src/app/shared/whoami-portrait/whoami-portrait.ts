@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { WhoamiPortraitService } from '../../core/whoami/whoami-portrait';
 
 export type PortraitSize = 'lg' | 'md' | 'sm';
@@ -18,13 +18,36 @@ export class WhoamiPortrait {
 
   readonly name = input.required<string>();
   readonly wiki = input<string | undefined>('');
+  readonly image = input<string | undefined>('');
   readonly size = input<PortraitSize>('md');
 
-  protected readonly src = computed(() => this.portraits.urlFor(this.wiki()));
-  protected readonly failed = computed(() => {
-    const key = (this.wiki() ?? '').trim();
-    if (!key) return true;
-    const map = this.portraits.urls();
-    return key in map && !map[key];
+  /** Baked URL failed → try Wikipedia; wiki also failed → letter fallback. */
+  private readonly bakedBroken = signal(false);
+  private readonly wikiBroken = signal(false);
+
+  protected readonly src = computed(() => {
+    const baked = (this.image() ?? '').trim();
+    if (baked && !this.bakedBroken()) return baked;
+    return this.portraits.urlFor(this.wiki());
   });
+
+  protected readonly showFallback = computed(() => {
+    const baked = (this.image() ?? '').trim();
+    const wikiKey = (this.wiki() ?? '').trim();
+    if (baked && !this.bakedBroken()) return false;
+    if (!wikiKey) return true;
+    if (this.wikiBroken()) return true;
+    const map = this.portraits.urls();
+    return wikiKey in map && !map[wikiKey];
+  });
+
+  protected onImgError(): void {
+    const baked = (this.image() ?? '').trim();
+    if (baked && !this.bakedBroken()) {
+      this.bakedBroken.set(true);
+      this.portraits.resolve(this.wiki());
+      return;
+    }
+    this.wikiBroken.set(true);
+  }
 }

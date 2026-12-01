@@ -25,23 +25,45 @@
 
 Between U & Me is a small game stash for your friend group. Games today:
 
-- **Never Have I Ever** / **Yo Nunca** — random prompts; local or multi-device room (same phrase synced).
+- **Never Have I Ever** — random prompts; local or multi-device room (same phrase synced).
 - **Impostor** — pass-the-phone or room mode with seat claims per device.
-- **Who Am I** / **Quién soy** — characters to guess with yes/no questions; portraits when available; local or room.
+- **Who Am I** — characters to guess with yes/no questions; portraits when available; local or room. Host can **reroll** an impossible character once per seat during play.
 
 Language (ES ↔ EN) lives in the **settings menu (☰)** in the header. Each game has **Room · multi-device** (create / join). Leaving a room asks for double confirmation.
 
-### Screenshots
+### Screenshots (examples)
+
+#### Home
 
 ![Home](docs/screenshots/home-en.png)
 
+#### Settings menu (language + shortcuts)
+
+![Settings menu](docs/screenshots/menu-en.png)
+
+#### Never Have I Ever
+
 ![Never Have I Ever](docs/screenshots/nhie-en.png)
+
+#### Impostor — setup (players, categories, chaos, hints)
 
 ![Impostor — setup](docs/screenshots/impostor-setup-en.png)
 
+#### Who Am I — setup
+
 ![Who Am I — setup](docs/screenshots/whoami-setup-en.png)
 
-![Room hub](docs/screenshots/room-hub-en.png)
+#### Who Am I — memorize / play (hold to reveal)
+
+![Who Am I — play](docs/screenshots/whoami-play-en.png)
+
+#### Room — create or join
+
+![Room hub](docs/screenshots/room-join-en.png)
+
+#### Room — lobby (host adds seats, then starts)
+
+![Room lobby](docs/screenshots/room-lobby-en.png)
 
 ### What you get
 
@@ -51,8 +73,20 @@ Language (ES ↔ EN) lives in the **settings menu (☰)** in the header. Each ga
 - Header settings menu: language, game shortcuts, credits
 - NHIE: JSON prompt banks; room syncs the same phrase
 - Impostor: players, categories, chaos, discreet cards, hold-to-flip reveal (local + room setup)
-- Who Am I: character bank + Wikipedia portraits when possible
+- Who Am I: large character bank (heroes / villains / secondary, series / movies / games / ads / famous people); local portraits when baked, otherwise Wikipedia; in rooms the **host** can change a character (**1 reroll per seat** in play)
 - Static UI on Netlify + rooms API on Render (Docker)
+
+### Content banks (counts)
+
+Mirrored under `frontend/public/data/` and `backend/data/` (ES + EN where the game needs both).
+
+| Game | Size | Example |
+|------|------|---------|
+| **Never Have I Ever** | **630** prompts · **10** categories | *Never have I ever done it without really wanting to.* |
+| **Impostor** | **16** categories · **320** words (20 each) | Category *animales* → word **Cat** (hint: couch) |
+| **Who Am I** | **548** characters | **Iron Man** |
+
+Who Am I entries are real characters only (fiction or public figures / ad mascots treated as characters). Animals or objects only when they are named characters (e.g. Toothless, BMO). Portraits: prefer `/portraits/*.jpg`; if missing, the UI falls back to a Wikipedia thumb. Helper: `scripts/bake-missing-whoami-portraits.mjs`.
 
 ### Tech stack
 
@@ -100,6 +134,13 @@ npm run build  # tsc + copy data
 npm start      # node dist/index.js
 ```
 
+**Who Am I portraits** (repo root):
+
+```bash
+node scripts/bake-missing-whoami-portraits.mjs --limit=80
+node scripts/smoke-whoami-rooms.mts   # via: node backend/node_modules/tsx/dist/cli.mjs scripts/smoke-whoami-rooms.mts
+```
+
 More detail: [frontend/README.md](frontend/README.md)
 
 ### Project structure
@@ -112,14 +153,16 @@ Between-u-and-me/
 │   ├── Dockerfile
 │   ├── data/                # word / character banks for the API
 │   └── src/
-├── docs/screenshots/
+├── docs/screenshots/        # README captures (EN + ES)
 ├── frontend/
 │   ├── public/brand/        # logo + toast video
 │   ├── public/data/         # client JSON banks
+│   ├── public/portraits/    # Who Am I face crops
 │   └── src/app/
 │         ├── core/i18n/ room/ whoami/
 │         ├── pages/ home/ neverHaveIEver/ impostor/ whoAmI/ room/
 │         └── shared/ site-menu/ game-atmosphere/ whoami-portrait/
+├── scripts/                 # bank expand / portrait bake helpers
 ├── LICENSE
 └── README.md
 ```
@@ -169,23 +212,45 @@ MIT License. See [LICENSE](LICENSE).
 
 Between U & Me es un almacén pequeño de juegos. Ahora mismo:
 
-- **Yo Nunca** / **Never Have I Ever** — frases al azar; local o sala multi-dispositivo (misma frase).
+- **Yo Nunca** — frases al azar; local o sala multi-dispositivo (misma frase).
 - **Impostor** — pasar el móvil o sala con claim de asientos por dispositivo.
-- **Quién soy** / **Who Am I** — personajes; ves ajenos y adivinas el tuyo; fotos cuando hay; local o sala.
+- **Quién soy** — personajes; ves ajenos y adivinas el tuyo; fotos cuando hay; local o sala. El **anfitrión** puede **cambiar** un personaje imposible (**1 vez por asiento** en partida).
 
 El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego hay **Sala · varios dispositivos** (crear o unirse). Salir de una sala pide doble confirmación.
 
-### Capturas
+### Capturas (ejemplos)
+
+#### Portada
 
 ![Portada](docs/screenshots/home-es.png)
 
+#### Menú de ajustes (idioma + atajos)
+
+![Menú](docs/screenshots/menu-es.png)
+
+#### Yo Nunca
+
 ![Yo Nunca](docs/screenshots/nhie-es.png)
+
+#### Impostor — setup (jugadores, categorías, caos, pistas)
 
 ![Impostor — setup](docs/screenshots/impostor-setup-es.png)
 
+#### Quién soy — setup
+
 ![Quién soy — setup](docs/screenshots/whoami-setup-es.png)
 
-![Hub de sala](docs/screenshots/room-hub-es.png)
+#### Quién soy — memorizar / jugar (mantener pulsado)
+
+![Quién soy — partida](docs/screenshots/whoami-play-es.png)
+
+#### Sala — crear o unirse
+
+![Hub de sala](docs/screenshots/room-join-es.png)
+
+#### Sala — lobby (el host añade asientos y empieza)
+
+![Lobby de sala](docs/screenshots/room-lobby-es.png)
 
 ### Qué incluye
 
@@ -194,7 +259,20 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego 
 - Salas por juego (crear / unirse con código) vía Socket.IO
 - Menú ☰: idioma, juegos, créditos
 - Impostor en sala con el mismo tipo de ajustes que en local
+- Quién soy: bank amplio (buenos/malos, protagonistas/secundarios, series/pelis/juegos/anuncios/famosos); retratos locales si existen, si no Wikipedia; en sala el host puede **Cambiar** / **Cambiar el mío**
 - Modo local pass-the-phone sigue disponible
+
+### Bancos de contenido (números)
+
+Misma data en `frontend/public/data/` y `backend/data/` (ES + EN cuando el juego lo necesita).
+
+| Juego | Cantidad | Ejemplo |
+|-------|----------|---------|
+| **Yo Nunca** | **630** frases · **10** categorías | *Yo nunca lo he hecho sin haber querido.* |
+| **Impostor** | **16** categorías · **320** palabras (20 por categoría) | Categoría *animales* → palabra **Gato** (pista: sofá) |
+| **Quién soy** | **548** personajes | **Iron Man** |
+
+Quién soy: solo personajes de verdad (ficción o famosos / mascotas de anuncio que cuenten como personaje). Animales/objetos solo si tienen nombre propio (p. ej. Desdentado, BMO). Fotos: `/portraits/*.jpg` si hay; si no, thumb de Wikipedia. Script: `scripts/bake-missing-whoami-portraits.mjs`.
 
 ### Tecnologías
 

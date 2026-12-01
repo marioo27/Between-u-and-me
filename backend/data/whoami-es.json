@@ -1,85 +1,4175 @@
 [
-  { "name": "Iron Man", "wiki": "Iron_Man", "tags": ["marvel"] },
-  { "name": "Spider-Man", "wiki": "Spider-Man", "tags": ["marvel"] },
-  { "name": "Thor", "wiki": "Thor_(Marvel_Comics)", "tags": ["marvel"] },
-  { "name": "Capitán América", "wiki": "Captain_America", "tags": ["marvel"] },
-  { "name": "Black Widow", "wiki": "Black_Widow_(Natasha_Romanova)", "tags": ["marvel"] },
-  { "name": "Hulk", "wiki": "Hulk", "tags": ["marvel"] },
-  { "name": "Thanos", "wiki": "Thanos", "tags": ["marvel"] },
-  { "name": "Doctor Strange", "wiki": "Doctor_Strange", "tags": ["marvel"] },
-  { "name": "Black Panther", "wiki": "Black_Panther_(character)", "tags": ["marvel"] },
-  { "name": "Scarlet Witch", "wiki": "Scarlet_Witch", "tags": ["marvel"] },
-  { "name": "Loki", "wiki": "Loki_(Marvel_Comics)", "tags": ["marvel"] },
-  { "name": "Deadpool", "wiki": "Deadpool", "tags": ["marvel"] },
-  { "name": "Batman", "wiki": "Batman", "tags": ["dc"] },
-  { "name": "Wonder Woman", "wiki": "Wonder_Woman", "tags": ["dc"] },
-  { "name": "Superman", "wiki": "Superman", "tags": ["dc"] },
-  { "name": "Joker", "wiki": "Joker_(character)", "tags": ["dc"] },
-  { "name": "Mickey Mouse", "wiki": "Mickey_Mouse", "tags": ["disney"] },
-  { "name": "Elsa (Frozen)", "wiki": "Elsa_(Frozen)", "tags": ["disney"] },
-  { "name": "Anna (Frozen)", "wiki": "Anna_(Frozen)", "tags": ["disney"] },
-  { "name": "Simba", "wiki": "Simba", "tags": ["disney"] },
-  { "name": "Moana", "wiki": "Moana_(character)", "tags": ["disney"] },
-  { "name": "Mulan", "wiki": "Mulan", "tags": ["disney"] },
-  { "name": "Aladdín", "wiki": "Aladdin", "tags": ["disney"] },
-  { "name": "Genio (Aladdín)", "wiki": "Genie_(Disney)", "tags": ["disney"] },
-  { "name": "Stitch", "wiki": "Stitch_(Lilo_%26_Stitch)", "tags": ["disney"] },
-  { "name": "Buzz Lightyear", "wiki": "Buzz_Lightyear", "tags": ["disney"] },
-  { "name": "Woody", "wiki": "Sheriff_Woody", "tags": ["disney"] },
-  { "name": "Rapunzel", "wiki": "Rapunzel", "tags": ["disney"] },
-  { "name": "Phineas Flynn", "wiki": "List_of_Phineas_and_Ferb_characters", "tags": ["cartoon"] },
-  { "name": "Ferb Fletcher", "wiki": "List_of_Phineas_and_Ferb_characters", "tags": ["cartoon"] },
-  { "name": "Perry el Ornitorrinco", "wiki": "List_of_Phineas_and_Ferb_characters", "tags": ["cartoon"] },
-  { "name": "Candace Flynn", "wiki": "List_of_Phineas_and_Ferb_characters", "tags": ["cartoon"] },
-  { "name": "Finn el humano", "wiki": "Finn_the_Human", "tags": ["cartoon"] },
-  { "name": "Jake el perro", "wiki": "Jake_the_Dog", "tags": ["cartoon"] },
-  { "name": "Steven Universe", "wiki": "Steven_Universe_(character)", "tags": ["cartoon"] },
-  { "name": "Gumball", "wiki": "The_Amazing_World_of_Gumball", "tags": ["cartoon"] },
-  { "name": "Bob Esponja", "wiki": "SpongeBob_SquarePants", "tags": ["cartoon"] },
-  { "name": "Patricio Estrella", "wiki": "Patrick_Star", "tags": ["cartoon"] },
-  { "name": "Homero Simpson", "wiki": "Homer_Simpson", "tags": ["cartoon"] },
-  { "name": "Bart Simpson", "wiki": "Bart_Simpson", "tags": ["cartoon"] },
-  { "name": "Lisa Simpson", "wiki": "Lisa_Simpson", "tags": ["cartoon"] },
-  { "name": "Goku", "wiki": "Goku", "tags": ["anime"] },
-  { "name": "Naruto", "wiki": "Naruto_Uzumaki", "tags": ["anime"] },
-  { "name": "Pikachu", "wiki": "Pikachu", "tags": ["anime"] },
-  { "name": "Harry Potter", "wiki": "Harry_Potter", "tags": ["books"] },
-  { "name": "Hermione Granger", "wiki": "Hermione_Granger", "tags": ["books"] },
-  { "name": "Ron Weasley", "wiki": "Ron_Weasley", "tags": ["books"] },
-  { "name": "Voldemort", "wiki": "Lord_Voldemort", "tags": ["books"] },
-  { "name": "Sherlock Holmes", "wiki": "Sherlock_Holmes", "tags": ["books"] },
-  { "name": "Gandalf", "wiki": "Gandalf", "tags": ["books"] },
-  { "name": "Frodo", "wiki": "Frodo_Baggins", "tags": ["books"] },
-  { "name": "Darth Vader", "wiki": "Darth_Vader", "tags": ["movies"] },
-  { "name": "Yoda", "wiki": "Yoda", "tags": ["movies"] },
-  { "name": "Luke Skywalker", "wiki": "Luke_Skywalker", "tags": ["movies"] },
-  { "name": "Princess Leia", "wiki": "Princess_Leia", "tags": ["movies"] },
-  { "name": "Shrek", "wiki": "Shrek_(character)", "tags": ["movies"] },
-  { "name": "Donkey (Shrek)", "wiki": "Donkey_(Shrek)", "tags": ["movies"] },
-  { "name": "Jack Sparrow", "wiki": "Jack_Sparrow", "tags": ["movies"] },
-  { "name": "Messi", "wiki": "Lionel_Messi", "tags": ["famous"] },
-  { "name": "Cristiano Ronaldo", "wiki": "Cristiano_Ronaldo", "tags": ["famous"] },
-  { "name": "Shakira", "wiki": "Shakira", "tags": ["famous"] },
-  { "name": "Bad Bunny", "wiki": "Bad_Bunny", "tags": ["famous"] },
-  { "name": "Taylor Swift", "wiki": "Taylor_Swift", "tags": ["famous"] },
-  { "name": "Beyoncé", "wiki": "Beyoncé", "tags": ["famous"] },
-  { "name": "The Weeknd", "wiki": "The_Weeknd", "tags": ["famous"] },
-  { "name": "Barack Obama", "wiki": "Barack_Obama", "tags": ["famous"] },
-  { "name": "Einstein", "wiki": "Albert_Einstein", "tags": ["famous"] },
-  { "name": "Marie Curie", "wiki": "Marie_Curie", "tags": ["famous"] },
-  { "name": "Frida Kahlo", "wiki": "Frida_Kahlo", "tags": ["famous"] },
-  { "name": "Dalí", "wiki": "Salvador_Dalí", "tags": ["famous"] },
-  { "name": "Picasso", "wiki": "Pablo_Picasso", "tags": ["famous"] },
-  { "name": "Cleopatra", "wiki": "Cleopatra", "tags": ["famous"] },
-  { "name": "Napoleón", "wiki": "Napoleon", "tags": ["famous"] },
-  { "name": "Elvis", "wiki": "Elvis_Presley", "tags": ["famous"] },
-  { "name": "Steve Jobs", "wiki": "Steve_Jobs", "tags": ["famous"] },
-  { "name": "Cervantes", "wiki": "Miguel_de_Cervantes", "tags": ["famous"] },
-  { "name": "Pedro Pascal", "wiki": "Pedro_Pascal", "tags": ["famous"] },
-  { "name": "Zendaya", "wiki": "Zendaya", "tags": ["famous"] },
-  { "name": "Timothée Chalamet", "wiki": "Timothée_Chalamet", "tags": ["famous"] },
-  { "name": "Dua Lipa", "wiki": "Dua_Lipa", "tags": ["famous"] },
-  { "name": "Rosalía", "wiki": "Rosalía", "tags": ["famous"] },
-  { "name": "Ibai Llanos", "wiki": "Ibai_Llanos", "tags": ["famous"] },
-  { "name": "MrBeast", "wiki": "MrBeast", "tags": ["famous"] }
+  {
+    "name": "Iron Man",
+    "wiki": "Iron_Man",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/iron-man.jpg"
+  },
+  {
+    "name": "Spider-Man",
+    "wiki": "Spider-Man",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/spider-man.jpg"
+  },
+  {
+    "name": "Thor",
+    "wiki": "Thor_(Marvel_Comics)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/thor.jpg"
+  },
+  {
+    "name": "Capitán América",
+    "wiki": "Captain_America",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/captain-america.jpg"
+  },
+  {
+    "name": "Black Widow",
+    "wiki": "Black_Widow_(Natasha_Romanova)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/black-widow.jpg"
+  },
+  {
+    "name": "Hulk",
+    "wiki": "Hulk",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/hulk.jpg"
+  },
+  {
+    "name": "Thanos",
+    "wiki": "Thanos",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/thanos.jpg"
+  },
+  {
+    "name": "Doctor Strange",
+    "wiki": "Doctor_Strange",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/doctor-strange.jpg"
+  },
+  {
+    "name": "Black Panther",
+    "wiki": "Black_Panther_(character)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/black-panther.jpg"
+  },
+  {
+    "name": "Scarlet Witch",
+    "wiki": "Scarlet_Witch",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/scarlet-witch.jpg"
+  },
+  {
+    "name": "Loki",
+    "wiki": "Loki_(Marvel_Comics)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/loki.jpg"
+  },
+  {
+    "name": "Deadpool",
+    "wiki": "Deadpool",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/deadpool.jpg"
+  },
+  {
+    "name": "Batman",
+    "wiki": "Batman",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/batman.jpg"
+  },
+  {
+    "name": "Wonder Woman",
+    "wiki": "Wonder_Woman",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/wonder-woman.jpg"
+  },
+  {
+    "name": "Superman",
+    "wiki": "Superman",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/superman.jpg"
+  },
+  {
+    "name": "Joker",
+    "wiki": "Joker_(character)",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/joker.jpg"
+  },
+  {
+    "name": "Mickey Mouse",
+    "wiki": "Mickey_Mouse",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/mickey-mouse.jpg"
+  },
+  {
+    "name": "Elsa (Frozen)",
+    "wiki": "Elsa_(Frozen)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/elsa-frozen.jpg"
+  },
+  {
+    "name": "Anna (Frozen)",
+    "wiki": "Anna_(Frozen)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/anna-frozen.jpg"
+  },
+  {
+    "name": "Simba",
+    "wiki": "Simba_(The_Lion_King)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/simba.jpg"
+  },
+  {
+    "name": "Moana",
+    "wiki": "Moana_(character)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/moana.jpg"
+  },
+  {
+    "name": "Mulán",
+    "wiki": "Fa_Mulan",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/mulan.jpg"
+  },
+  {
+    "name": "Aladdín",
+    "wiki": "Aladdin_(Disney_character)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/aladdin.jpg"
+  },
+  {
+    "name": "Genio (Aladdín)",
+    "wiki": "Genie_(Disney)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/genie-aladdin.jpg"
+  },
+  {
+    "name": "Stitch",
+    "wiki": "Stitch_(Disney)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/stitch.jpg"
+  },
+  {
+    "name": "Buzz Lightyear",
+    "wiki": "Buzz_Lightyear",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/buzz.jpg"
+  },
+  {
+    "name": "Woody",
+    "wiki": "Sheriff_Woody",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/woody.jpg"
+  },
+  {
+    "name": "Rapunzel",
+    "wiki": "Rapunzel_(Tangled)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/rapunzel.jpg"
+  },
+  {
+    "name": "Phineas Flynn",
+    "wiki": "Phineas_Flynn",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/phineas-flynn.jpg"
+  },
+  {
+    "name": "Ferb Fletcher",
+    "wiki": "Ferb_Fletcher",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/ferb.jpg"
+  },
+  {
+    "name": "Perry el Ornitorrinco",
+    "wiki": "Perry_the_Platypus",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/perry-the-platypus.jpg"
+  },
+  {
+    "name": "Candace Flynn",
+    "wiki": "Candace_Flynn",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/candace.jpg"
+  },
+  {
+    "name": "Finn el humano",
+    "wiki": "Finn_the_Human",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/finn-the-human.svg"
+  },
+  {
+    "name": "Jake el perro",
+    "wiki": "Jake_the_Dog",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/jake-the-dog.svg"
+  },
+  {
+    "name": "Steven Universe",
+    "wiki": "Steven_Universe_(character)",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/steven-universe.jpg"
+  },
+  {
+    "name": "Gumball",
+    "wiki": "Gumball_Watterson",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/gumball.svg"
+  },
+  {
+    "name": "Darwin",
+    "wiki": "Darwin_Watterson",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/darwin.svg"
+  },
+  {
+    "name": "Bob Esponja",
+    "wiki": "SpongeBob_SquarePants_(character)",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/spongebob.svg"
+  },
+  {
+    "name": "Patricio Estrella",
+    "wiki": "Patrick_Star",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/patrick-star.jpg"
+  },
+  {
+    "name": "Billy",
+    "wiki": "List_of_Grim_%26_Evil_characters",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/billy.jpg"
+  },
+  {
+    "name": "Mandy",
+    "wiki": "List_of_Grim_%26_Evil_characters",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/mandy.jpg"
+  },
+  {
+    "name": "Homero Simpson",
+    "wiki": "Homer_Simpson",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/homer-simpson.jpg"
+  },
+  {
+    "name": "Bart Simpson",
+    "wiki": "Bart_Simpson",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/bart-simpson.jpg"
+  },
+  {
+    "name": "Lisa Simpson",
+    "wiki": "Lisa_Simpson",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/lisa-simpson.jpg"
+  },
+  {
+    "name": "Goku",
+    "wiki": "Goku",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/goku.jpg"
+  },
+  {
+    "name": "Naruto",
+    "wiki": "Naruto_Uzumaki",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/naruto.jpg"
+  },
+  {
+    "name": "Pikachu",
+    "wiki": "Pikachu",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/pikachu.jpg"
+  },
+  {
+    "name": "Harry Potter",
+    "wiki": "Harry_Potter_(character)",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/harry-potter.jpg"
+  },
+  {
+    "name": "Hermione Granger",
+    "wiki": "Hermione_Granger",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/hermione-granger.jpg"
+  },
+  {
+    "name": "Ron Weasley",
+    "wiki": "Ron_Weasley",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/ron-weasley.jpg"
+  },
+  {
+    "name": "Voldemort",
+    "wiki": "Lord_Voldemort",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/voldemort.jpg"
+  },
+  {
+    "name": "Sherlock Holmes",
+    "wiki": "Sherlock_Holmes",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/sherlock-holmes.jpg"
+  },
+  {
+    "name": "Gandalf",
+    "wiki": "Gandalf",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/gandalf.jpg"
+  },
+  {
+    "name": "Frodo",
+    "wiki": "Frodo_Baggins",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/frodo.jpg"
+  },
+  {
+    "name": "Darth Vader",
+    "wiki": "Darth_Vader",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/darth-vader.jpg"
+  },
+  {
+    "name": "Yoda",
+    "wiki": "Yoda",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/yoda.jpg"
+  },
+  {
+    "name": "Luke Skywalker",
+    "wiki": "Luke_Skywalker",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/luke-skywalker.jpg"
+  },
+  {
+    "name": "Princesa Leia",
+    "wiki": "Princess_Leia",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/princess-leia.jpg"
+  },
+  {
+    "name": "Shrek",
+    "wiki": "Shrek_(character)",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/shrek.jpg"
+  },
+  {
+    "name": "Burro (Shrek)",
+    "wiki": "Donkey_(Shrek)",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/donkey-shrek.jpg"
+  },
+  {
+    "name": "Jack Sparrow",
+    "wiki": "Jack_Sparrow",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/jack-sparrow.jpg"
+  },
+  {
+    "name": "Messi",
+    "wiki": "Lionel_Messi",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/messi.jpg"
+  },
+  {
+    "name": "Cristiano Ronaldo",
+    "wiki": "Cristiano_Ronaldo",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/cristiano-ronaldo.jpg"
+  },
+  {
+    "name": "Shakira",
+    "wiki": "Shakira",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/shakira.jpg"
+  },
+  {
+    "name": "Bad Bunny",
+    "wiki": "Bad_Bunny",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/bad-bunny.jpg"
+  },
+  {
+    "name": "Taylor Swift",
+    "wiki": "Taylor_Swift",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/taylor-swift.jpg"
+  },
+  {
+    "name": "Beyoncé",
+    "wiki": "Beyoncé",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/beyonce.jpg"
+  },
+  {
+    "name": "The Weeknd",
+    "wiki": "The_Weeknd",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/the-weeknd.jpg"
+  },
+  {
+    "name": "Barack Obama",
+    "wiki": "Barack_Obama",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/barack-obama.jpg"
+  },
+  {
+    "name": "Einstein",
+    "wiki": "Albert_Einstein",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/einstein.jpg"
+  },
+  {
+    "name": "Marie Curie",
+    "wiki": "Marie_Curie",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/marie-curie.jpg"
+  },
+  {
+    "name": "Frida Kahlo",
+    "wiki": "Frida_Kahlo",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/frida-kahlo.jpg"
+  },
+  {
+    "name": "Dalí",
+    "wiki": "Salvador_Dalí",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/dali.jpg"
+  },
+  {
+    "name": "Picasso",
+    "wiki": "Pablo_Picasso",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/picasso.jpg"
+  },
+  {
+    "name": "Cleopatra",
+    "wiki": "Cleopatra",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/cleopatra.jpg"
+  },
+  {
+    "name": "Napoleón",
+    "wiki": "Napoleon",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/napoleon.jpg"
+  },
+  {
+    "name": "Elvis",
+    "wiki": "Elvis_Presley",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/elvis.jpg"
+  },
+  {
+    "name": "Steve Jobs",
+    "wiki": "Steve_Jobs",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/steve-jobs.jpg"
+  },
+  {
+    "name": "Cervantes",
+    "wiki": "Miguel_de_Cervantes",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/cervantes.jpg"
+  },
+  {
+    "name": "Pedro Pascal",
+    "wiki": "Pedro_Pascal",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/pedro-pascal.jpg"
+  },
+  {
+    "name": "Zendaya",
+    "wiki": "Zendaya",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/zendaya.jpg"
+  },
+  {
+    "name": "Timothée Chalamet",
+    "wiki": "Timothée_Chalamet",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/timothee-chalamet.jpg"
+  },
+  {
+    "name": "Dua Lipa",
+    "wiki": "Dua_Lipa",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/dua-lipa.jpg"
+  },
+  {
+    "name": "Rosalía",
+    "wiki": "Rosalía_(singer)",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/rosalia.jpg"
+  },
+  {
+    "name": "Ibai Llanos",
+    "wiki": "Ibai_Llanos",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/ibai-llanos.jpg"
+  },
+  {
+    "name": "MrBeast",
+    "wiki": "MrBeast",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/mrbeast.jpg"
+  },
+  {
+    "name": "Mario",
+    "wiki": "Mario",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/mario.jpg"
+  },
+  {
+    "name": "Luigi",
+    "wiki": "Luigi",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/luigi.jpg"
+  },
+  {
+    "name": "Princesa Peach",
+    "wiki": "Princess_Peach",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/princess-peach.jpg"
+  },
+  {
+    "name": "Bowser",
+    "wiki": "Bowser",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/bowser.jpg"
+  },
+  {
+    "name": "Yoshi",
+    "wiki": "Yoshi",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/yoshi.jpg"
+  },
+  {
+    "name": "Donkey Kong",
+    "wiki": "Donkey_Kong",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/donkey-kong.jpg"
+  },
+  {
+    "name": "Link",
+    "wiki": "Link_(The_Legend_of_Zelda)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/link.jpg"
+  },
+  {
+    "name": "Zelda",
+    "wiki": "Princess_Zelda",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/zelda.jpg"
+  },
+  {
+    "name": "Sonic",
+    "wiki": "Sonic_the_Hedgehog_(character)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/sonic.jpg"
+  },
+  {
+    "name": "Doctor Eggman",
+    "wiki": "Dr._Eggman",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/doctor-eggman.jpg"
+  },
+  {
+    "name": "Pac-Man",
+    "wiki": "Pac-Man",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/pac-man.jpg"
+  },
+  {
+    "name": "Kirby",
+    "wiki": "Kirby_(character)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/kirby.jpg"
+  },
+  {
+    "name": "Ash Ketchum",
+    "wiki": "Ash_Ketchum",
+    "tags": [
+      "games",
+      "anime"
+    ],
+    "image": "/portraits/ash-ketchum.jpg"
+  },
+  {
+    "name": "Charizard",
+    "wiki": "Charizard",
+    "tags": [
+      "games",
+      "anime"
+    ],
+    "image": "/portraits/charizard.jpg"
+  },
+  {
+    "name": "Mewtwo",
+    "wiki": "Mewtwo",
+    "tags": [
+      "games",
+      "anime"
+    ],
+    "image": "/portraits/mewtwo.jpg"
+  },
+  {
+    "name": "Master Chief",
+    "wiki": "Master_Chief_(Halo)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/master-chief.jpg"
+  },
+  {
+    "name": "Kratos",
+    "wiki": "Kratos",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/kratos.jpg"
+  },
+  {
+    "name": "Lara Croft",
+    "wiki": "Lara_Croft",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/lara-croft.jpg"
+  },
+  {
+    "name": "Steve (Minecraft)",
+    "wiki": "Steve_(Minecraft)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/steve-minecraft.jpg"
+  },
+  {
+    "name": "Creeper",
+    "wiki": "Creeper_(Minecraft)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/creeper.jpg"
+  },
+  {
+    "name": "Crash Bandicoot",
+    "wiki": "Crash_Bandicoot",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/crash-bandicoot.jpg"
+  },
+  {
+    "name": "Spyro",
+    "wiki": "Spyro",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/spyro.jpg"
+  },
+  {
+    "name": "Solid Snake",
+    "wiki": "Solid_Snake",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/solid-snake.jpg"
+  },
+  {
+    "name": "Samus Aran",
+    "wiki": "Samus_Aran",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/samus-aran.jpg"
+  },
+  {
+    "name": "Geralt de Rivia",
+    "wiki": "Geralt_of_Rivia",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/geralt-of-rivia.jpg"
+  },
+  {
+    "name": "Ellie (The Last of Us)",
+    "wiki": "Ellie_(The_Last_of_Us)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/ellie-the-last-of-us.jpg"
+  },
+  {
+    "name": "Joel (The Last of Us)",
+    "wiki": "Joel_(The_Last_of_Us)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/joel-the-last-of-us.jpg"
+  },
+  {
+    "name": "Nathan Drake",
+    "wiki": "Nathan_Drake",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/nathan-drake.jpg"
+  },
+  {
+    "name": "Cloud Strife",
+    "wiki": "Cloud_Strife",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/cloud-strife.jpg"
+  },
+  {
+    "name": "Sephiroth",
+    "wiki": "Sephiroth",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/sephiroth.jpg"
+  },
+  {
+    "name": "Canela (Animal Crossing)",
+    "wiki": "Isabelle_(Animal_Crossing)",
+    "tags": [
+      "games"
+    ],
+    "image": "/portraits/isabelle-animal-crossing.jpg"
+  },
+  {
+    "name": "Bibendum (Michelin)",
+    "wiki": "Michelin_Man",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/michelin-man.jpg"
+  },
+  {
+    "name": "Ronald McDonald",
+    "wiki": "Ronald_McDonald",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/ronald-mcdonald.jpg"
+  },
+  {
+    "name": "Tony el Tigre",
+    "wiki": "Tony_the_Tiger",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/tony-the-tiger.jpg"
+  },
+  {
+    "name": "Conejo de Nesquik",
+    "wiki": "Nesquik_Bunny",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/nesquik-bunny.jpg"
+  },
+  {
+    "name": "Don Limpio",
+    "wiki": "Mr._Clean",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/mr-clean.jpg"
+  },
+  {
+    "name": "Conejito Energizer",
+    "wiki": "Energizer_Bunny",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/energizer-bunny.jpg"
+  },
+  {
+    "name": "Muñeco de Pillsbury",
+    "wiki": "Pillsbury_Doughboy",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/pillsbury-doughboy.jpg"
+  },
+  {
+    "name": "Chester Cheetah",
+    "wiki": "Chester_Cheetah",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/chester-cheetah.jpg"
+  },
+  {
+    "name": "Kool-Aid Man",
+    "wiki": "Kool-Aid_Man",
+    "tags": [
+      "ads"
+    ],
+    "image": "/portraits/kool-aid-man.jpg"
+  },
+  {
+    "name": "Lobezno",
+    "wiki": "Wolverine",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/wolverine.jpg"
+  },
+  {
+    "name": "Venom",
+    "wiki": "Venom_(character)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/venom.jpg"
+  },
+  {
+    "name": "Duende Verde",
+    "wiki": "Green_Goblin",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/green-goblin.jpg"
+  },
+  {
+    "name": "Doctor Octopus",
+    "wiki": "Doctor_Octopus",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/doctor-octopus.jpg"
+  },
+  {
+    "name": "Magneto",
+    "wiki": "Magneto_(Marvel_Comics)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/magneto.jpg"
+  },
+  {
+    "name": "Tormenta",
+    "wiki": "Storm_(Marvel_Comics)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/storm.jpg"
+  },
+  {
+    "name": "Groot",
+    "wiki": "Groot",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/groot.jpg"
+  },
+  {
+    "name": "Rocket",
+    "wiki": "Rocket_Raccoon",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/rocket.jpg"
+  },
+  {
+    "name": "Ant-Man",
+    "wiki": "Ant-Man",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/ant-man.jpg"
+  },
+  {
+    "name": "Vision",
+    "wiki": "Vision_(Marvel_Comics)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/vision.jpg"
+  },
+  {
+    "name": "Ojo de Halcón",
+    "wiki": "Hawkeye_(Clint_Barton)",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/hawkeye.jpg"
+  },
+  {
+    "name": "Nick Fury",
+    "wiki": "Nick_Fury",
+    "tags": [
+      "marvel"
+    ],
+    "image": "/portraits/nick-fury.jpg"
+  },
+  {
+    "name": "Harley Quinn",
+    "wiki": "Harley_Quinn",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/harley-quinn.jpg"
+  },
+  {
+    "name": "Catwoman",
+    "wiki": "Catwoman",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/catwoman.jpg"
+  },
+  {
+    "name": "Flash",
+    "wiki": "The_Flash",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/the-flash.jpg"
+  },
+  {
+    "name": "Aquaman",
+    "wiki": "Aquaman",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/aquaman.jpg"
+  },
+  {
+    "name": "Lex Luthor",
+    "wiki": "Lex_Luthor",
+    "tags": [
+      "dc"
+    ],
+    "image": "/portraits/lex-luthor.jpg"
+  },
+  {
+    "name": "Maléfica",
+    "wiki": "Maleficent",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/maleficent.jpg"
+  },
+  {
+    "name": "Úrsula",
+    "wiki": "Ursula_(The_Little_Mermaid)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/ursula.jpg"
+  },
+  {
+    "name": "Jafar",
+    "wiki": "Jafar_(Aladdin)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/jafar.jpg"
+  },
+  {
+    "name": "Cruella de Vil",
+    "wiki": "Cruella_de_Vil",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/cruella-de-vil.jpg"
+  },
+  {
+    "name": "Cenicienta",
+    "wiki": "Cinderella_(Disney_character)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/cinderella.jpg"
+  },
+  {
+    "name": "Blancanieves",
+    "wiki": "Snow_White_(Disney_character)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/snow-white.jpg"
+  },
+  {
+    "name": "Campanilla",
+    "wiki": "Tinker_Bell",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/tinker-bell.jpg"
+  },
+  {
+    "name": "Jasmín",
+    "wiki": "Jasmine_(Aladdin)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/jasmine.jpg"
+  },
+  {
+    "name": "Maui",
+    "wiki": "Maui_(Moana)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/maui.jpg"
+  },
+  {
+    "name": "Olaf",
+    "wiki": "Olaf_(Frozen)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/olaf.jpg"
+  },
+  {
+    "name": "Kristoff",
+    "wiki": "Kristoff_(Frozen)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/kristoff.jpg"
+  },
+  {
+    "name": "Scar",
+    "wiki": "Scar_(The_Lion_King)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/scar.jpg"
+  },
+  {
+    "name": "Timón",
+    "wiki": "Timon_(The_Lion_King)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Pumba",
+    "wiki": "Pumbaa",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Nala",
+    "wiki": "Nala_(The_Lion_King)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/nala.jpg"
+  },
+  {
+    "name": "Dory",
+    "wiki": "Dory_(Finding_Nemo)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/dory.jpg"
+  },
+  {
+    "name": "Nemo",
+    "wiki": "Nemo_(Finding_Nemo)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/nemo.jpg"
+  },
+  {
+    "name": "Rayo McQueen",
+    "wiki": "Lightning_McQueen",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/lightning-mcqueen.jpg"
+  },
+  {
+    "name": "Mate",
+    "wiki": "Mater_(Cars)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/mater.jpg"
+  },
+  {
+    "name": "Forky",
+    "wiki": "Forky",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/forky.jpg"
+  },
+  {
+    "name": "WALL·E",
+    "wiki": "WALL-E",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/wall-e.jpg"
+  },
+  {
+    "name": "EVA (WALL·E)",
+    "wiki": "EVE_(WALL-E)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/eve-wall-e.jpg"
+  },
+  {
+    "name": "Baymax",
+    "wiki": "Baymax",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/baymax.jpg"
+  },
+  {
+    "name": "Ralph",
+    "wiki": "Wreck-It_Ralph",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/wreck-it-ralph.jpg"
+  },
+  {
+    "name": "Vanellope",
+    "wiki": "Vanellope_von_Schweetz",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Doofenshmirtz",
+    "wiki": "Doofenshmirtz",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/doofenshmirtz.jpg"
+  },
+  {
+    "name": "Isabella García-Shapiro",
+    "wiki": "Isabella_Garcia-Shapiro",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/isabella-garcia-shapiro.jpg"
+  },
+  {
+    "name": "Eleven",
+    "wiki": "Eleven_(Stranger_Things)",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/eleven.jpg"
+  },
+  {
+    "name": "Walter White",
+    "wiki": "Walter_White",
+    "tags": [
+      "series"
+    ]
+  },
+  {
+    "name": "Jesse Pinkman",
+    "wiki": "Jesse_Pinkman",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/jesse-pinkman.jpg"
+  },
+  {
+    "name": "Homelander",
+    "wiki": "Homelander",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/homelander.jpg"
+  },
+  {
+    "name": "Miércoles Addams",
+    "wiki": "Wednesday_Addams",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/wednesday-addams.jpg"
+  },
+  {
+    "name": "Rick Sánchez",
+    "wiki": "Rick_Sanchez",
+    "tags": [
+      "series",
+      "cartoon"
+    ],
+    "image": "/portraits/rick-sanchez.jpg"
+  },
+  {
+    "name": "Morty",
+    "wiki": "Morty_Smith",
+    "tags": [
+      "series",
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Calamardo Tentáculos",
+    "wiki": "Squidward_Tentacles",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Don Cangrejo",
+    "wiki": "Eugene_Krabs",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/mr-krabs.jpg"
+  },
+  {
+    "name": "Plankton",
+    "wiki": "Sheldon_J._Plankton",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Arenita",
+    "wiki": "Sandy_Cheeks",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/sandy-cheeks.jpg"
+  },
+  {
+    "name": "Marge Simpson",
+    "wiki": "Marge_Simpson",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/marge-simpson.jpg"
+  },
+  {
+    "name": "Señor Burns",
+    "wiki": "Mr._Burns",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/mr-burns.jpg"
+  },
+  {
+    "name": "Stewie Griffin",
+    "wiki": "Stewie_Griffin",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/stewie-griffin.jpg"
+  },
+  {
+    "name": "Peter Griffin",
+    "wiki": "Peter_Griffin",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/peter-griffin.jpg"
+  },
+  {
+    "name": "Scooby-Doo",
+    "wiki": "Scooby-Doo_(character)",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/scooby-doo.jpg"
+  },
+  {
+    "name": "Bugs Bunny",
+    "wiki": "Bugs_Bunny",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Pato Lucas",
+    "wiki": "Daffy_Duck",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Tom",
+    "wiki": "Tom_Cat",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/tom.jpg"
+  },
+  {
+    "name": "Jerry",
+    "wiki": "Jerry_Mouse",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/jerry.jpg"
+  },
+  {
+    "name": "Garfield",
+    "wiki": "Garfield",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/garfield.jpg"
+  },
+  {
+    "name": "Peppa Pig",
+    "wiki": "Peppa_Pig",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Bluey",
+    "wiki": "Bluey_(character)",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Dora la Exploradora",
+    "wiki": "Dora_the_Explorer",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "El Chavo del Ocho",
+    "wiki": "El_Chavo_del_Ocho",
+    "tags": [
+      "series"
+    ]
+  },
+  {
+    "name": "Quico",
+    "wiki": "Quico",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/quico.jpg"
+  },
+  {
+    "name": "El Chapulín Colorado",
+    "wiki": "El_Chapulín_Colorado",
+    "tags": [
+      "series"
+    ]
+  },
+  {
+    "name": "Mafalda",
+    "wiki": "Mafalda",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/mafalda.jpg"
+  },
+  {
+    "name": "Condorito",
+    "wiki": "Condorito",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/condorito.jpg"
+  },
+  {
+    "name": "Vegeta",
+    "wiki": "Vegeta",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/vegeta.jpg"
+  },
+  {
+    "name": "Freezer",
+    "wiki": "Frieza",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/frieza.jpg"
+  },
+  {
+    "name": "Piccolo",
+    "wiki": "Piccolo_(Dragon_Ball)",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/piccolo.jpg"
+  },
+  {
+    "name": "Krilin",
+    "wiki": "Krillin",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/krillin.jpg"
+  },
+  {
+    "name": "Sasuke",
+    "wiki": "Sasuke_Uchiha",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/sasuke.jpg"
+  },
+  {
+    "name": "Kakashi",
+    "wiki": "Kakashi_Hatake",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/kakashi.jpg"
+  },
+  {
+    "name": "Luffy",
+    "wiki": "Monkey_D._Luffy",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/luffy.jpg"
+  },
+  {
+    "name": "Zoro",
+    "wiki": "Roronoa_Zoro",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/zoro.jpg"
+  },
+  {
+    "name": "Eren",
+    "wiki": "Eren_Yeager",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/eren.jpg"
+  },
+  {
+    "name": "Levi",
+    "wiki": "Levi_Ackerman",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/levi.jpg"
+  },
+  {
+    "name": "Saitama",
+    "wiki": "Saitama_(One-Punch_Man)",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/saitama.jpg"
+  },
+  {
+    "name": "Deku",
+    "wiki": "Izuku_Midoriya",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Totoro",
+    "wiki": "Totoro",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Sin Cara (El viaje de Chihiro)",
+    "wiki": "No-Face",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/no-face.jpg"
+  },
+  {
+    "name": "Doraemon",
+    "wiki": "Doraemon",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/doraemon.jpg"
+  },
+  {
+    "name": "Sailor Moon",
+    "wiki": "Sailor_Moon",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/sailor-moon.jpg"
+  },
+  {
+    "name": "Hello Kitty",
+    "wiki": "Hello_Kitty",
+    "tags": [
+      "anime"
+    ],
+    "image": "/portraits/hello-kitty.jpg"
+  },
+  {
+    "name": "Fiona",
+    "wiki": "Princess_Fiona",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/fiona.jpg"
+  },
+  {
+    "name": "Gato con Botas",
+    "wiki": "Puss_in_Boots_(Shrek)",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/puss-in-boots.jpg"
+  },
+  {
+    "name": "Lord Farquaad",
+    "wiki": "Lord_Farquaad",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Emperador Palpatine",
+    "wiki": "Palpatine",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/emperor-palpatine.jpg"
+  },
+  {
+    "name": "Han Solo",
+    "wiki": "Han_Solo",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/han-solo.jpg"
+  },
+  {
+    "name": "Chewbacca",
+    "wiki": "Chewbacca",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/chewbacca.jpg"
+  },
+  {
+    "name": "R2-D2",
+    "wiki": "R2-D2",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/r2-d2.jpg"
+  },
+  {
+    "name": "C-3PO",
+    "wiki": "C-3PO",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/c-3po.jpg"
+  },
+  {
+    "name": "Grogu",
+    "wiki": "Grogu",
+    "tags": [
+      "movies",
+      "series"
+    ],
+    "image": "/portraits/grogu.jpg"
+  },
+  {
+    "name": "Optimus Prime",
+    "wiki": "Optimus_Prime",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/optimus-prime.jpg"
+  },
+  {
+    "name": "Megatron",
+    "wiki": "Megatron",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/megatron.jpg"
+  },
+  {
+    "name": "Bumblebee",
+    "wiki": "Bumblebee_(Transformers)",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/bumblebee.jpg"
+  },
+  {
+    "name": "Dumbledore",
+    "wiki": "Albus_Dumbledore",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/dumbledore.jpg"
+  },
+  {
+    "name": "Severus Snape",
+    "wiki": "Severus_Snape",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/severus-snape.jpg"
+  },
+  {
+    "name": "Draco Malfoy",
+    "wiki": "Draco_Malfoy",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/draco-malfoy.jpg"
+  },
+  {
+    "name": "Neville Longbottom",
+    "wiki": "Neville_Longbottom",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/neville-longbottom.jpg"
+  },
+  {
+    "name": "Sauron",
+    "wiki": "Sauron",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/sauron.jpg"
+  },
+  {
+    "name": "Gollum",
+    "wiki": "Gollum",
+    "tags": [
+      "books"
+    ]
+  },
+  {
+    "name": "Aragorn",
+    "wiki": "Aragorn",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/aragorn.jpg"
+  },
+  {
+    "name": "Legolas",
+    "wiki": "Legolas",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/legolas.jpg"
+  },
+  {
+    "name": "Katniss Everdeen",
+    "wiki": "Katniss_Everdeen",
+    "tags": [
+      "books",
+      "movies"
+    ],
+    "image": "/portraits/katniss-everdeen.jpg"
+  },
+  {
+    "name": "Don Quijote",
+    "wiki": "Don_Quixote",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/don-quixote.jpg"
+  },
+  {
+    "name": "Sancho Panza",
+    "wiki": "Sancho_Panza",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/sancho-panza.jpg"
+  },
+  {
+    "name": "Tintín",
+    "wiki": "Tintin",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/tintin.jpg"
+  },
+  {
+    "name": "Capitán Haddock",
+    "wiki": "Captain_Haddock",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/captain-haddock.jpg"
+  },
+  {
+    "name": "Astérix",
+    "wiki": "Asterix",
+    "tags": [
+      "books"
+    ]
+  },
+  {
+    "name": "Obélix",
+    "wiki": "Obelix",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/obelix.jpg"
+  },
+  {
+    "name": "Mortadelo",
+    "wiki": "Mortadelo",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/mortadelo.jpg"
+  },
+  {
+    "name": "Filemón",
+    "wiki": "Filemón_Pi",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/filemon.jpg"
+  },
+  {
+    "name": "Winnie the Pooh",
+    "wiki": "Winnie-the-Pooh",
+    "tags": [
+      "books"
+    ],
+    "image": "/portraits/winnie-the-pooh.jpg"
+  },
+  {
+    "name": "Paddington",
+    "wiki": "Paddington_Bear",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Doctor Watson",
+    "wiki": "John_Watson_(Sherlock_Holmes)",
+    "tags": [
+      "books"
+    ]
+  },
+  {
+    "name": "James Bond",
+    "wiki": "James_Bond",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/james-bond.jpg"
+  },
+  {
+    "name": "Indiana Jones",
+    "wiki": "Indiana_Jones",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "John Wick",
+    "wiki": "John_Wick",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/john-wick.jpg"
+  },
+  {
+    "name": "Forrest Gump",
+    "wiki": "Forrest_Gump",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/forrest-gump.jpg"
+  },
+  {
+    "name": "Terminator",
+    "wiki": "The_Terminator",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/terminator.jpg"
+  },
+  {
+    "name": "Ellen Ripley",
+    "wiki": "Ellen_Ripley",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/ellen-ripley.jpg"
+  },
+  {
+    "name": "Marty McFly",
+    "wiki": "Marty_McFly",
+    "tags": [
+      "movies"
+    ],
+    "image": "/portraits/marty-mcfly.jpg"
+  },
+  {
+    "name": "Doc Brown",
+    "wiki": "Doc_Brown",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Michael Jackson",
+    "wiki": "Michael_Jackson",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/michael-jackson.jpg"
+  },
+  {
+    "name": "Madonna",
+    "wiki": "Madonna",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/madonna.jpg"
+  },
+  {
+    "name": "Rihanna",
+    "wiki": "Rihanna",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/rihanna.jpg"
+  },
+  {
+    "name": "Drake",
+    "wiki": "Drake_(musician)",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/drake.jpg"
+  },
+  {
+    "name": "Billie Eilish",
+    "wiki": "Billie_Eilish",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/billie-eilish.jpg"
+  },
+  {
+    "name": "Rafael Nadal",
+    "wiki": "Rafael_Nadal",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/rafael-nadal.jpg"
+  },
+  {
+    "name": "Michael Jordan",
+    "wiki": "Michael_Jordan",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/michael-jordan.jpg"
+  },
+  {
+    "name": "Usain Bolt",
+    "wiki": "Usain_Bolt",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/usain-bolt.jpg"
+  },
+  {
+    "name": "Marilyn Monroe",
+    "wiki": "Marilyn_Monroe",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/marilyn-monroe.jpg"
+  },
+  {
+    "name": "Charlie Chaplin",
+    "wiki": "Charlie_Chaplin",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/charlie-chaplin.jpg"
+  },
+  {
+    "name": "Audrey Hepburn",
+    "wiki": "Audrey_Hepburn",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/audrey-hepburn.jpg"
+  },
+  {
+    "name": "Bruce Lee",
+    "wiki": "Bruce_Lee",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Keanu Reeves",
+    "wiki": "Keanu_Reeves",
+    "tags": [
+      "famous"
+    ],
+    "image": "/portraits/keanu-reeves.jpg"
+  },
+  {
+    "name": "Tom Holland",
+    "wiki": "Tom_Holland",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Scarlett Johansson",
+    "wiki": "Scarlett_Johansson",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Dwayne Johnson",
+    "wiki": "Dwayne_Johnson",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Ryan Reynolds",
+    "wiki": "Ryan_Reynolds",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Elon Musk",
+    "wiki": "Elon_Musk",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Oprah",
+    "wiki": "Oprah_Winfrey",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Lola Flores",
+    "wiki": "Lola_Flores",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Daenerys Targaryen",
+    "wiki": "Daenerys_Targaryen",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/daenerys-targaryen.jpg"
+  },
+  {
+    "name": "Jon Nieve",
+    "wiki": "Jon_Snow",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/jon-snow.jpg"
+  },
+  {
+    "name": "Tyrion Lannister",
+    "wiki": "Tyrion_Lannister",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/tyrion-lannister.jpg"
+  },
+  {
+    "name": "Cersei Lannister",
+    "wiki": "Cersei_Lannister",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/cersei-lannister.jpg"
+  },
+  {
+    "name": "Rey de la Noche",
+    "wiki": "Night_King",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/night-king.jpg"
+  },
+  {
+    "name": "Michael Scott",
+    "wiki": "Michael_Scott_(The_Office)",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/michael-scott.jpg"
+  },
+  {
+    "name": "Dwight Schrute",
+    "wiki": "Dwight_Schrute",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/dwight-schrute.jpg"
+  },
+  {
+    "name": "Joey Tribbiani",
+    "wiki": "Joey_Tribbiani",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/joey-tribbiani.jpg"
+  },
+  {
+    "name": "Rachel Green",
+    "wiki": "Rachel_Green",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/rachel-green.jpg"
+  },
+  {
+    "name": "Chandler Bing",
+    "wiki": "Chandler_Bing",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/chandler-bing.jpg"
+  },
+  {
+    "name": "Saul Goodman",
+    "wiki": "Saul_Goodman",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/saul-goodman.jpg"
+  },
+  {
+    "name": "Tommy Shelby",
+    "wiki": "Thomas_Shelby",
+    "tags": [
+      "series"
+    ]
+  },
+  {
+    "name": "Ted Lasso",
+    "wiki": "Ted_Lasso",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/ted-lasso.jpg"
+  },
+  {
+    "name": "El Profesor (La casa de papel)",
+    "wiki": "The_Professor_(Money_Heist)",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/the-professor-money-heist.jpg"
+  },
+  {
+    "name": "Tokyo (La casa de papel)",
+    "wiki": "Tokyo_(Money_Heist)",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/tokyo-money-heist.jpg"
+  },
+  {
+    "name": "Berlín (La casa de papel)",
+    "wiki": "Berlin_(Money_Heist)",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/berlin-money-heist.jpg"
+  },
+  {
+    "name": "Seong Gi-hun (El juego del calamar)",
+    "wiki": "Seong_Gi-hun",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/seong-gi-hun-squid-game.jpg"
+  },
+  {
+    "name": "Young-hee (muñeca del calamar)",
+    "wiki": "Young-hee_(Squid_Game)",
+    "tags": [
+      "series"
+    ]
+  },
+  {
+    "name": "Vecna",
+    "wiki": "Vecna_(Stranger_Things)",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/vecna.jpg"
+  },
+  {
+    "name": "Steve Harrington",
+    "wiki": "Steve_Harrington",
+    "tags": [
+      "series"
+    ],
+    "image": "/portraits/steve-harrington.jpg"
+  },
+  {
+    "name": "Aang",
+    "wiki": "Aang",
+    "tags": [
+      "series",
+      "cartoon"
+    ],
+    "image": "/portraits/aang.jpg"
+  },
+  {
+    "name": "Zuko",
+    "wiki": "Zuko",
+    "tags": [
+      "series",
+      "cartoon"
+    ],
+    "image": "/portraits/zuko.jpg"
+  },
+  {
+    "name": "Katara",
+    "wiki": "Katara_(Avatar:_The_Last_Airbender)",
+    "tags": [
+      "series",
+      "cartoon"
+    ],
+    "image": "/portraits/katara.jpg"
+  },
+  {
+    "name": "Appa",
+    "wiki": "Appa_(Avatar:_The_Last_Airbender)",
+    "tags": [
+      "series",
+      "cartoon"
+    ],
+    "image": "/portraits/appa.jpg"
+  },
+  {
+    "name": "Ladybug (Prodigiosa)",
+    "wiki": "Ladybug_(Miraculous_Ladybug)",
+    "tags": [
+      "series",
+      "cartoon"
+    ],
+    "image": "/portraits/ladybug-miraculous.jpg"
+  },
+  {
+    "name": "Cat Noir",
+    "wiki": "Cat_Noir",
+    "tags": [
+      "series",
+      "cartoon"
+    ],
+    "image": "/portraits/cat-noir.jpg"
+  },
+  {
+    "name": "Carmen Sandiego",
+    "wiki": "Carmen_Sandiego",
+    "tags": [
+      "series",
+      "cartoon"
+    ]
+  },
+  {
+    "name": "He-Man",
+    "wiki": "He-Man",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/he-man.jpg"
+  },
+  {
+    "name": "Skeletor",
+    "wiki": "Skeletor",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/skeletor.jpg"
+  },
+  {
+    "name": "Shaggy",
+    "wiki": "Shaggy_Rogers",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/shaggy.jpg"
+  },
+  {
+    "name": "Vilma",
+    "wiki": "Velma_Dinkley",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/velma.jpg"
+  },
+  {
+    "name": "Pedro Picapiedra",
+    "wiki": "Fred_Flintstone",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/fred-flintstone.jpg"
+  },
+  {
+    "name": "Pablo Mármol",
+    "wiki": "Barney_Rubble",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/barney-rubble.jpg"
+  },
+  {
+    "name": "Popeye",
+    "wiki": "Popeye",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Olivia Olivo",
+    "wiki": "Olive_Oyl",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/olive-oyl.jpg"
+  },
+  {
+    "name": "Betty Boop",
+    "wiki": "Betty_Boop",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Pantera Rosa",
+    "wiki": "Pink_Panther_(character)",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/pink-panther.jpg"
+  },
+  {
+    "name": "Papá Pitufo",
+    "wiki": "Papa_Smurf",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/papa-smurf.jpg"
+  },
+  {
+    "name": "Pitufina",
+    "wiki": "Smurfette",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/smurfette.jpg"
+  },
+  {
+    "name": "Gargamel",
+    "wiki": "Gargamel",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/gargamel.jpg"
+  },
+  {
+    "name": "Dexter (Laboratorio)",
+    "wiki": "Dexter_(Dexter's_Laboratory)",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Johnny Bravo",
+    "wiki": "Johnny_Bravo",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Samurai Jack",
+    "wiki": "Samurai_Jack",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Princesa Chicle",
+    "wiki": "Princess_Bubblegum",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Rey Hielo",
+    "wiki": "Ice_King",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/ice-king.jpg"
+  },
+  {
+    "name": "BMO",
+    "wiki": "BMO",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Dipper Pines",
+    "wiki": "Dipper_Pines",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/dipper-pines.jpg"
+  },
+  {
+    "name": "Mabel Pines",
+    "wiki": "Mabel_Pines",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/mabel-pines.jpg"
+  },
+  {
+    "name": "Bill Cipher",
+    "wiki": "Bill_Cipher",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Tío Stan",
+    "wiki": "Grunkle_Stan",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/grunkle-stan.jpg"
+  },
+  {
+    "name": "Ben 10",
+    "wiki": "Ben_Tennyson",
+    "tags": [
+      "cartoon"
+    ],
+    "image": "/portraits/ben-10.jpg"
+  },
+  {
+    "name": "Kim Possible",
+    "wiki": "Kim_Possible",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Coraje el perro cobarde",
+    "wiki": "Courage_the_Cowardly_Dog",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Inspector Gadget",
+    "wiki": "Inspector_Gadget",
+    "tags": [
+      "cartoon"
+    ]
+  },
+  {
+    "name": "Edna Moda",
+    "wiki": "Edna_Mode",
+    "tags": [
+      "disney",
+      "movies"
+    ],
+    "image": "/portraits/edna-mode.jpg"
+  },
+  {
+    "name": "Mirabel Madrigal",
+    "wiki": "Mirabel_Madrigal",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/mirabel-madrigal.jpg"
+  },
+  {
+    "name": "Bruno Madrigal",
+    "wiki": "Bruno_Madrigal",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Alegría (Del revés)",
+    "wiki": "Joy_(Inside_Out)",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/joy-inside-out.jpg"
+  },
+  {
+    "name": "Tristeza (Del revés)",
+    "wiki": "Sadness_(Inside_Out)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Ira (Del revés)",
+    "wiki": "Anger_(Inside_Out)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Sullivan (Monstruos, S.A.)",
+    "wiki": "James_P._Sullivan",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Mike Wazowski",
+    "wiki": "Mike_Wazowski",
+    "tags": [
+      "disney"
+    ],
+    "image": "/portraits/mike-wazowski.jpg"
+  },
+  {
+    "name": "Boo (Monstruos, S.A.)",
+    "wiki": "Boo_(Monsters,_Inc.)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Jessie (Toy Story)",
+    "wiki": "Jessie_(Toy_Story)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Rex (Toy Story)",
+    "wiki": "Rex_(Toy_Story)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Hamm",
+    "wiki": "Hamm_(Toy_Story)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Señor Patata",
+    "wiki": "Mr._Potato_Head",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Remy (Ratatouille)",
+    "wiki": "Remy_(Ratatouille)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Carl Fredricksen",
+    "wiki": "Carl_Fredricksen",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Dug (Up)",
+    "wiki": "Dug_(Up)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Señor Increíble",
+    "wiki": "Mr._Incredible",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Elastigirl",
+    "wiki": "Elastigirl",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Síndrome",
+    "wiki": "Syndrome_(The_Incredibles)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Miguel (Coco)",
+    "wiki": "Miguel_Rivera",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Héctor (Coco)",
+    "wiki": "Héctor_(Coco)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Ernesto de la Cruz",
+    "wiki": "Ernesto_de_la_Cruz",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Bella",
+    "wiki": "Belle_(Disney_character)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Bestia",
+    "wiki": "Beast_(Beauty_and_the_Beast)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Gastón",
+    "wiki": "Gaston_(Beauty_and_the_Beast)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Lumière",
+    "wiki": "Lumiere_(Beauty_and_the_Beast)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Ariel",
+    "wiki": "Ariel_(The_Little_Mermaid)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Sebastián (La sirenita)",
+    "wiki": "Sebastian_(The_Little_Mermaid)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Flounder",
+    "wiki": "Flounder_(The_Little_Mermaid)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Peter Pan",
+    "wiki": "Peter_Pan_(Disney_character)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Capitán Garfio",
+    "wiki": "Captain_Hook",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Hades (Hércules)",
+    "wiki": "Hades_(Disney)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Hércules",
+    "wiki": "Hercules_(Disney_character)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Megara",
+    "wiki": "Megara_(Disney)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Quasimodo",
+    "wiki": "Quasimodo",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Frollo",
+    "wiki": "Judge_Claude_Frollo",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Jack Skellington",
+    "wiki": "Jack_Skellington",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Sally",
+    "wiki": "Sally_(The_Nightmare_Before_Christmas)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Mérida",
+    "wiki": "Merida_(Brave)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Flynn Rider",
+    "wiki": "Flynn_Rider",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Pinocho",
+    "wiki": "Pinocchio",
+    "tags": [
+      "disney",
+      "books"
+    ]
+  },
+  {
+    "name": "Pepito Grillo",
+    "wiki": "Jiminy_Cricket",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Dumbo",
+    "wiki": "Dumbo",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Bambi",
+    "wiki": "Bambi",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Tambor (Bambi)",
+    "wiki": "Thumper_(Bambi)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "name": "Po (Kung Fu Panda)",
+    "wiki": "Po_(Kung_Fu_Panda)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Maestro Shifu",
+    "wiki": "Master_Shifu",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Desdentado",
+    "wiki": "Toothless",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Hipo",
+    "wiki": "Hiccup_Horrendous_Haddock_III",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Gru",
+    "wiki": "Gru_(Despicable_Me)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Minion",
+    "wiki": "Minions_(Despicable_Me)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Alex (Madagascar)",
+    "wiki": "Alex_the_Lion",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Rey Julien",
+    "wiki": "King_Julien_XIII",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Sid (Ice Age)",
+    "wiki": "Sid_(Ice_Age)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Scrat",
+    "wiki": "Scrat",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Manny (Ice Age)",
+    "wiki": "Manny_(Ice_Age)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Willy Wonka",
+    "wiki": "Willy_Wonka",
+    "tags": [
+      "movies",
+      "books"
+    ]
+  },
+  {
+    "name": "Mary Poppins",
+    "wiki": "Mary_Poppins_(character)",
+    "tags": [
+      "movies",
+      "books"
+    ]
+  },
+  {
+    "name": "Matilda",
+    "wiki": "Matilda_Wormwood",
+    "tags": [
+      "movies",
+      "books"
+    ]
+  },
+  {
+    "name": "Coraline",
+    "wiki": "Coraline_Jones",
+    "tags": [
+      "movies",
+      "books"
+    ]
+  },
+  {
+    "name": "Eduardo Manostijeras",
+    "wiki": "Edward_Scissorhands_(character)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Neo",
+    "wiki": "Neo_(The_Matrix)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Morpheus",
+    "wiki": "Morpheus_(The_Matrix)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Trinity",
+    "wiki": "Trinity_(The_Matrix)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Rocky Balboa",
+    "wiki": "Rocky_Balboa",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Vito Corleone",
+    "wiki": "Vito_Corleone",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Hannibal Lecter",
+    "wiki": "Hannibal_Lecter",
+    "tags": [
+      "movies",
+      "books"
+    ]
+  },
+  {
+    "name": "Freddy Krueger",
+    "wiki": "Freddy_Krueger",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Jason Voorhees",
+    "wiki": "Jason_Voorhees",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Chucky",
+    "wiki": "Chucky_(Child's_Play)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "E.T.",
+    "wiki": "E.T._(character)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Marshmallow Man (Cazafantasmas)",
+    "wiki": "Stay_Puft_Marshmallow_Man",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Kevin McCallister",
+    "wiki": "Kevin_McCallister",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Buddy (Elf)",
+    "wiki": "Buddy_(Elf)",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "name": "Dorothy (Oz)",
+    "wiki": "Dorothy_Gale",
+    "tags": [
+      "movies",
+      "books"
+    ]
+  },
+  {
+    "name": "Bruja Mala del Oeste",
+    "wiki": "Wicked_Witch_of_the_West",
+    "tags": [
+      "movies",
+      "books"
+    ]
+  },
+  {
+    "name": "Espantapájaros (Oz)",
+    "wiki": "Scarecrow_(Oz)",
+    "tags": [
+      "movies",
+      "books"
+    ]
+  },
+  {
+    "name": "Alicia (País de las Maravillas)",
+    "wiki": "Alice_(Alice's_Adventures_in_Wonderland)",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Sombrerero Loco",
+    "wiki": "Mad_Hatter",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Gato de Cheshire",
+    "wiki": "Cheshire_Cat",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Reina de Corazones",
+    "wiki": "Queen_of_Hearts_(Alice's_Adventures_in_Wonderland)",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Aslan",
+    "wiki": "Aslan",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Bruja Blanca",
+    "wiki": "White_Witch",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Bilbo Bolsón",
+    "wiki": "Bilbo_Baggins",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Sam Gamyi",
+    "wiki": "Samwise_Gamgee",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Galadriel",
+    "wiki": "Galadriel",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Saruman",
+    "wiki": "Saruman",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Hagrid",
+    "wiki": "Rubeus_Hagrid",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Dobby",
+    "wiki": "Dobby",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Luna Lovegood",
+    "wiki": "Luna_Lovegood",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Bellatrix Lestrange",
+    "wiki": "Bellatrix_Lestrange",
+    "tags": [
+      "books",
+      "movies"
+    ]
+  },
+  {
+    "name": "Ghost (Ant-Man)",
+    "wiki": "Ghost_(Marvel_Comics)",
+    "tags": [
+      "marvel"
+    ]
+  },
+  {
+    "name": "Mysterio",
+    "wiki": "Mysterio",
+    "tags": [
+      "marvel"
+    ]
+  },
+  {
+    "name": "Killmonger",
+    "wiki": "Erik_Killmonger",
+    "tags": [
+      "marvel"
+    ]
+  },
+  {
+    "name": "Ultron",
+    "wiki": "Ultron",
+    "tags": [
+      "marvel"
+    ]
+  },
+  {
+    "name": "Red Skull",
+    "wiki": "Red_Skull",
+    "tags": [
+      "marvel"
+    ]
+  },
+  {
+    "name": "Pingüino",
+    "wiki": "Penguin_(character)",
+    "tags": [
+      "dc"
+    ]
+  },
+  {
+    "name": "Enigma (Riddler)",
+    "wiki": "Riddler",
+    "tags": [
+      "dc"
+    ]
+  },
+  {
+    "name": "Dos Caras",
+    "wiki": "Two-Face",
+    "tags": [
+      "dc"
+    ]
+  },
+  {
+    "name": "Bane",
+    "wiki": "Bane_(DC_Comics)",
+    "tags": [
+      "dc"
+    ]
+  },
+  {
+    "name": "Hiedra Venenosa",
+    "wiki": "Poison_Ivy",
+    "tags": [
+      "dc"
+    ]
+  },
+  {
+    "name": "Linterna Verde",
+    "wiki": "Green_Lantern",
+    "tags": [
+      "dc"
+    ]
+  },
+  {
+    "name": "Cyborg",
+    "wiki": "Cyborg_(DC_Comics)",
+    "tags": [
+      "dc"
+    ]
+  },
+  {
+    "name": "Shazam",
+    "wiki": "Shazam_(character)",
+    "tags": [
+      "dc"
+    ]
+  },
+  {
+    "name": "Bulma",
+    "wiki": "Bulma",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Trunks",
+    "wiki": "Trunks_(Dragon_Ball)",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Majin Buu",
+    "wiki": "Majin_Buu",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Cell",
+    "wiki": "Cell_(Dragon_Ball)",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Itachi",
+    "wiki": "Itachi_Uchiha",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Sakura",
+    "wiki": "Sakura_Haruno",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Gaara",
+    "wiki": "Gaara",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Nami",
+    "wiki": "Nami_(One_Piece)",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Sanji",
+    "wiki": "Sanji",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Chopper",
+    "wiki": "Tony_Tony_Chopper",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Mikasa",
+    "wiki": "Mikasa_Ackerman",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "All Might",
+    "wiki": "All_Might",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Uraraka",
+    "wiki": "Ochaco_Uraraka",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Spike Spiegel",
+    "wiki": "Spike_Spiegel",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Edward Elric",
+    "wiki": "Edward_Elric",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Light Yagami",
+    "wiki": "Light_Yagami",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "L (Death Note)",
+    "wiki": "L_(Death_Note)",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Gon",
+    "wiki": "Gon_Freecss",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Killua",
+    "wiki": "Killua_Zoldyck",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Ponyo",
+    "wiki": "Ponyo",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Howl",
+    "wiki": "Howl_(Howl's_Moving_Castle)",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Calcifer",
+    "wiki": "Calcifer",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Jiji",
+    "wiki": "Jiji_(Kiki's_Delivery_Service)",
+    "tags": [
+      "anime"
+    ]
+  },
+  {
+    "name": "Toad",
+    "wiki": "Toad_(Nintendo)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Wario",
+    "wiki": "Wario",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Waluigi",
+    "wiki": "Waluigi",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Ganon",
+    "wiki": "Ganon",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Rey Dedede",
+    "wiki": "King_Dedede",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Meta Knight",
+    "wiki": "Meta_Knight",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Charmander",
+    "wiki": "Charmander",
+    "tags": [
+      "games",
+      "anime"
+    ]
+  },
+  {
+    "name": "Squirtle",
+    "wiki": "Squirtle",
+    "tags": [
+      "games",
+      "anime"
+    ]
+  },
+  {
+    "name": "Bulbasaur",
+    "wiki": "Bulbasaur",
+    "tags": [
+      "games",
+      "anime"
+    ]
+  },
+  {
+    "name": "Jigglypuff",
+    "wiki": "Jigglypuff",
+    "tags": [
+      "games",
+      "anime"
+    ]
+  },
+  {
+    "name": "Snorlax",
+    "wiki": "Snorlax",
+    "tags": [
+      "games",
+      "anime"
+    ]
+  },
+  {
+    "name": "Gengar",
+    "wiki": "Gengar",
+    "tags": [
+      "games",
+      "anime"
+    ]
+  },
+  {
+    "name": "Eevee",
+    "wiki": "Eevee",
+    "tags": [
+      "games",
+      "anime"
+    ]
+  },
+  {
+    "name": "Lucario",
+    "wiki": "Lucario",
+    "tags": [
+      "games",
+      "anime"
+    ]
+  },
+  {
+    "name": "Ryu",
+    "wiki": "Ryu_(Street_Fighter)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Chun-Li",
+    "wiki": "Chun-Li",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Scorpion",
+    "wiki": "Scorpion_(Mortal_Kombat)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Sub-Zero",
+    "wiki": "Sub-Zero_(Mortal_Kombat)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Mega Man",
+    "wiki": "Mega_Man",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Sans",
+    "wiki": "Sans_(Undertale)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Cuphead",
+    "wiki": "Cuphead",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Aloy",
+    "wiki": "Aloy",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Arthur Morgan",
+    "wiki": "Arthur_Morgan",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "CJ (GTA)",
+    "wiki": "Carl_Johnson",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Agent 47",
+    "wiki": "Agent_47",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Ezio Auditore",
+    "wiki": "Ezio_Auditore_da_Firenze",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Dante (Devil May Cry)",
+    "wiki": "Dante_(Devil_May_Cry)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Leon Kennedy",
+    "wiki": "Leon_S._Kennedy",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Jill Valentine",
+    "wiki": "Jill_Valentine",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Gordon Freeman",
+    "wiki": "Gordon_Freeman",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "GLaDOS",
+    "wiki": "GLaDOS",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Chell (Portal)",
+    "wiki": "Chell_(Portal)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Tracer",
+    "wiki": "Tracer_(Overwatch)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Tom Nook",
+    "wiki": "Tom_Nook",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Banjo",
+    "wiki": "Banjo_(Banjo-Kazooie)",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Rayman",
+    "wiki": "Rayman",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Red (Angry Birds)",
+    "wiki": "Angry_Birds",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "name": "Gecko de Geico",
+    "wiki": "Geico_Gecko",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "M&M Rojo",
+    "wiki": "M&M's_(characters)",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "Capitán Crunch",
+    "wiki": "Cap'n_Crunch",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "Sam el Tucán",
+    "wiki": "Toucan_Sam",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "Snap (Kellogg’s)",
+    "wiki": "Snap,_Crackle_and_Pop",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "Coronel Sanders",
+    "wiki": "Colonel_Sanders",
+    "tags": [
+      "ads",
+      "famous"
+    ]
+  },
+  {
+    "name": "Rey de Burger King",
+    "wiki": "The_Burger_King_(mascot)",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "Señor Pringles",
+    "wiki": "Julius_Pringles",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "Pato de Aflac",
+    "wiki": "Aflac_Duck",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "Juan Valdez",
+    "wiki": "Juan_Valdez_(character)",
+    "tags": [
+      "ads"
+    ]
+  },
+  {
+    "name": "Adele",
+    "wiki": "Adele",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Ed Sheeran",
+    "wiki": "Ed_Sheeran",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Bruno Mars",
+    "wiki": "Bruno_Mars",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Lady Gaga",
+    "wiki": "Lady_Gaga",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Justin Bieber",
+    "wiki": "Justin_Bieber",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Ariana Grande",
+    "wiki": "Ariana_Grande",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Harry Styles",
+    "wiki": "Harry_Styles",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Karol G",
+    "wiki": "Karol_G",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "J Balvin",
+    "wiki": "J_Balvin",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Daddy Yankee",
+    "wiki": "Daddy_Yankee",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Aitana",
+    "wiki": "Aitana_(singer)",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Quevedo",
+    "wiki": "Quevedo_(singer)",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "C. Tangana",
+    "wiki": "C._Tangana",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Alejandro Sanz",
+    "wiki": "Alejandro_Sanz",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Julio Iglesias",
+    "wiki": "Julio_Iglesias",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Enrique Iglesias",
+    "wiki": "Enrique_Iglesias",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Penélope Cruz",
+    "wiki": "Penélope_Cruz",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Antonio Banderas",
+    "wiki": "Antonio_Banderas",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Javier Bardem",
+    "wiki": "Javier_Bardem",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Fernando Alonso",
+    "wiki": "Fernando_Alonso",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Pau Gasol",
+    "wiki": "Pau_Gasol",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Chiquito de la Calzada",
+    "wiki": "Chiquito_de_la_Calzada",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Will Smith",
+    "wiki": "Will_Smith",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Leonardo DiCaprio",
+    "wiki": "Leonardo_DiCaprio",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Brad Pitt",
+    "wiki": "Brad_Pitt",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Angelina Jolie",
+    "wiki": "Angelina_Jolie",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Tom Cruise",
+    "wiki": "Tom_Cruise",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Johnny Depp",
+    "wiki": "Johnny_Depp",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Emma Watson",
+    "wiki": "Emma_Watson",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Daniel Radcliffe",
+    "wiki": "Daniel_Radcliffe",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Robert Downey Jr.",
+    "wiki": "Robert_Downey_Jr.",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Chris Hemsworth",
+    "wiki": "Chris_Hemsworth",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Chris Evans",
+    "wiki": "Chris_Evans_(actor)",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Margot Robbie",
+    "wiki": "Margot_Robbie",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Gal Gadot",
+    "wiki": "Gal_Gadot",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Henry Cavill",
+    "wiki": "Henry_Cavill",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Millie Bobby Brown",
+    "wiki": "Millie_Bobby_Brown",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Morgan Freeman",
+    "wiki": "Morgan_Freeman",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Samuel L. Jackson",
+    "wiki": "Samuel_L._Jackson",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Jackie Chan",
+    "wiki": "Jackie_Chan",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Stephen Hawking",
+    "wiki": "Stephen_Hawking",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Greta Thunberg",
+    "wiki": "Greta_Thunberg",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Papa Francisco",
+    "wiki": "Pope_Francis",
+    "tags": [
+      "famous"
+    ]
+  },
+  {
+    "name": "Isabel II",
+    "wiki": "Queen_Elizabeth_II",
+    "tags": [
+      "famous"
+    ]
+  }
 ]

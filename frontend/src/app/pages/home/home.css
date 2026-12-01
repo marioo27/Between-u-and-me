@@ -15,6 +15,12 @@
   z-index: 1;
 }
 
+/* Must beat `.home > :not(.atmosphere)` specificity so the menu panel
+   paints above the hero (dropdown overlaps the video). */
+.home > .masthead {
+  z-index: 20;
+}
+
 .masthead {
   position: relative;
   height: 3.5rem;
@@ -128,6 +134,8 @@
   display: block;
   background: var(--brand-navy);
   border: 0;
+  /* Decorative only — never steal clicks from the site menu. */
+  pointer-events: none;
 }
 
 .hero__grid {
