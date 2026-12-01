@@ -3124,28 +3124,32 @@
     "tags": [
       "movies",
       "books"
-    ]
+    ],
+    "image": "/portraits/hannibal-lecter.jpg"
   },
   {
     "name": "Freddy Krueger",
     "wiki": "Freddy_Krueger",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/freddy-krueger.jpg"
   },
   {
     "name": "Jason Voorhees",
     "wiki": "Jason_Voorhees",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/jason-voorhees.jpg"
   },
   {
     "name": "Chucky",
     "wiki": "Chucky_(Child's_Play)",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/chucky.jpg"
   },
   {
     "name": "E.T.",
@@ -3159,7 +3163,8 @@
     "wiki": "Stay_Puft_Marshmallow_Man",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/stay-puft-marshmallow-man.jpg"
   },
   {
     "name": "Kevin McCallister",
@@ -3173,7 +3178,8 @@
     "wiki": "Buddy_(Elf)",
     "tags": [
       "movies"
-    ]
+    ],
+    "image": "/portraits/buddy-elf.jpg"
   },
   {
     "name": "Dorothy (Oz)",
@@ -3181,7 +3187,8 @@
     "tags": [
       "movies",
       "books"
-    ]
+    ],
+    "image": "/portraits/dorothy-gale.jpg"
   },
   {
     "name": "Bruja Mala del Oeste",
@@ -3205,7 +3212,8 @@
     "tags": [
       "books",
       "movies"
-    ]
+    ],
+    "image": "/portraits/alice-wonderland.jpg"
   },
   {
     "name": "Sombrerero Loco",
@@ -3221,7 +3229,8 @@
     "tags": [
       "books",
       "movies"
-    ]
+    ],
+    "image": "/portraits/cheshire-cat.jpg"
   },
   {
     "name": "Reina de Corazones",
