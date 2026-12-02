@@ -69,7 +69,7 @@ Settings menu (☰) is shown once in the [Español](#capturas-ejemplos) screensh
 
 #### Room — create or join
 
-![Room hub](docs/screenshots/room-join-en.png)
+![Room hub](docs/screenshots/room-hub-en.png)
 
 #### Room — lobby (host adds seats, then starts)
 
@@ -268,7 +268,7 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego 
 
 #### Sala — crear o unirse
 
-![Hub de sala](docs/screenshots/room-join-es.png)
+![Hub de sala](docs/screenshots/room-hub-es.png)
 
 #### Sala — lobby (el host añade asientos y empieza)
 

@@ -15,9 +15,13 @@
   z-index: 1;
 }
 
+/* Must beat `.room > :not(.atmosphere)` so the ☰ panel paints above die buttons. */
+.room > .room__bar {
+  z-index: 40;
+}
+
 .room__bar {
   position: relative;
-  z-index: 40;
   height: 3.5rem;
   border-bottom: var(--rule-bar) solid var(--color-ink);
   background: transparent;

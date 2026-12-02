@@ -21,9 +21,13 @@
   z-index: 1;
 }
 
+/* Must beat `.game > :not(.atmosphere)` so the ☰ panel paints above die buttons. */
+.game > .game__bar {
+  z-index: 40;
+}
+
 .game__bar {
   position: relative;
-  z-index: 40;
   flex-shrink: 0;
   height: 3.5rem;
   border-bottom: var(--rule-bar) solid var(--color-ink);
