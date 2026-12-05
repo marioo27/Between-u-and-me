@@ -1,0 +1,96 @@
+.player-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.player-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-rule);
+  touch-action: none;
+  will-change: transform;
+}
+
+.player-list__row--dragging {
+  position: relative;
+  z-index: 1;
+  background: color-mix(in oklab, var(--color-accent) 18%, transparent);
+  box-shadow: 0 0.35rem 0.85rem color-mix(in oklab, #111 12%, transparent);
+}
+
+.player-list__drag {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.player-list__drag:active {
+  cursor: grabbing;
+}
+
+.player-list__drag span {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-ink);
+  opacity: 0.55;
+}
+
+.player-list__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-paper) 70%, white);
+  color: var(--color-ink);
+  font: 600 var(--text-md) / 1.2 var(--font-body);
+}
+
+.player-list__name:focus {
+  outline: none;
+  border-color: var(--color-ink);
+}
+
+.player-list__name--ro {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-list__remove {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-muted);
+  font: 700 1.35rem / 1 var(--font-display);
+  cursor: pointer;
+}
+
+.player-list__remove:hover,
+.player-list__remove:focus-visible {
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  outline: none;
+}

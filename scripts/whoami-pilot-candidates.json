@@ -1,0 +1,201 @@
+[
+  {
+    "nameEs": "Rosalía",
+    "nameEn": "Rosalía",
+    "wiki": "Rosalía_(singer)",
+    "tags": [
+      "people",
+      "music"
+    ]
+  },
+  {
+    "nameEs": "Bad Bunny",
+    "nameEn": "Bad Bunny",
+    "wiki": "Bad_Bunny",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "role": "cantante"
+  },
+  {
+    "nameEs": "Lionel Messi",
+    "nameEn": "Lionel Messi",
+    "wiki": "Lionel_Messi",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "role": "deportista"
+  },
+  {
+    "nameEs": "Rafael Nadal",
+    "nameEn": "Rafael Nadal",
+    "wiki": "Rafael_Nadal",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "role": "deportista"
+  },
+  {
+    "nameEs": "Pedro Pascal",
+    "nameEn": "Pedro Pascal",
+    "wiki": "Pedro_Pascal",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "role": "actor"
+  },
+  {
+    "nameEs": "Penélope Cruz",
+    "nameEn": "Penélope Cruz",
+    "wiki": "Penélope_Cruz",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "role": "actriz"
+  },
+  {
+    "nameEs": "Andreu Buenafuente",
+    "nameEn": "Andreu Buenafuente",
+    "wiki": "Andreu_Buenafuente",
+    "tags": [
+      "people",
+      "tv"
+    ],
+    "role": "cómico"
+  },
+  {
+    "nameEs": "Berto Romero",
+    "nameEn": "Berto Romero",
+    "wiki": "Berto_Romero",
+    "tags": [
+      "people",
+      "tv"
+    ],
+    "role": "cómico"
+  },
+  {
+    "nameEs": "Ibai Llanos",
+    "nameEn": "Ibai Llanos",
+    "wiki": "Ibai_Llanos",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "role": "streamer"
+  },
+  {
+    "nameEs": "ElRubius",
+    "nameEn": "ElRubius",
+    "wiki": "Elrubius",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "role": "youtuber"
+  },
+  {
+    "nameEs": "Albert Einstein",
+    "nameEn": "Albert Einstein",
+    "wiki": "Albert_Einstein",
+    "tags": [
+      "people",
+      "history"
+    ],
+    "role": "científico"
+  },
+  {
+    "nameEs": "Frida Kahlo",
+    "nameEn": "Frida Kahlo",
+    "wiki": "Frida_Kahlo",
+    "tags": [
+      "people",
+      "history"
+    ],
+    "role": "artista"
+  },
+  {
+    "nameEs": "Darth Vader",
+    "nameEn": "Darth Vader",
+    "wiki": "Darth_Vader",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "nameEs": "Jack Sparrow",
+    "nameEn": "Jack Sparrow",
+    "wiki": "Jack_Sparrow",
+    "tags": [
+      "movies"
+    ]
+  },
+  {
+    "nameEs": "Eleven",
+    "nameEn": "Eleven",
+    "wiki": "Eleven_(Stranger_Things)",
+    "tags": [
+      "series"
+    ]
+  },
+  {
+    "nameEs": "Wednesday Addams",
+    "nameEn": "Wednesday Addams",
+    "wiki": "Wednesday_Addams",
+    "tags": [
+      "series"
+    ]
+  },
+  {
+    "nameEs": "Elsa",
+    "nameEn": "Elsa",
+    "wiki": "Elsa_(Frozen)",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "nameEs": "Mickey Mouse",
+    "nameEn": "Mickey Mouse",
+    "wiki": "Mickey_Mouse",
+    "tags": [
+      "disney"
+    ]
+  },
+  {
+    "nameEs": "Spider-Man",
+    "nameEn": "Spider-Man",
+    "wiki": "Spider-Man",
+    "tags": [
+      "marvel"
+    ]
+  },
+  {
+    "nameEs": "Iron Man",
+    "nameEn": "Iron Man",
+    "wiki": "Iron_Man",
+    "tags": [
+      "marvel"
+    ]
+  },
+  {
+    "nameEs": "Bugs Bunny",
+    "nameEn": "Bugs Bunny",
+    "wiki": "Bugs_Bunny",
+    "tags": [
+      "cartoons"
+    ]
+  },
+  {
+    "nameEs": "Pikachu",
+    "nameEn": "Pikachu",
+    "wiki": "Pikachu",
+    "tags": [
+      "cartoons"
+    ]
+  }
+]

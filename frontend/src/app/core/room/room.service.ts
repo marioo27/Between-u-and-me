@@ -46,7 +46,7 @@ export class RoomService {
         this.waking.set(false);
         this.error.set(null);
         clearTimeout(failTimer);
-        socket.off('connect', onConnect);
+        // Keep connect listener: mobile reconnects need rejoin.
         socket.off('connect_error', onTransientError);
         resolve();
       };
@@ -64,7 +64,21 @@ export class RoomService {
         reject(new Error(message));
       };
 
-      const onConnect = () => finishOk();
+      const rejoinIfNeeded = () => {
+        const code = this.roomCode;
+        if (!code) return;
+        void this.join(code).catch(() => {
+          /* error signal set by join */
+        });
+      };
+      const onConnect = () => {
+        if (!settled) {
+          finishOk();
+          return;
+        }
+        // Later connects (mobile background / transport swap): rebind device.
+        rejoinIfNeeded();
+      };
       const onTransientError = () => {
         this.waking.set(true);
       };
@@ -83,14 +97,7 @@ export class RoomService {
       socket.on('room:error', (payload: { message?: string }) => {
         this.error.set(payload?.message ?? 'Error');
       });
-      socket.io.on('reconnect', () => {
-        const code = this.roomCode;
-        if (code) {
-          void this.join(code).catch(() => {
-            /* error signal set by join */
-          });
-        }
-      });
+      socket.io.on('reconnect', rejoinIfNeeded);
 
       void fetch(`${environment.apiUrl}/api/health`).catch(() => {
         /* wake attempt (Render free tier) */
@@ -168,14 +175,52 @@ export class RoomService {
     await this.emit('room:removeSeat', { code, seatId });
   }
 
+  async renameSeat(seatId: string, name: string): Promise<void> {
+    const code = this.state()?.code;
+    if (!code) return;
+    this.state.update((st) => {
+      if (!st) return st;
+      return {
+        ...st,
+        seats: st.seats.map((s) => (s.id === seatId ? { ...s, name } : s)),
+      };
+    });
+    await this.emit('room:renameSeat', { code, seatId, name });
+  }
+
+  async reorderSeats(orderedIds: string[]): Promise<void> {
+    const code = this.state()?.code;
+    if (!code) return;
+    this.state.update((st) => {
+      if (!st) return st;
+      const byId = new Map(st.seats.map((s) => [s.id, s]));
+      const seats = orderedIds
+        .map((id) => byId.get(id))
+        .filter((s): s is (typeof st.seats)[number] => !!s);
+      if (seats.length !== st.seats.length) return st;
+      return { ...st, seats };
+    });
+    await this.emit('room:reorderSeats', { code, orderedIds });
+  }
+
   async claim(seatIds: string[]): Promise<void> {
     const code = this.state()?.code;
     if (!code) return;
-    const res = await this.emit<{ ok: boolean; error?: string }>('room:claim', {
+    const res = await this.emit<{
+      ok: boolean;
+      state?: PublicRoomState;
+      error?: string;
+    }>('room:claim', {
       code,
       seatIds,
     });
     if (!res.ok) throw new Error(res.error ?? 'Claim failed');
+    // Apply ack state immediately so yourSecrets / visibleCharacters are
+    // present even if the broadcast room:state is delayed or dropped.
+    if (res.state) {
+      this.state.set(res.state);
+      this.roomCode = res.state.code;
+    }
   }
 
   async start(payload?: {

@@ -18,6 +18,16 @@ alwaysApply: true
 - Any new/changed/removed UI string in `frontend/src/app/core/i18n/i18n.ts` must update **`es` and `en` in the same change**. Never leave EN for later.
 - Content banks `*-es.json` / `*-en.json`: same rule when editing a pair.
 
+## Player games (setup list)
+
+Any game (or room lobby) with a **list of named players/seats** must support the same setup UX **before the round starts**:
+
+1. **Edit name** anytime in setup (inline input).
+2. **Reorder** with drag handles on the **left**.
+3. **Remove** with **×** on the **right**.
+
+Reuse `frontend/src/app/shared/player-setup-list/` (do not invent a one-off list). In rooms, host-only edits; sync rename/reorder/remove to all devices. Applies to Impostor, Who Am I, and **any future player-based game**.
+
 ## Documentation confirmation
 
 When code changes **contradict** `README.md` / repo docs, or add a **relevant feature not documented** there:

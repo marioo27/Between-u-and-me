@@ -3,6 +3,8 @@ import { Injectable, signal } from '@angular/core';
 export type WhoamiCharacter = {
   name: string;
   wiki?: string;
+  /** One word for real people (cantante, actor…); omit for fiction. */
+  role?: string;
   /** Bundled `/portraits/...` or absolute Wikimedia URL; preferred over live wiki. */
   image?: string;
   tags?: string[];

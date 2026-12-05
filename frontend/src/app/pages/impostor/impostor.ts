@@ -2,21 +2,18 @@ import { HttpClient } from '@angular/common/http';
 import {
   Component,
   DestroyRef,
-  ElementRef,
   HostListener,
-  Injector,
-  afterNextRender,
   computed,
   effect,
   inject,
   signal,
-  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
+import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   DealtPlayer,
@@ -50,7 +47,7 @@ const WORD_FILES: Record<Locale, string> = {
 };
 
 @Component({
-  imports: [RouterLink, SiteMenu, GameAtmosphere],
+  imports: [RouterLink, SiteMenu, GameAtmosphere, PlayerSetupList],
   selector: 'app-impostor',
   styleUrl: './impostor.css',
   templateUrl: './impostor.html',
@@ -64,8 +61,6 @@ export class Impostor {
   private readonly http = inject(HttpClient);
   private readonly i18n = inject(I18nService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly injector = inject(Injector);
-  private readonly namesList = viewChild<ElementRef<HTMLElement>>('namesList');
 
   protected readonly atm = GAME_ATMOSPHERE.impostor;
   protected readonly t = this.i18n.t;
@@ -87,7 +82,6 @@ export class Impostor {
   protected readonly round = signal<ImpostorRound | null>(null);
   protected readonly revealIndex = signal(0);
   protected readonly holding = signal(false);
-  protected readonly dragFrom = signal<number | null>(null);
   /** True after the current player has opened the card at least once. */
   protected readonly hasRevealed = signal(false);
   protected readonly showHowTo = signal(false);
@@ -191,50 +185,24 @@ export class Impostor {
     this.syncImpostorSelection();
   }
 
-  protected removeName(index: number): void {
-    this.players.update((list) => list.filter((_, i) => i !== index));
+  protected renamePlayer(event: { id: string; name: string }): void {
+    this.players.update((list) =>
+      list.map((p) => (p.id === event.id ? { ...p, name: event.name } : p)),
+    );
+  }
+
+  protected removePlayerById(id: string): void {
+    this.players.update((list) => list.filter((p) => p.id !== id));
     this.syncImpostorSelection();
   }
 
-  protected startReorder(index: number, event: PointerEvent): void {
-    if (event.button !== 0) {
-      return;
-    }
-    event.preventDefault();
-    const target = event.currentTarget;
-    if (target instanceof HTMLElement) {
-      target.setPointerCapture(event.pointerId);
-    }
-    this.dragFrom.set(index);
-  }
-
-  protected moveReorder(event: PointerEvent): void {
-    const from = this.dragFrom();
-    if (from === null) {
-      return;
-    }
-    const hit = document.elementFromPoint(event.clientX, event.clientY);
-    const row = hit instanceof Element ? hit.closest('[data-name-index]') : null;
-    if (!(row instanceof HTMLElement)) {
-      return;
-    }
-    const to = Number(row.dataset['nameIndex']);
-    if (!Number.isInteger(to) || to === from) {
-      return;
-    }
-    this.animateReorder(() => {
-      this.players.update((list) => {
-        const next = [...list];
-        const [item] = next.splice(from, 1);
-        next.splice(to, 0, item!);
-        return next;
-      });
-      this.dragFrom.set(to);
+  protected reorderPlayers(event: { from: number; to: number }): void {
+    this.players.update((list) => {
+      const next = [...list];
+      const [item] = next.splice(event.from, 1);
+      next.splice(event.to, 0, item!);
+      return next;
     });
-  }
-
-  protected endReorder(): void {
-    this.dragFrom.set(null);
   }
 
   protected toggleCategoriesOpen(): void {
@@ -298,6 +266,14 @@ export class Impostor {
 
   protected holdStart(event: Event): void {
     event.preventDefault();
+    const target = event.currentTarget;
+    if (target instanceof HTMLElement && event instanceof PointerEvent) {
+      try {
+        target.setPointerCapture(event.pointerId);
+      } catch {
+        /* ignore */
+      }
+    }
     this.holding.set(true);
     this.hasRevealed.set(true);
   }
@@ -406,50 +382,4 @@ export class Impostor {
     );
   }
 
-  private animateReorder(mutate: () => void): void {
-    const root = this.namesList()?.nativeElement;
-    if (!root) {
-      mutate();
-      return;
-    }
-
-    const before = new Map<string, DOMRect>();
-    for (const row of Array.from(
-      root.querySelectorAll<HTMLElement>('.setup__name-row'),
-    )) {
-      const id = row.dataset['nameId'];
-      if (id) {
-        before.set(id, row.getBoundingClientRect());
-      }
-    }
-
-    mutate();
-
-    afterNextRender(
-      () => {
-        for (const row of Array.from(
-          root.querySelectorAll<HTMLElement>('.setup__name-row'),
-        )) {
-          const id = row.dataset['nameId'];
-          if (!id) continue;
-          const first = before.get(id);
-          if (!first) continue;
-          const last = row.getBoundingClientRect();
-          const dy = first.top - last.top;
-          if (Math.abs(dy) < 1) continue;
-          row.animate(
-            [
-              { transform: `translateY(${dy}px)` },
-              { transform: 'translateY(0)' },
-            ],
-            {
-              duration: 240,
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            },
-          );
-        }
-      },
-      { injector: this.injector },
-    );
-  }
 }

@@ -32,6 +32,7 @@ export function startWhoAmI(room: Room, locale: 'es' | 'en' = 'es'): void {
     characters.set(seat.id, {
       name: entry.name,
       wiki: entry.wiki,
+      role: entry.role,
       image: entry.image,
     });
   });
@@ -92,6 +93,7 @@ export function whoamiRerollCharacter(room: Room, seatId: string): void {
   state.characters.set(seatId, {
     name: next.name,
     wiki: next.wiki,
+    role: next.role,
     image: next.image,
   });
 

@@ -44,16 +44,14 @@
         />
         <button type="button" class="die" (click)="addName()">{{ t().impostorAdd }}</button>
       </div>
-      <ul class="whoami__list">
-        @for (p of players(); track p.id) {
-          <li>
-            <span>{{ p.name }}</span>
-            <button type="button" class="linkish" (click)="removeName($index)">
-              {{ t().impostorRemove }}
-            </button>
-          </li>
-        }
-      </ul>
+      <app-player-setup-list
+        [players]="players()"
+        [reorderLabel]="t().impostorReorder"
+        [removeLabel]="t().impostorRemove"
+        (rename)="renamePlayer($event)"
+        (remove)="removePlayerById($event)"
+        (reorder)="reorderPlayers($event)"
+      />
       @if (players().length < 2) {
         <p class="whoami__note">{{ t().whoamiNeedPlayers }}</p>
       }
@@ -81,13 +79,14 @@
         </span>
         <span class="flip-card__face flip-card__face--front" [attr.aria-hidden]="holding() ? null : true">
           <ul class="whoami__seen" [attr.data-count]="mem.others.length">
-            @for (o of mem.others; track o.name) {
+            @for (o of mem.others; track o.id) {
               <li class="whoami__seen-item">
                 <span class="whoami__seen-player">{{ o.name }}</span>
                 <app-whoami-portrait
                   [name]="o.character"
                   [wiki]="o.wiki"
                   [image]="o.image"
+                  [role]="o.role"
                   [size]="portraitSize()"
                 />
               </li>
@@ -95,6 +94,33 @@
           </ul>
         </span>
       </button>
+      <section class="whoami__reroll-bar" [attr.aria-label]="t().whoamiRerollPick">
+        <p class="whoami__hint">{{ t().whoamiRerollPick }}</p>
+        <div class="whoami__reroll-chips" role="group" [attr.aria-label]="t().whoamiRerollPick">
+          @for (p of players(); track p.id) {
+            <button
+              type="button"
+              class="chip"
+              [class.chip--active]="rerollTargetId() === p.id"
+              [disabled]="!canReroll(p.id)"
+              (click)="selectRerollTarget(p.id)"
+            >
+              {{ p.name }}
+              @if (!canReroll(p.id)) {
+                <span class="whoami__reroll-used"> · {{ t().whoamiRerollUsed }}</span>
+              }
+            </button>
+          }
+        </div>
+        <button
+          type="button"
+          class="die"
+          [disabled]="!canRerollSelected()"
+          (click)="rerollSelected()"
+        >
+          {{ t().whoamiReroll }}
+        </button>
+      </section>
       <button
         type="button"
         class="die"
@@ -108,6 +134,34 @@
     @if (phase() === 'play') {
       <h2 class="whoami__heading">{{ t().whoamiAnswerTo }}</h2>
       <p class="whoami__hint">{{ t().whoamiPlayHint }}</p>
+      <p class="whoami__hint">{{ t().whoamiRerollHint }}</p>
+      <section class="whoami__reroll-bar" [attr.aria-label]="t().whoamiRerollPick">
+        <p class="whoami__hint">{{ t().whoamiRerollPick }}</p>
+        <div class="whoami__reroll-chips" role="group" [attr.aria-label]="t().whoamiRerollPick">
+          @for (p of players(); track p.id) {
+            <button
+              type="button"
+              class="chip"
+              [class.chip--active]="rerollTargetId() === p.id"
+              [disabled]="!canReroll(p.id)"
+              (click)="selectRerollTarget(p.id)"
+            >
+              {{ p.name }}
+              @if (!canReroll(p.id)) {
+                <span class="whoami__reroll-used"> · {{ t().whoamiRerollUsed }}</span>
+              }
+            </button>
+          }
+        </div>
+        <button
+          type="button"
+          class="die"
+          [disabled]="!canRerollSelected()"
+          (click)="rerollSelected()"
+        >
+          {{ t().whoamiReroll }}
+        </button>
+      </section>
       <button type="button" class="die" (click)="backSetup()">{{ t().impostorNewRound }}</button>
     }
   </section>

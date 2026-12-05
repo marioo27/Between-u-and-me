@@ -1,0 +1,70 @@
+{
+  "kept": [
+    {
+      "name": "Rosalía",
+      "file": "rosalia.jpg",
+      "year": 2026,
+      "source": "search",
+      "title": "File:2026 Rosalía de Castro na Alameda de Santiago. Santiago de Compostela.jpg",
+      "bytes": 139126
+    },
+    {
+      "name": "Berto Romero",
+      "file": "berto-romero.jpg",
+      "year": 2019,
+      "source": "p18",
+      "title": "File:Premios Goya 2019 - Berto Romero.jpg",
+      "bytes": 52609
+    },
+    {
+      "name": "ElRubius",
+      "file": "elrubius.jpg",
+      "year": 2016,
+      "source": "search",
+      "title": "File:ELRUBIUS bailando en A SUMMER STORY 2016.0.png",
+      "bytes": 29063
+    },
+    {
+      "name": "Albert Einstein",
+      "file": "albert-einstein.jpg",
+      "year": 2026,
+      "source": "search",
+      "title": "File:Albert Einstein 1937.jpg",
+      "bytes": 55457
+    },
+    {
+      "name": "Frida Kahlo",
+      "file": "frida-kahlo.jpg",
+      "year": 2018,
+      "source": "p18",
+      "title": "File:Frida Kahlo, by Guillermo Kahlo (cropped).jpg",
+      "bytes": 49312
+    },
+    {
+      "name": "Jack Sparrow",
+      "file": "jack-sparrow.jpg",
+      "year": 2018,
+      "source": "p18",
+      "title": "File:Johnny Depp as Captain Jack Sparrow in Queensland, Australia.jpg",
+      "bytes": 67328
+    },
+    {
+      "name": "Wednesday Addams",
+      "file": "wednesday-addams.jpg",
+      "year": 2022,
+      "source": "p18",
+      "title": "File:Wednesday Addams 1964.jpg",
+      "bytes": 26965
+    },
+    {
+      "name": "Bugs Bunny",
+      "file": "bugs-bunny.jpg",
+      "year": 2022,
+      "source": "p18",
+      "title": "File:Bugs Bunny in MultiVersus trailer.png",
+      "bytes": 43842
+    }
+  ],
+  "dropped": [],
+  "at": "2026-12-04T20:45:57.492Z"
+}

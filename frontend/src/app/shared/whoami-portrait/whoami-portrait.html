@@ -11,5 +11,10 @@
   } @else {
     <div class="portrait__fallback" aria-hidden="true">{{ name().slice(0, 1) }}</div>
   }
-  <figcaption class="portrait__caption">{{ name() }}</figcaption>
+  <figcaption class="portrait__caption">
+    <span class="portrait__name">{{ name() }}</span>
+    @if (role()) {
+      <span class="portrait__role">{{ role() }}</span>
+    }
+  </figcaption>
 </figure>

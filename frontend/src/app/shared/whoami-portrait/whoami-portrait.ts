@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { WhoamiPortraitService } from '../../core/whoami/whoami-portrait';
 
 export type PortraitSize = 'lg' | 'md' | 'sm';
@@ -19,11 +19,23 @@ export class WhoamiPortrait {
   readonly name = input.required<string>();
   readonly wiki = input<string | undefined>('');
   readonly image = input<string | undefined>('');
+  /** Single word under the name for real people (cantante, actor…). */
+  readonly role = input<string | undefined>('');
   readonly size = input<PortraitSize>('md');
 
   /** Baked URL failed → try Wikipedia; wiki also failed → letter fallback. */
   private readonly bakedBroken = signal(false);
   private readonly wikiBroken = signal(false);
+
+  constructor() {
+    effect(() => {
+      this.name();
+      this.wiki();
+      this.image();
+      this.bakedBroken.set(false);
+      this.wikiBroken.set(false);
+    });
+  }
 
   protected readonly src = computed(() => {
     const baked = (this.image() ?? '').trim();

@@ -1,0 +1,225 @@
+{
+  "scannedAt": "2026-12-04T19:50:13.238Z",
+  "dry": false,
+  "before": 547,
+  "keep": 511,
+  "purge": 36,
+  "purged": [
+    {
+      "wiki": "Pumbaa",
+      "name": "Pumba",
+      "enName": "Pumbaa",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Squidward_Tentacles",
+      "name": "Calamardo Tentáculos",
+      "enName": "Squidward Tentacles",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Lord_Farquaad",
+      "name": "Lord Farquaad",
+      "enName": "Lord Farquaad",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Young-hee_(Squid_Game)",
+      "name": "Young-hee (muñeca del calamar)",
+      "enName": "Young-hee (Squid Game doll)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Betty_Boop",
+      "name": "Betty Boop",
+      "enName": "Betty Boop",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Samurai_Jack",
+      "name": "Samurai Jack",
+      "enName": "Samurai Jack",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "BMO",
+      "name": "BMO",
+      "enName": "BMO",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Sadness_(Inside_Out)",
+      "name": "Tristeza (Del revés)",
+      "enName": "Sadness (Inside Out)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Anger_(Inside_Out)",
+      "name": "Ira (Del revés)",
+      "enName": "Anger (Inside Out)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "James_P._Sullivan",
+      "name": "Sullivan (Monstruos, S.A.)",
+      "enName": "Sulley (Monsters, Inc.)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Boo_(Monsters,_Inc.)",
+      "name": "Boo (Monstruos, S.A.)",
+      "enName": "Boo (Monsters, Inc.)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Dug_(Up)",
+      "name": "Dug (Up)",
+      "enName": "Dug (Up)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Miguel_Rivera",
+      "name": "Miguel (Coco)",
+      "enName": "Miguel (Coco)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Héctor_(Coco)",
+      "name": "Héctor (Coco)",
+      "enName": "Héctor (Coco)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Lumiere_(Beauty_and_the_Beast)",
+      "name": "Lumière",
+      "enName": "Lumière",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Flounder_(The_Little_Mermaid)",
+      "name": "Flounder",
+      "enName": "Flounder",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Dumbo",
+      "name": "Dumbo",
+      "enName": "Dumbo",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Master_Shifu",
+      "name": "Maestro Shifu",
+      "enName": "Master Shifu",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Toothless",
+      "name": "Desdentado",
+      "enName": "Toothless",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Alex_the_Lion",
+      "name": "Alex (Madagascar)",
+      "enName": "Alex (Madagascar)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "King_Julien_XIII",
+      "name": "Rey Julien",
+      "enName": "King Julien",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Sid_(Ice_Age)",
+      "name": "Sid (Ice Age)",
+      "enName": "Sid (Ice Age)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Manny_(Ice_Age)",
+      "name": "Manny (Ice Age)",
+      "enName": "Manny (Ice Age)",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Kevin_McCallister",
+      "name": "Kevin McCallister",
+      "enName": "Kevin McCallister",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Wicked_Witch_of_the_West",
+      "name": "Bruja Mala del Oeste",
+      "enName": "Wicked Witch of the West",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Samwise_Gamgee",
+      "name": "Sam Gamyi",
+      "enName": "Samwise Gamgee",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Galadriel",
+      "name": "Galadriel",
+      "enName": "Galadriel",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Dobby",
+      "name": "Dobby",
+      "enName": "Dobby",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Shazam_(character)",
+      "name": "Shazam",
+      "enName": "Shazam",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Howl_(Howl's_Moving_Castle)",
+      "name": "Howl",
+      "enName": "Howl",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Calcifer",
+      "name": "Calcifer",
+      "enName": "Calcifer",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Jiji_(Kiki's_Delivery_Service)",
+      "name": "Jiji",
+      "enName": "Jiji",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Arthur_Morgan",
+      "name": "Arthur Morgan",
+      "enName": "Arthur Morgan",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Rayman",
+      "name": "Rayman",
+      "enName": "Rayman",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "M&M's_(characters)",
+      "name": "M&M Rojo",
+      "enName": "Red M&M",
+      "reason": "no-image-field"
+    },
+    {
+      "wiki": "Juan_Valdez_(character)",
+      "name": "Juan Valdez",
+      "enName": "Juan Valdez",
+      "reason": "no-image-field"
+    }
+  ]
+}

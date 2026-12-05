@@ -55,6 +55,9 @@ export interface PublicRoomState {
     memorizeIndex: number;
     /** Seat ids that already used their play-phase character reroll. */
     rerollsUsed?: string[];
-    visibleCharacters?: Record<string, { name: string; wiki?: string; image?: string }>;
+    visibleCharacters?: Record<
+      string,
+      { name: string; wiki?: string; image?: string; role?: string }
+    >;
   };
 }

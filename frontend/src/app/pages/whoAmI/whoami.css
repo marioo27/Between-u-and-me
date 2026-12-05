@@ -102,20 +102,41 @@
   font: 600 var(--text-md) / 1.2 var(--font-body);
 }
 
-.whoami__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.whoami__reroll-bar {
   display: grid;
   gap: var(--space-sm);
+  width: min(100%, 34rem);
+  justify-self: center;
 }
 
-.whoami__list li {
+.whoami__reroll-chips {
   display: flex;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  border-bottom: 1px solid var(--color-rule);
-  padding: 0.35rem 0;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.whoami__reroll-used {
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.chip {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.85rem;
+  border: 2px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  font: 600 var(--text-sm) / 1 var(--font-outlier);
+  cursor: pointer;
+}
+
+.chip--active {
+  background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+}
+
+.chip:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .whoami__note,

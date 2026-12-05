@@ -160,6 +160,8 @@ const messages = {
     roomPlayers: 'Jugadores',
     roomClaimTitle: '¿Quién eres / quiénes sois?',
     roomClaimHint: 'Marca los nombres de este móvil.',
+    roomReclaimHint:
+      'Este móvil ha perdido su asiento (pestaña cerrada o recarga). Vuelve a marcar tu nombre para ver la palabra o el personaje.',
     roomClaimSave: 'Guardar',
     roomContinue: 'Continuar',
     roomClaimNeedAll: 'Todos los asientos tienen que estar reclamados antes de continuar.',
@@ -184,9 +186,10 @@ const messages = {
     whoamiStart: 'Empezar',
     whoamiNext: 'Siguiente',
     whoamiReroll: 'Cambiar',
-    whoamiRerollMine: 'Cambiar el mío',
+    whoamiRerollPick: 'Elige a quién cambiar el personaje',
     whoamiRerollUsed: 'Ya cambiado',
-    whoamiRerollHint: 'Si un personaje es imposible, el anfitrión puede cambiarlo (1 vez por persona).',
+    whoamiRerollHint:
+      'Si un personaje no se conoce: elige jugador y pulsa Cambiar. En partida, una vez por persona (en sala lo hace el anfitrión).',
     menuWhoami: 'Quién soy',
   },
   en: {
@@ -345,6 +348,8 @@ const messages = {
     roomPlayers: 'Players',
     roomClaimTitle: 'Who is on this device?',
     roomClaimHint: 'Select the names on this device.',
+    roomReclaimHint:
+      'This phone lost its seat (tab closed or reload). Select your name again to see the word or character.',
     roomClaimSave: 'Save',
     roomContinue: 'Continue',
     roomClaimNeedAll: 'Every seat must be claimed before continuing.',
@@ -369,9 +374,10 @@ const messages = {
     whoamiStart: 'Start',
     whoamiNext: 'Next',
     whoamiReroll: 'Change',
-    whoamiRerollMine: 'Change mine',
+    whoamiRerollPick: 'Pick whose character to change',
     whoamiRerollUsed: 'Already changed',
-    whoamiRerollHint: 'If a character is impossible, the host can swap it (once per person).',
+    whoamiRerollHint:
+      'If a character is unknown: pick a player and tap Change. During play, once per person (in a room, the host does it).',
     menuWhoami: 'Who Am I',
   },
 } as const;

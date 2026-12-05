@@ -1,0 +1,45 @@
+<ul class="player-list" #list>
+  @for (player of players(); track player.id) {
+    <li
+      class="player-list__row"
+      [attr.data-name-index]="$index"
+      [attr.data-name-id]="player.id"
+      [class.player-list__row--dragging]="dragFrom() === $index"
+    >
+      @if (editable()) {
+        <button
+          type="button"
+          class="player-list__drag"
+          [attr.aria-label]="reorderLabel()"
+          (pointerdown)="startReorder($index, $event)"
+          (pointermove)="moveReorder($event)"
+          (pointerup)="endReorder()"
+          (pointercancel)="endReorder()"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <input
+          class="player-list__name"
+          type="text"
+          [attr.maxlength]="nameMax"
+          [value]="player.name"
+          (input)="onNameInput(player.id, $any($event.target).value)"
+        />
+        <button
+          type="button"
+          class="player-list__remove"
+          [attr.aria-label]="removeLabel()"
+          (click)="removePlayer(player.id)"
+        >
+          ×
+        </button>
+      } @else {
+        <span class="player-list__name player-list__name--ro">
+          {{ player.name.length ? player.name : '·' }}
+        </span>
+      }
+    </li>
+  }
+</ul>

@@ -14,6 +14,8 @@ import {
   leaveSocket,
   publicState,
   removeSeat,
+  renameSeat,
+  reorderSeats,
   setSeats,
   startGame,
 } from './rooms.js';
@@ -141,6 +143,46 @@ io.on('connection', (socket) => {
         if (!room) throw new Error('Room not found');
         if (!isHostSocket(room, socket.id)) throw new Error('Only host');
         removeSeat(room, String(payload?.seatId ?? ''));
+        emitRoom(room.code);
+        ack?.({ ok: true });
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Error';
+        ack?.({ ok: false, error: message });
+      }
+    },
+  );
+
+  socket.on(
+    'room:renameSeat',
+    (
+      payload: { code?: string; seatId?: string; name?: string },
+      ack?: (r: unknown) => void,
+    ) => {
+      try {
+        const room = getRoom(String(payload?.code ?? ''));
+        if (!room) throw new Error('Room not found');
+        if (!isHostSocket(room, socket.id)) throw new Error('Only host');
+        renameSeat(room, String(payload?.seatId ?? ''), String(payload?.name ?? ''));
+        emitRoom(room.code);
+        ack?.({ ok: true });
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Error';
+        ack?.({ ok: false, error: message });
+      }
+    },
+  );
+
+  socket.on(
+    'room:reorderSeats',
+    (
+      payload: { code?: string; orderedIds?: string[] },
+      ack?: (r: unknown) => void,
+    ) => {
+      try {
+        const room = getRoom(String(payload?.code ?? ''));
+        if (!room) throw new Error('Room not found');
+        if (!isHostSocket(room, socket.id)) throw new Error('Only host');
+        reorderSeats(room, payload?.orderedIds ?? []);
         emitRoom(room.code);
         ack?.({ ok: true });
       } catch (err) {

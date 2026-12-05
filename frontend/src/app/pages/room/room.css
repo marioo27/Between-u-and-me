@@ -320,34 +320,21 @@
   font-size: clamp(1.4rem, 5vw, 2rem);
 }
 
-.whoami__reroll {
-  margin-top: 0.15rem;
-  padding: 0.25rem 0.55rem;
-  border: 1.5px solid var(--color-ink);
-  background: transparent;
-  color: var(--color-ink);
-  font: 700 var(--text-xs, 0.7rem) / 1.1 var(--font-outlier);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  touch-action: manipulation;
+.whoami__reroll-bar {
+  display: grid;
+  gap: var(--space-sm);
+  margin-block: var(--space-md) 0;
 }
 
-.whoami__reroll:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.whoami__reroll-mine {
+.whoami__reroll-chips {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-block: var(--space-sm) 0;
+  gap: 0.45rem;
 }
 
-.whoami__reroll--mine {
-  padding: 0.4rem 0.7rem;
+.whoami__reroll-used {
+  font-weight: 600;
+  opacity: 0.75;
 }
 
 .chip {
@@ -416,11 +403,11 @@
   padding: 0;
   border: 9px solid var(--color-ink);
   background: color-mix(in oklab, var(--color-paper) 85%, white);
-  perspective: 900px;
   cursor: pointer;
   user-select: none;
   touch-action: none;
   box-shadow: 8px 8px 0 var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .flip-card__face {
@@ -428,19 +415,22 @@
   inset: 0;
   display: grid;
   place-content: center;
+  place-items: center;
   gap: 0.5rem;
   padding: var(--space-md);
-  backface-visibility: hidden;
-  transition: transform 0.35s var(--ease-out);
+  transition: opacity 0.2s var(--ease-out);
 }
 
+/* Avoid 3D backface flips on mobile — they often render a blank face. */
 .flip-card__face--back {
-  transform: rotateY(0deg);
+  opacity: 1;
+  z-index: 1;
 }
 
 .flip-card__name {
   font: 700 clamp(1.35rem, 4.5vw, 1.85rem) / 1.2 var(--font-outlier);
   text-align: center;
+  color: var(--color-ink);
 }
 
 .flip-card__hold {
@@ -451,15 +441,21 @@
 }
 
 .flip-card__face--front {
-  transform: rotateY(180deg);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .flip-card--open .flip-card__face--back {
-  transform: rotateY(180deg);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .flip-card--open .flip-card__face--front {
-  transform: rotateY(0deg);
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 .flip-card__role--impostor {
@@ -469,11 +465,15 @@
 }
 
 .flip-card__word {
+  color: var(--color-ink);
   font: 800 clamp(1.5rem, 6vw, 2.3rem) / 1.15 var(--font-display);
+  text-align: center;
 }
 
 .flip-card__meta {
+  color: var(--color-ink);
   font: 700 clamp(1rem, 3.6vw, 1.25rem) / 1.3 var(--font-body);
+  text-align: center;
 }
 
 .play__starts {

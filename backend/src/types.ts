@@ -49,6 +49,8 @@ export interface ImpostorPublicState {
 export interface WhoamiCharacter {
   name: string;
   wiki?: string;
+  /** One-word label for real people (singer, athlete…); omitted for fiction. */
+  role?: string;
   /** Bundled portrait path (e.g. /portraits/batman.jpg) or absolute URL. */
   image?: string;
 }

@@ -13,6 +13,7 @@ import { I18nService, Locale } from '../../core/i18n/i18n';
 import type { WhoamiCharacter } from '../../core/whoami/whoami-portrait';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
+import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   PortraitSize,
@@ -36,7 +37,7 @@ const FILES: Record<Locale, string> = {
 };
 
 @Component({
-  imports: [RouterLink, SiteMenu, WhoamiPortrait, GameAtmosphere],
+  imports: [RouterLink, SiteMenu, WhoamiPortrait, GameAtmosphere, PlayerSetupList],
   selector: 'app-whoami',
   styleUrls: ['./whoami.css', '../../shared/whoami-portrait/whoami-seen-layout.css'],
   templateUrl: './whoami.html',
@@ -64,6 +65,10 @@ export class WhoAmI {
   protected readonly hasRevealed = signal(false);
   protected readonly showHowTo = signal(false);
   protected readonly cancelConfirm = signal<CancelConfirm>('idle');
+  /** Seat ids that already used their play-phase character reroll. */
+  protected readonly rerollsUsed = signal<Set<string>>(new Set());
+  /** Player selected for «Cambiar» (outside the hold card). */
+  protected readonly rerollTargetId = signal<string | null>(null);
 
   protected readonly canStart = computed(
     () => this.loadState() === 'ready' && this.players().length >= 2,
@@ -79,10 +84,12 @@ export class WhoAmI {
       .map((p) => {
         const ch = this.characters()[p.id];
         return {
+          id: p.id,
           name: p.name,
           character: ch?.name ?? '·',
           wiki: ch?.wiki,
           image: ch?.image,
+          role: ch?.role,
         };
       });
     return { viewer: viewer.name, others };
@@ -119,8 +126,23 @@ export class WhoAmI {
     this.nameDraft.set('');
   }
 
-  protected removeName(index: number): void {
-    this.players.update((list) => list.filter((_, i) => i !== index));
+  protected renamePlayer(event: { id: string; name: string }): void {
+    this.players.update((list) =>
+      list.map((p) => (p.id === event.id ? { ...p, name: event.name } : p)),
+    );
+  }
+
+  protected removePlayerById(id: string): void {
+    this.players.update((list) => list.filter((p) => p.id !== id));
+  }
+
+  protected reorderPlayers(event: { from: number; to: number }): void {
+    this.players.update((list) => {
+      const next = [...list];
+      const [item] = next.splice(event.from, 1);
+      next.splice(event.to, 0, item!);
+      return next;
+    });
   }
 
   protected start(): void {
@@ -131,10 +153,43 @@ export class WhoAmI {
       chars[p.id] = bank[i % bank.length]!;
     });
     this.characters.set(chars);
+    this.rerollsUsed.set(new Set());
+    this.rerollTargetId.set(null);
     this.memorizeIndex.set(0);
     this.holding.set(false);
     this.hasRevealed.set(false);
     this.phase.set('memorize');
+  }
+
+  protected canReroll(playerId: string): boolean {
+    if (this.phase() !== 'play') return true;
+    return !this.rerollsUsed().has(playerId);
+  }
+
+  protected canRerollSelected(): boolean {
+    const id = this.rerollTargetId();
+    return !!id && this.canReroll(id);
+  }
+
+  protected selectRerollTarget(playerId: string): void {
+    if (!this.canReroll(playerId)) return;
+    this.rerollTargetId.set(playerId);
+  }
+
+  protected rerollSelected(): void {
+    const playerId = this.rerollTargetId();
+    if (!playerId || !this.canReroll(playerId)) return;
+    const current = this.characters();
+    if (!current[playerId]) return;
+    const taken = new Set(Object.values(current).map((c) => c.name));
+    const pool = this.bank().filter((entry) => !taken.has(entry.name));
+    if (pool.length === 0) return;
+    const next = pool[Math.floor(Math.random() * pool.length)]!;
+    this.characters.update((map) => ({ ...map, [playerId]: next }));
+    if (this.phase() === 'play') {
+      this.rerollsUsed.update((set) => new Set(set).add(playerId));
+      this.rerollTargetId.set(null);
+    }
   }
 
   protected nextMemorize(): void {
@@ -187,6 +242,7 @@ export class WhoAmI {
   protected backSetup(): void {
     this.phase.set('setup');
     this.holding.set(false);
+    this.rerollTargetId.set(null);
     this.cancelConfirm.set('idle');
   }
 }

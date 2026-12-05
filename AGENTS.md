@@ -17,6 +17,7 @@ Short map for AI agents. Project rules live in [`.cursor/rules/`](.cursor/rules/
 - Rooms client: `frontend/src/app/core/room/`
 - Room UI: `frontend/src/app/pages/room/`
 - Games: `frontend/src/app/pages/neverHaveIEver/`, `impostor/`, `whoAmI/`
+- Shared player setup list: `frontend/src/app/shared/player-setup-list/`
 - Prod API URL: `frontend/src/environments/environment.prod.ts` → `https://between-u-and-me.onrender.com`
 
 ## Deploy
@@ -31,3 +32,4 @@ Short map for AI agents. Project rules live in [`.cursor/rules/`](.cursor/rules/
 2. **Docs**: if code contradicts or outgrows README/docs, warn and get confirmation before editing docs.
 3. Prefer small, reversible edits; no secrets; no push unless asked.
 4. **Tone**: explain what you did at a high level (what/why). Not just “Hecho” + file bullets; more detail only if asked.
+5. **Player games**: any new/changed game with named players uses the shared setup list — edit names, left drag-reorder, right × remove (`frontend/src/app/shared/player-setup-list/`). Same in room lobbies (host + sync).

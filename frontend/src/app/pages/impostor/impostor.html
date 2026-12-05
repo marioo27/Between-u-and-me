@@ -48,34 +48,14 @@
               {{ t().impostorAdd }}
             </button>
           </div>
-          <ul class="setup__names" #namesList>
-            @for (player of players(); track player.id) {
-              <li
-                class="setup__name-row"
-                [attr.data-name-index]="$index"
-                [attr.data-name-id]="player.id"
-                [class.setup__name-row--dragging]="dragFrom() === $index"
-              >
-                <button
-                  type="button"
-                  class="setup__drag"
-                  [attr.aria-label]="t().impostorReorder"
-                  (pointerdown)="startReorder($index, $event)"
-                  (pointermove)="moveReorder($event)"
-                  (pointerup)="endReorder()"
-                  (pointercancel)="endReorder()"
-                >
-                  <span aria-hidden="true"></span>
-                  <span aria-hidden="true"></span>
-                  <span aria-hidden="true"></span>
-                </button>
-                <span class="setup__name">{{ player.name.length ? player.name : '·' }}</span>
-                <button type="button" class="setup__remove" (click)="removeName($index)">
-                  {{ t().impostorRemove }}
-                </button>
-              </li>
-            }
-          </ul>
+          <app-player-setup-list
+            [players]="players()"
+            [reorderLabel]="t().impostorReorder"
+            [removeLabel]="t().impostorRemove"
+            (rename)="renamePlayer($event)"
+            (remove)="removePlayerById($event)"
+            (reorder)="reorderPlayers($event)"
+          />
           @if (players().length < 3) {
             <p class="setup__note">{{ t().impostorNeedPlayers }}</p>
           }
@@ -210,7 +190,6 @@
           "
           (pointerdown)="holdStart($event)"
           (pointerup)="holdEnd()"
-          (pointerleave)="holdEnd()"
           (pointercancel)="holdEnd()"
         >
           <span class="flip-card__face flip-card__face--back" [attr.aria-hidden]="holding() ? true : null">

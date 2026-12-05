@@ -149,6 +149,11 @@ export function setSeats(room: Room, names: string[]): void {
   touch(room);
 }
 
+function deviceOnline(room: Room, deviceId: string): boolean {
+  const socketId = room.socketByDevice.get(deviceId);
+  return !!socketId && room.connectedSocketIds.has(socketId);
+}
+
 export function claimSeats(room: Room, socketId: string, seatIds: string[]): void {
   if (room.game === 'nhie') {
     throw new Error('NHIE has no claims');
@@ -159,11 +164,23 @@ export function claimSeats(room: Room, socketId: string, seatIds: string[]): voi
 
   for (const [otherDevice, claimed] of room.claims) {
     if (otherDevice === deviceId) continue;
+    // Offline devices keep claims until someone reclaims — don't block forever
+    // after a mobile tab discard that minted a new device id.
+    if (!deviceOnline(room, otherDevice)) continue;
     for (const id of unique) {
       if (claimed.includes(id)) {
         throw new Error('Seat already claimed');
       }
     }
+  }
+
+  for (const [otherDevice, claimed] of room.claims) {
+    if (otherDevice === deviceId) continue;
+    if (deviceOnline(room, otherDevice)) continue;
+    const left = claimed.filter((id) => !unique.includes(id));
+    if (left.length === claimed.length) continue;
+    if (left.length === 0) room.claims.delete(otherDevice);
+    else room.claims.set(otherDevice, left);
   }
 
   room.claims.set(deviceId, unique);
@@ -325,5 +342,30 @@ export function removeSeat(room: Room, id: string): void {
       seats.filter((seat) => seat !== id),
     );
   }
+  touch(room);
+}
+
+export function renameSeat(room: Room, id: string, name: string): void {
+  if (room.phase !== 'lobby') throw new Error('Cannot edit seats now');
+  const seat = room.seats.find((s) => s.id === id);
+  if (!seat) throw new Error('Unknown seat');
+  seat.name = name.trim().slice(0, 20) || '·';
+  touch(room);
+}
+
+/** Reorder lobby seats by id list (must match current seats 1:1). */
+export function reorderSeats(room: Room, orderedIds: string[]): void {
+  if (room.phase !== 'lobby') throw new Error('Cannot edit seats now');
+  if (orderedIds.length !== room.seats.length) {
+    throw new Error('Seat order mismatch');
+  }
+  const byId = new Map(room.seats.map((s) => [s.id, s]));
+  if (orderedIds.some((id) => !byId.has(id))) {
+    throw new Error('Unknown seat');
+  }
+  if (new Set(orderedIds).size !== orderedIds.length) {
+    throw new Error('Duplicate seat');
+  }
+  room.seats = orderedIds.map((id) => byId.get(id)!);
   touch(room);
 }

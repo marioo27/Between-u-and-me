@@ -19,6 +19,7 @@ import {
   GAME_ATMOSPHERE,
   type GameAtmospherePreset,
 } from '../../shared/game-atmosphere/game-atmosphere.model';
+import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   PortraitSize,
@@ -39,7 +40,7 @@ const IMPOSTOR_FILES: Record<Locale, string> = {
 };
 
 @Component({
-  imports: [SiteMenu, WhoamiPortrait, GameAtmosphere],
+  imports: [SiteMenu, WhoamiPortrait, GameAtmosphere, PlayerSetupList],
   selector: 'app-room-shell',
   styleUrls: ['./room.css', '../../shared/whoami-portrait/whoami-seen-layout.css'],
   templateUrl: './room-shell.html',
@@ -64,6 +65,7 @@ export class RoomShell implements OnInit, OnDestroy {
   protected readonly holding = signal(false);
   protected readonly hasRevealed = signal(false);
   protected readonly leaveConfirm = signal<'idle' | 'one' | 'two'>('idle');
+  protected readonly rerollTargetId = signal<string | null>(null);
 
   protected readonly categories = signal<string[]>([]);
   protected readonly selectedCategories = signal<string[]>([]);
@@ -104,6 +106,7 @@ export class RoomShell implements OnInit, OnDestroy {
       character: typeof character === 'string' ? character : character.name,
       wiki: typeof character === 'string' ? undefined : character.wiki,
       image: typeof character === 'string' ? undefined : character.image,
+      role: typeof character === 'string' ? undefined : character.role,
     }));
   });
 
@@ -113,6 +116,18 @@ export class RoomShell implements OnInit, OnDestroy {
     if (!st || st.seats.length === 0) return false;
     const claimed = new Set(Object.values(st.claims).flat());
     return st.seats.every((s) => claimed.has(s.id));
+  });
+
+  /**
+   * Mid-round reclaim: tab was discarded / device id lost and this phone
+   * has no seats, so secrets/characters never arrive.
+   */
+  protected readonly needsReclaim = computed(() => {
+    const st = this.state();
+    if (!st) return false;
+    if (st.game !== 'impostor' && st.game !== 'whoami') return false;
+    if (st.phase !== 'playing' && st.phase !== 'revealed') return false;
+    return st.yourSeatIds.length === 0 && st.seats.length > 0;
   });
 
   protected readonly whoamiPortraitSize = computed<PortraitSize>(() => {
@@ -249,6 +264,20 @@ export class RoomShell implements OnInit, OnDestroy {
     await this.rooms.removeSeat(id);
   }
 
+  protected async renameSeat(event: { id: string; name: string }): Promise<void> {
+    await this.rooms.renameSeat(event.id, event.name);
+  }
+
+  protected async reorderSeats(event: { from: number; to: number }): Promise<void> {
+    const seats = this.state()?.seats;
+    if (!seats) return;
+    const next = [...seats];
+    const [item] = next.splice(event.from, 1);
+    if (!item) return;
+    next.splice(event.to, 0, item);
+    await this.rooms.reorderSeats(next.map((s) => s.id));
+  }
+
   protected toggleClaim(id: string): void {
     this.draftClaim.update((list) =>
       list.includes(id) ? list.filter((x) => x !== id) : [...list, id],
@@ -265,6 +294,8 @@ export class RoomShell implements OnInit, OnDestroy {
     if (this.draftClaim().includes(id) || st.yourSeatIds.includes(id)) {
       return false;
     }
+    // During reclaim, offline owners are stealable server-side — don't lock chips.
+    if (this.needsReclaim()) return false;
     return Object.values(st.claims).some((seats) => seats.includes(id));
   }
 
@@ -305,7 +336,6 @@ export class RoomShell implements OnInit, OnDestroy {
   }
 
   protected async nextReveal(): Promise<void> {
-    // Host advances for others; only block if it's THIS phone's turn and they haven't held.
     if (this.isYourRevealTurn() && !this.hasRevealed()) return;
     this.holding.set(false);
     this.hasRevealed.set(false);
@@ -329,13 +359,33 @@ export class RoomShell implements OnInit, OnDestroy {
     return !(whoami.rerollsUsed ?? []).includes(seatId);
   }
 
-  protected async rerollWhoami(seatId: string): Promise<void> {
+  protected canRerollSelected(): boolean {
+    const id = this.rerollTargetId();
+    return !!id && this.canRerollWhoami(id);
+  }
+
+  protected selectRerollTarget(seatId: string): void {
     if (!this.canRerollWhoami(seatId)) return;
+    this.rerollTargetId.set(seatId);
+  }
+
+  protected async rerollSelected(): Promise<void> {
+    const seatId = this.rerollTargetId();
+    if (!seatId || !this.canRerollWhoami(seatId)) return;
     await this.rooms.action('rerollCharacter', { seatId });
+    this.rerollTargetId.set(null);
   }
 
   protected holdStart(event: Event): void {
     event.preventDefault();
+    const target = event.currentTarget;
+    if (target instanceof HTMLElement && event instanceof PointerEvent) {
+      try {
+        target.setPointerCapture(event.pointerId);
+      } catch {
+        /* ignore */
+      }
+    }
     this.holding.set(true);
     this.hasRevealed.set(true);
   }

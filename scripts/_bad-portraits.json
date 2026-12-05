@@ -1,0 +1,28 @@
+[
+  {
+    "f": "anger-inside-out.jpg",
+    "reason": "tiny",
+    "size": 5324
+  },
+  {
+    "f": "betty-boop.jpg",
+    "reason": "tiny",
+    "size": 5003
+  },
+  {
+    "f": "daffy-duck.jpg",
+    "reason": "near-black",
+    "mean": 12,
+    "size": 19726
+  },
+  {
+    "f": "galadriel.jpg",
+    "reason": "tiny",
+    "size": 7641
+  },
+  {
+    "f": "sadness-inside-out.jpg",
+    "reason": "tiny",
+    "size": 5324
+  }
+]
