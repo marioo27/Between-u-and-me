@@ -187,7 +187,7 @@ export const MANIFEST = [
   { slug: 'jenna-ortega', name: 'Jenna Ortega', bucket: 'actores', roleEs: 'actriz', roleEn: 'actress', tags: ['people', 'actors'], hfLabel: 'Jenna Ortega' },
   { slug: 'millie-bobby-brown', name: 'Millie Bobby Brown', bucket: 'actores', roleEs: 'actriz', roleEn: 'actress', tags: ['people', 'actors'], hfLabel: 'Millie Bobby Brown' },
   { slug: 'sydney-sweeney', name: 'Sydney Sweeney', bucket: 'actores', roleEs: 'actriz', roleEn: 'actress', tags: ['people', 'actors'] },
-  { slug: 'pedro-alonso', name: 'Úrsula Corberó', bucket: 'actores', roleEs: 'actriz', roleEn: 'actress', tags: ['people', 'actors'] },
+  { slug: 'ursula-corbero', name: 'Úrsula Corberó', bucket: 'actores', roleEs: 'actriz', roleEn: 'actress', tags: ['people', 'actors'] },
   { slug: 'alvaro-morte', name: 'Álvaro Morte', bucket: 'actores', roleEs: 'actor', roleEn: 'actor', tags: ['people', 'actors'] },
   { slug: 'miguel-angel-silvestre', name: 'Miguel Ángel Silvestre', bucket: 'actores', roleEs: 'actor', roleEn: 'actor', tags: ['people', 'actors'] },
   { slug: 'ester-exposito', name: 'Ester Expósito', bucket: 'actores', roleEs: 'actriz', roleEn: 'actress', tags: ['people', 'actors'] },

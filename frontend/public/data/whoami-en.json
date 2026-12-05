@@ -1,5 +1,25 @@
 [
   {
+    "name": "Rosalía",
+    "wiki": "Rosalía",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/rosalia.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Bad Bunny",
+    "wiki": "Bad_Bunny",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/bad-bunny.jpg",
+    "role": "singer"
+  },
+  {
     "name": "Shakira",
     "wiki": "Shakira",
     "tags": [
@@ -70,6 +90,26 @@
     "role": "singer"
   },
   {
+    "name": "Drake",
+    "wiki": "Drake",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/drake.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Beyoncé",
+    "wiki": "Beyoncé",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/beyonce.jpg",
+    "role": "singer"
+  },
+  {
     "name": "Rihanna",
     "wiki": "Rihanna",
     "tags": [
@@ -110,6 +150,16 @@
     "role": "singer"
   },
   {
+    "name": "Bruno Mars",
+    "wiki": "Bruno_Mars",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/bruno-mars.jpg",
+    "role": "singer"
+  },
+  {
     "name": "Adele",
     "wiki": "Adele",
     "tags": [
@@ -117,6 +167,26 @@
       "music"
     ],
     "image": "/portraits/musica/adele.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Doja Cat",
+    "wiki": "Doja_Cat",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/doja-cat.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Olivia Rodrigo",
+    "wiki": "Olivia_Rodrigo",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/olivia-rodrigo.jpg",
     "role": "singer"
   },
   {
@@ -130,6 +200,106 @@
     "role": "singer"
   },
   {
+    "name": "Eminem",
+    "wiki": "Eminem",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/eminem.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Karol G",
+    "wiki": "Karol_G",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/karol-g.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "J Balvin",
+    "wiki": "J_Balvin",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/j-balvin.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Maluma",
+    "wiki": "Maluma",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/maluma.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Daddy Yankee",
+    "wiki": "Daddy_Yankee",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/daddy-yankee.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Quevedo",
+    "wiki": "Quevedo",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/quevedo.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Aitana",
+    "wiki": "Aitana",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/aitana.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Nathy Peluso",
+    "wiki": "Nathy_Peluso",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/nathy-peluso.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "C. Tangana",
+    "wiki": "C._Tangana",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/c-tangana.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Bizarrap",
+    "wiki": "Bizarrap",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/bizarrap.jpg",
+    "role": "producer"
+  },
+  {
     "name": "Chris Martin",
     "wiki": "Chris_Martin",
     "tags": [
@@ -137,6 +307,16 @@
       "music"
     ],
     "image": "/portraits/musica/coldplay-chris.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Miley Cyrus",
+    "wiki": "Miley_Cyrus",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/miley-cyrus.jpg",
     "role": "singer"
   },
   {
@@ -148,6 +328,626 @@
     ],
     "image": "/portraits/musica/selenag.jpg",
     "role": "singer"
+  },
+  {
+    "name": "Ibai Llanos",
+    "wiki": "Ibai_Llanos",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/ibai-llanos.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "ElRubius",
+    "wiki": "ElRubius",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/el-rubius.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Auronplay",
+    "wiki": "Auronplay",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/auronplay.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "TheGrefg",
+    "wiki": "TheGrefg",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/thegrefg.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Illojuan",
+    "wiki": "Illojuan",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/illojuan.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "ElXokas",
+    "wiki": "ElXokas",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/elxokas.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Vegetta777",
+    "wiki": "Vegetta777",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/vegetta777.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Willyrex",
+    "wiki": "Willyrex",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/willyrex.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Spreen",
+    "wiki": "Spreen",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/spreen.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Roier",
+    "wiki": "Roier",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/roier.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Quackity",
+    "wiki": "Quackity",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/quackity.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Mangel",
+    "wiki": "Mangel",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/karmaland-null.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Luzu",
+    "wiki": "Luzu",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/luzugames.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "YoSoyPlex",
+    "wiki": "YoSoyPlex",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/yosoyplex.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Biyin",
+    "wiki": "Biyin",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/biyin.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Cristinini",
+    "wiki": "Cristinini",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/cristinini.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Mayichi",
+    "wiki": "Mayichi",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/mayichi.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Perxitaa",
+    "wiki": "Perxitaa",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/perxitaa.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Zeling",
+    "wiki": "Zeling",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/zeling.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Karchez",
+    "wiki": "Karchez",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/karchez.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Folagor",
+    "wiki": "Folagor",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/folagor.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Alexelcapo",
+    "wiki": "Alexelcapo",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/alexelcapo.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Aroyitt",
+    "wiki": "Aroyitt",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/aroyitt.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Ampeter",
+    "wiki": "Ampeter",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/ampeter.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Knekro",
+    "wiki": "Knekro",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/knekro.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Werlyb",
+    "wiki": "Werlyb",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/werlyb.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Erena",
+    "wiki": "Erena",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/erene.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Carola",
+    "wiki": "Carola",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/carola.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Rivers",
+    "wiki": "Rivers",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/rivers_gg.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Ari Gameplays",
+    "wiki": "Ari_Gameplays",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/ari_gameplays.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Westcol",
+    "wiki": "Westcol",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/westcol.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "JuanSGuarnizo",
+    "wiki": "JuanSGuarnizo",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/streamers/juansguarnizo.jpg",
+    "role": "streamer"
+  },
+  {
+    "name": "Lola Lolita",
+    "wiki": "Lola_Lolita",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/lola-lolita.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Naim Darrechi",
+    "wiki": "Naim_Darrechi",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/naim-darrechi.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Miare",
+    "wiki": "Miare",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/miare.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Kidi",
+    "wiki": "Kidi",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/kidi.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Khaby Lame",
+    "wiki": "Khaby_Lame",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/khaby-lame.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Charli D’Amelio",
+    "wiki": "Charli_D’Amelio",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/charli-damelio.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Addison Rae",
+    "wiki": "Addison_Rae",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/addison-rae.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Bella Poarch",
+    "wiki": "Bella_Poarch",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/bella-poarch.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Dixie D’Amelio",
+    "wiki": "Dixie_D’Amelio",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/dixie-damelio.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Noah Beck",
+    "wiki": "Noah_Beck",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/noah-beckmann.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Spencer X",
+    "wiki": "Spencer_X",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/spencer-x.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Zach King",
+    "wiki": "Zach_King",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/zach-king.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Kimberley Ann",
+    "wiki": "Kimberley_Ann",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/kimberley-ann.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Younes Zarou",
+    "wiki": "Younes_Zarou",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/younes-zarou.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Michael Le",
+    "wiki": "Michael_Le",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/michael-le.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Avani Gregg",
+    "wiki": "Avani_Gregg",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/avani-gregg.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Loren Gray",
+    "wiki": "Loren_Gray",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/loren-gray.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "James Charles",
+    "wiki": "James_Charles",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/james-charles.jpg",
+    "role": "influencer"
+  },
+  {
+    "name": "NikkieTutorials",
+    "wiki": "NikkieTutorials",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/niki-tutorials.jpg",
+    "role": "influencer"
+  },
+  {
+    "name": "Domelipa",
+    "wiki": "Domelipa",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/dame-un-like.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Yolo Aventuras",
+    "wiki": "Yolo_Aventuras",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/yolo-aventura.jpg",
+    "role": "TikToker"
+  },
+  {
+    "name": "Fede Vigevani",
+    "wiki": "Fede_Vigevani",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/fidel-perez.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Germán Garmendia",
+    "wiki": "Germán_Garmendia",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/german-garmendia.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Luisito Comunica",
+    "wiki": "Luisito_Comunica",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/luisito-comunica.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Werevertumorro",
+    "wiki": "Werevertumorro",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/werevertumorro.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Yuya",
+    "wiki": "Yuya",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/yuya.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Berth Oh!",
+    "wiki": "Berth_Oh!",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/berth-oh.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Dross",
+    "wiki": "Dross",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/tiktokers/dross.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Rafael Nadal",
+    "wiki": "Rafael_Nadal",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/rafael-nadal.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "Carlos Alcaraz",
+    "wiki": "Carlos_Alcaraz",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/carlos-alcaraz.jpg",
+    "role": "athlete"
   },
   {
     "name": "Lionel Messi",
@@ -170,6 +970,46 @@
     "role": "footballer"
   },
   {
+    "name": "Kylian Mbappé",
+    "wiki": "Kylian_Mbappé",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/kylian-mbappe.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Erling Haaland",
+    "wiki": "Erling_Haaland",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/erling-haaland.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Vinícius Jr",
+    "wiki": "Vinícius_Jr",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/vinicius-jr.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Robert Lewandowski",
+    "wiki": "Robert_Lewandowski",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/robert-lewandowski.jpg",
+    "role": "footballer"
+  },
+  {
     "name": "Neymar",
     "wiki": "Neymar",
     "tags": [
@@ -180,6 +1020,66 @@
     "role": "footballer"
   },
   {
+    "name": "Pedri",
+    "wiki": "Pedri",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/pedri.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Lamine Yamal",
+    "wiki": "Lamine_Yamal",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/lamine-yamal.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Jude Bellingham",
+    "wiki": "Jude_Bellingham",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/jude-bellingham.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Fernando Alonso",
+    "wiki": "Fernando_Alonso",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/fernando-alonso.jpg",
+    "role": "racing driver"
+  },
+  {
+    "name": "Carlos Sainz",
+    "wiki": "Carlos_Sainz",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/carlos-sainz.jpg",
+    "role": "racing driver"
+  },
+  {
+    "name": "Max Verstappen",
+    "wiki": "Max_Verstappen",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/max-verstappen.jpg",
+    "role": "racing driver"
+  },
+  {
     "name": "Lewis Hamilton",
     "wiki": "Lewis_Hamilton",
     "tags": [
@@ -187,6 +1087,16 @@
       "sports"
     ],
     "image": "/portraits/deporte/lewis-hamilton.jpg",
+    "role": "racing driver"
+  },
+  {
+    "name": "Charles Leclerc",
+    "wiki": "Charles_Leclerc",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/charles-leclerc.jpg",
     "role": "racing driver"
   },
   {
@@ -258,6 +1168,46 @@
     ],
     "image": "/portraits/deporte/conor-mcgregor.jpg",
     "role": "fighter"
+  },
+  {
+    "name": "Alexia Putellas",
+    "wiki": "Alexia_Putellas",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/alexia-putellas.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Aitana Bonmatí",
+    "wiki": "Aitana_Bonmatí",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/aitana-bonmati.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Pau Gasol",
+    "wiki": "Pau_Gasol",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/pau-gasol.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "Andrés Iniesta",
+    "wiki": "Andrés_Iniesta",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/anders-iniesta.jpg",
+    "role": "footballer"
   },
   {
     "name": "Zendaya",
@@ -460,6 +1410,76 @@
     "role": "actress"
   },
   {
+    "name": "Sydney Sweeney",
+    "wiki": "Sydney_Sweeney",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/sydney-sweeney.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Úrsula Corberó",
+    "wiki": "Úrsula_Corberó",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/ursula-corbero.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Álvaro Morte",
+    "wiki": "Álvaro_Morte",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/alvaro-morte.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Miguel Ángel Silvestre",
+    "wiki": "Miguel_Ángel_Silvestre",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/miguel-angel-silvestre.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Ester Expósito",
+    "wiki": "Ester_Expósito",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/ester-exposito.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Mario Casas",
+    "wiki": "Mario_Casas",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/mario-casas.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Blanca Suárez",
+    "wiki": "Blanca_Suárez",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/blanca-suarez.jpg",
+    "role": "actress"
+  },
+  {
     "name": "Dwayne Johnson",
     "wiki": "Dwayne_Johnson",
     "tags": [
@@ -468,6 +1488,97 @@
     ],
     "image": "/portraits/actores/dwayne-johnson.jpg",
     "role": "actor"
+  },
+  {
+    "name": "Dulceida",
+    "wiki": "Dulceida",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/redes/dulceida.jpg",
+    "role": "influencer"
+  },
+  {
+    "name": "Laura Escanes",
+    "wiki": "Laura_Escanes",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/redes/laura-escanes.jpg",
+    "role": "influencer"
+  },
+  {
+    "name": "Jordi Wild",
+    "wiki": "Jordi_Wild",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/redes/jordi-wild.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Wismichu",
+    "wiki": "Wismichu",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/redes/wismichu.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "DjMaRiiO",
+    "wiki": "DjMaRiiO",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/redes/djmarriio.jpg",
+    "role": "YouTuber"
+  },
+  {
+    "name": "Aida Domenech",
+    "wiki": "Aida_Domenech",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/redes/aida-domenech.jpg",
+    "role": "influencer"
+  },
+  {
+    "name": "Marta Díaz",
+    "wiki": "Marta_Díaz",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/redes/marta-diaz.jpg",
+    "role": "influencer"
+  },
+  {
+    "name": "Verdeliss",
+    "wiki": "Verdeliss",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "image": "/portraits/redes/veronica-sanchez.jpg",
+    "role": "influencer"
+  },
+  {
+    "name": "Audrey Hepburn",
+    "wiki": "Audrey_Hepburn",
+    "tags": [
+      "people",
+      "actors",
+      "history"
+    ],
+    "image": "/portraits/otros/audrey-hepburn.jpg",
+    "role": "actress"
   },
   {
     "name": "Barack Obama",
@@ -480,6 +1591,24 @@
     "role": "politician"
   },
   {
+    "name": "Reina Letizia",
+    "wiki": "Reina_Letizia",
+    "tags": [
+      "people"
+    ],
+    "image": "/portraits/otros/letizia.jpg",
+    "role": "royalty"
+  },
+  {
+    "name": "Papa Francisco",
+    "wiki": "Papa_Francisco",
+    "tags": [
+      "people"
+    ],
+    "image": "/portraits/otros/papa-francisco.jpg",
+    "role": "religious leader"
+  },
+  {
     "name": "Iron Man",
     "wiki": "Iron_Man",
     "tags": [
@@ -487,6 +1616,16 @@
       "marvel"
     ],
     "image": "/portraits/ficcion/iron-man.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Spider-Man",
+    "wiki": "Spider-Man",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/spider-man.jpg",
     "role": "Marvel"
   },
   {
@@ -540,6 +1679,16 @@
     "role": "Marvel"
   },
   {
+    "name": "Black Panther",
+    "wiki": "Black_Panther",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/black-panther.jpg",
+    "role": "Marvel"
+  },
+  {
     "name": "Loki",
     "wiki": "Loki",
     "tags": [
@@ -560,6 +1709,176 @@
     "role": "Marvel"
   },
   {
+    "name": "Deadpool",
+    "wiki": "Deadpool",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/deadpool.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Wolverine",
+    "wiki": "Wolverine",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/wolverine.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Groot",
+    "wiki": "Groot",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/groot.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Batman",
+    "wiki": "Batman",
+    "tags": [
+      "characters",
+      "dc"
+    ],
+    "image": "/portraits/ficcion/batman.jpg",
+    "role": "DC"
+  },
+  {
+    "name": "Superman",
+    "wiki": "Superman",
+    "tags": [
+      "characters",
+      "dc"
+    ],
+    "image": "/portraits/ficcion/superman.jpg",
+    "role": "DC"
+  },
+  {
+    "name": "Wonder Woman",
+    "wiki": "Wonder_Woman",
+    "tags": [
+      "characters",
+      "dc"
+    ],
+    "image": "/portraits/ficcion/wonder-woman.jpg",
+    "role": "DC"
+  },
+  {
+    "name": "Joker",
+    "wiki": "Joker",
+    "tags": [
+      "characters",
+      "dc"
+    ],
+    "image": "/portraits/ficcion/joker.jpg",
+    "role": "DC"
+  },
+  {
+    "name": "Harley Quinn",
+    "wiki": "Harley_Quinn",
+    "tags": [
+      "characters",
+      "dc"
+    ],
+    "image": "/portraits/ficcion/harley-quinn.jpg",
+    "role": "DC"
+  },
+  {
+    "name": "Darth Vader",
+    "wiki": "Darth_Vader",
+    "tags": [
+      "characters",
+      "starwars"
+    ],
+    "image": "/portraits/ficcion/darth-vader.jpg",
+    "role": "Star Wars"
+  },
+  {
+    "name": "Yoda",
+    "wiki": "Yoda",
+    "tags": [
+      "characters",
+      "starwars"
+    ],
+    "image": "/portraits/ficcion/yoda.jpg",
+    "role": "Star Wars"
+  },
+  {
+    "name": "Luke Skywalker",
+    "wiki": "Luke_Skywalker",
+    "tags": [
+      "characters",
+      "starwars"
+    ],
+    "image": "/portraits/ficcion/luke-skywalker.jpg",
+    "role": "Star Wars"
+  },
+  {
+    "name": "Leia Organa",
+    "wiki": "Leia_Organa",
+    "tags": [
+      "characters",
+      "starwars"
+    ],
+    "image": "/portraits/ficcion/leia.jpg",
+    "role": "Star Wars"
+  },
+  {
+    "name": "The Mandalorian",
+    "wiki": "The_Mandalorian",
+    "tags": [
+      "characters",
+      "starwars"
+    ],
+    "image": "/portraits/ficcion/mandalorian.jpg",
+    "role": "Star Wars"
+  },
+  {
+    "name": "Grogu",
+    "wiki": "Grogu",
+    "tags": [
+      "characters",
+      "starwars"
+    ],
+    "image": "/portraits/ficcion/grogu.jpg",
+    "role": "Star Wars"
+  },
+  {
+    "name": "Woody",
+    "wiki": "Woody",
+    "tags": [
+      "characters",
+      "pixar"
+    ],
+    "image": "/portraits/ficcion/woody.jpg",
+    "role": "Toy Story"
+  },
+  {
+    "name": "Buzz Lightyear",
+    "wiki": "Buzz_Lightyear",
+    "tags": [
+      "characters",
+      "pixar"
+    ],
+    "image": "/portraits/ficcion/buzz-lightyear.jpg",
+    "role": "Toy Story"
+  },
+  {
+    "name": "Elsa",
+    "wiki": "Elsa",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/elsa.jpg",
+    "role": "Frozen"
+  },
+  {
     "name": "Olaf",
     "wiki": "Olaf",
     "tags": [
@@ -568,6 +1887,16 @@
     ],
     "image": "/portraits/ficcion/olaf.jpg",
     "role": "Frozen"
+  },
+  {
+    "name": "Shrek",
+    "wiki": "Shrek",
+    "tags": [
+      "characters",
+      "dreamworks"
+    ],
+    "image": "/portraits/ficcion/shrek.jpg",
+    "role": "Shrek"
   },
   {
     "name": "Rick Sanchez",
@@ -600,6 +1929,46 @@
     "role": "Rick and Morty"
   },
   {
+    "name": "Bob Esponja",
+    "wiki": "Bob_Esponja",
+    "tags": [
+      "characters",
+      "nickelodeon"
+    ],
+    "image": "/portraits/ficcion/spongebob.jpg",
+    "role": "SpongeBob"
+  },
+  {
+    "name": "Pikachu",
+    "wiki": "Pikachu",
+    "tags": [
+      "characters",
+      "pokemon"
+    ],
+    "image": "/portraits/ficcion/pikachu.jpg",
+    "role": "Pokémon"
+  },
+  {
+    "name": "Goku",
+    "wiki": "Goku",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/goku.jpg",
+    "role": "Dragon Ball"
+  },
+  {
+    "name": "Mario",
+    "wiki": "Mario",
+    "tags": [
+      "characters",
+      "games"
+    ],
+    "image": "/portraits/ficcion/mario.jpg",
+    "role": "Super Mario"
+  },
+  {
     "name": "Mickey Mouse",
     "wiki": "Mickey_Mouse",
     "tags": [
@@ -630,6 +1999,36 @@
     "role": "Winnie the Pooh"
   },
   {
+    "name": "Harry Potter",
+    "wiki": "Harry_Potter",
+    "tags": [
+      "characters",
+      "movies"
+    ],
+    "image": "/portraits/ficcion/harry-potter.jpg",
+    "role": "Harry Potter"
+  },
+  {
+    "name": "Hermione Granger",
+    "wiki": "Hermione_Granger",
+    "tags": [
+      "characters",
+      "movies"
+    ],
+    "image": "/portraits/ficcion/hermione.jpg",
+    "role": "Harry Potter"
+  },
+  {
+    "name": "Jack Sparrow",
+    "wiki": "Jack_Sparrow",
+    "tags": [
+      "characters",
+      "movies"
+    ],
+    "image": "/portraits/ficcion/jack-sparrow.jpg",
+    "role": "Pirates of the Caribbean"
+  },
+  {
     "name": "Kevin (Minion)",
     "wiki": "Kevin_(Minion)",
     "tags": [
@@ -638,5 +2037,35 @@
     ],
     "image": "/portraits/ficcion/minion-kevin.jpg",
     "role": "Despicable Me"
+  },
+  {
+    "name": "Stitch",
+    "wiki": "Stitch",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/stitch.jpg",
+    "role": "Lilo & Stitch"
+  },
+  {
+    "name": "Wednesday Addams",
+    "wiki": "Wednesday_Addams",
+    "tags": [
+      "characters",
+      "series"
+    ],
+    "image": "/portraits/ficcion/wednesday-addams.jpg",
+    "role": "Wednesday"
+  },
+  {
+    "name": "Eleven",
+    "wiki": "Eleven",
+    "tags": [
+      "characters",
+      "series"
+    ],
+    "image": "/portraits/ficcion/eleven-stranger.jpg",
+    "role": "Stranger Things"
   }
 ]

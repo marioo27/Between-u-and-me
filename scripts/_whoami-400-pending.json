@@ -1,47 +1,5 @@
 [
   {
-    "slug": "rosalia",
-    "name": "Rosalía",
-    "bucket": "musica",
-    "hfLabel": "Rosalía"
-  },
-  {
-    "slug": "bad-bunny",
-    "name": "Bad Bunny",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
-    "slug": "drake",
-    "name": "Drake",
-    "bucket": "musica",
-    "hfLabel": "Drake"
-  },
-  {
-    "slug": "beyonce",
-    "name": "Beyoncé",
-    "bucket": "musica",
-    "hfLabel": "Beyoncé"
-  },
-  {
-    "slug": "bruno-mars",
-    "name": "Bruno Mars",
-    "bucket": "musica",
-    "hfLabel": "Bruno Mars"
-  },
-  {
-    "slug": "doja-cat",
-    "name": "Doja Cat",
-    "bucket": "musica",
-    "hfLabel": "Doja Cat"
-  },
-  {
-    "slug": "olivia-rodrigo",
-    "name": "Olivia Rodrigo",
-    "bucket": "musica",
-    "hfLabel": "Olivia Rodrigo"
-  },
-  {
     "slug": "post-malone",
     "name": "Post Malone",
     "bucket": "musica",
@@ -54,50 +12,8 @@
     "hfLabel": "Travis Scott"
   },
   {
-    "slug": "eminem",
-    "name": "Eminem",
-    "bucket": "musica",
-    "hfLabel": "Eminem"
-  },
-  {
-    "slug": "karol-g",
-    "name": "Karol G",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
-    "slug": "j-balvin",
-    "name": "J Balvin",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
-    "slug": "maluma",
-    "name": "Maluma",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
     "slug": "ozuna",
     "name": "Ozuna",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
-    "slug": "daddy-yankee",
-    "name": "Daddy Yankee",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
-    "slug": "quevedo",
-    "name": "Quevedo",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
-    "slug": "aitana",
-    "name": "Aitana",
     "bucket": "musica",
     "hfLabel": null
   },
@@ -138,24 +54,6 @@
     "hfLabel": null
   },
   {
-    "slug": "nathy-peluso",
-    "name": "Nathy Peluso",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
-    "slug": "c-tangana",
-    "name": "C. Tangana",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
-    "slug": "bizarrap",
-    "name": "Bizarrap",
-    "bucket": "musica",
-    "hfLabel": null
-  },
-  {
     "slug": "dua-sa",
     "name": "Saiko",
     "bucket": "musica",
@@ -192,434 +90,14 @@
     "hfLabel": null
   },
   {
-    "slug": "miley-cyrus",
-    "name": "Miley Cyrus",
-    "bucket": "musica",
-    "hfLabel": "Miley Cyrus"
-  },
-  {
-    "slug": "ibai-llanos",
-    "name": "Ibai Llanos",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "el-rubius",
-    "name": "ElRubius",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "auronplay",
-    "name": "Auronplay",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "thegrefg",
-    "name": "TheGrefg",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "illojuan",
-    "name": "Illojuan",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "elxokas",
-    "name": "ElXokas",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "vegetta777",
-    "name": "Vegetta777",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "willyrex",
-    "name": "Willyrex",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "spreen",
-    "name": "Spreen",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "roier",
-    "name": "Roier",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "quackity",
-    "name": "Quackity",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "karmaland-null",
-    "name": "Mangel",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "luzugames",
-    "name": "Luzu",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "outconsumer",
-    "name": "Outconsumer",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "biyin",
-    "name": "Biyin",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "cristinini",
-    "name": "Cristinini",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "mayichi",
-    "name": "Mayichi",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "perxitaa",
-    "name": "Perxitaa",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "reventason",
-    "name": "Revenant",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "karchez",
-    "name": "Karchez",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "folagor",
-    "name": "Folagor",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "alexelcapo",
-    "name": "Alexelcapo",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "sarios",
-    "name": "Sarios",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "ngc1991",
-    "name": "NGC1991",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "knekro",
-    "name": "Knekro",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "werlyb",
-    "name": "Werlyb",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "erene",
-    "name": "Erena",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "nissaxy",
-    "name": "Nissaxy",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "rivers_gg",
-    "name": "Rivers",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "ari_gameplays",
-    "name": "Ari Gameplays",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "westcol",
-    "name": "Westcol",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "juansguarnizo",
-    "name": "JuanSGuarnizo",
-    "bucket": "streamers",
-    "hfLabel": null
-  },
-  {
-    "slug": "lola-lolita",
-    "name": "Lola Lolita",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "rivero",
-    "name": "Rivero",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "miare",
-    "name": "Miare",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "kidi",
-    "name": "Kidi",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "khaby-lame",
-    "name": "Khaby Lame",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "charli-damelio",
-    "name": "Charli D’Amelio",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "addison-rae",
-    "name": "Addison Rae",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "bella-poarch",
-    "name": "Bella Poarch",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "dixie-damelio",
-    "name": "Dixie D’Amelio",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "noah-beckmann",
-    "name": "Noah Beck",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "spencer-x",
-    "name": "Spencer X",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "zach-king",
-    "name": "Zach King",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "kimberley-ann",
-    "name": "Kimberley Ann",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "younes-zarou",
-    "name": "Younes Zarou",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "michael-le",
-    "name": "Michael Le",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "avani-gregg",
-    "name": "Avani Gregg",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "loren-gray",
-    "name": "Loren Gray",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "james-charles",
-    "name": "James Charles",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "niki-tutorials",
-    "name": "NikkieTutorials",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "dame-un-like",
-    "name": "Domelipa",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "yolo-aventura",
-    "name": "Yolo Aventuras",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "fidel-perez",
-    "name": "Fede Vigevani",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "german-garmendia",
-    "name": "Germán Garmendia",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "luisito-comunica",
-    "name": "Luisito Comunica",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "werevertumorro",
-    "name": "Werevertumorro",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "yuya",
-    "name": "Yuya",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "berth-oh",
-    "name": "Berth Oh!",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "dross",
-    "name": "Dross",
-    "bucket": "tiktokers",
-    "hfLabel": null
-  },
-  {
-    "slug": "rafael-nadal",
-    "name": "Rafael Nadal",
-    "bucket": "deporte",
-    "hfLabel": "Rafael Nadal"
-  },
-  {
-    "slug": "carlos-alcaraz",
-    "name": "Carlos Alcaraz",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "kylian-mbappe",
-    "name": "Kylian Mbappé",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "erling-haaland",
-    "name": "Erling Haaland",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "vinicius-jr",
-    "name": "Vinícius Jr",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
     "slug": "luka-modric",
     "name": "Luka Modrić",
     "bucket": "deporte",
     "hfLabel": null
   },
   {
-    "slug": "robert-lewandowski",
-    "name": "Robert Lewandowski",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "pedri",
-    "name": "Pedri",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
     "slug": "gavi",
     "name": "Gavi",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "lamine-yamal",
-    "name": "Lamine Yamal",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "jude-bellingham",
-    "name": "Jude Bellingham",
     "bucket": "deporte",
     "hfLabel": null
   },
@@ -636,174 +114,6 @@
     "hfLabel": null
   },
   {
-    "slug": "fernando-alonso",
-    "name": "Fernando Alonso",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "carlos-sainz",
-    "name": "Carlos Sainz",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "max-verstappen",
-    "name": "Max Verstappen",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "charles-leclerc",
-    "name": "Charles Leclerc",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "alexia-putellas",
-    "name": "Alexia Putellas",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "aitana-bonmati",
-    "name": "Aitana Bonmatí",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "pau-gasol",
-    "name": "Pau Gasol",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "anders-iniesta",
-    "name": "Andrés Iniesta",
-    "bucket": "deporte",
-    "hfLabel": null
-  },
-  {
-    "slug": "sydney-sweeney",
-    "name": "Sydney Sweeney",
-    "bucket": "actores",
-    "hfLabel": null
-  },
-  {
-    "slug": "pedro-alonso",
-    "name": "Úrsula Corberó",
-    "bucket": "actores",
-    "hfLabel": null
-  },
-  {
-    "slug": "alvaro-morte",
-    "name": "Álvaro Morte",
-    "bucket": "actores",
-    "hfLabel": null
-  },
-  {
-    "slug": "miguel-angel-silvestre",
-    "name": "Miguel Ángel Silvestre",
-    "bucket": "actores",
-    "hfLabel": null
-  },
-  {
-    "slug": "ester-exposito",
-    "name": "Ester Expósito",
-    "bucket": "actores",
-    "hfLabel": null
-  },
-  {
-    "slug": "mario-casas",
-    "name": "Mario Casas",
-    "bucket": "actores",
-    "hfLabel": null
-  },
-  {
-    "slug": "blanca-suarez",
-    "name": "Blanca Suárez",
-    "bucket": "actores",
-    "hfLabel": null
-  },
-  {
-    "slug": "dulceida",
-    "name": "Dulceida",
-    "bucket": "redes",
-    "hfLabel": null
-  },
-  {
-    "slug": "laura-escanes",
-    "name": "Laura Escanes",
-    "bucket": "redes",
-    "hfLabel": null
-  },
-  {
-    "slug": "jordi-wild",
-    "name": "Jordi Wild",
-    "bucket": "redes",
-    "hfLabel": null
-  },
-  {
-    "slug": "wismichu",
-    "name": "Wismichu",
-    "bucket": "redes",
-    "hfLabel": null
-  },
-  {
-    "slug": "djmarriio",
-    "name": "DjMaRiiO",
-    "bucket": "redes",
-    "hfLabel": null
-  },
-  {
-    "slug": "aida-domenech",
-    "name": "Aida Domenech",
-    "bucket": "redes",
-    "hfLabel": null
-  },
-  {
-    "slug": "marta-diaz",
-    "name": "Marta Díaz",
-    "bucket": "redes",
-    "hfLabel": null
-  },
-  {
-    "slug": "veronica-sanchez",
-    "name": "Verdeliss",
-    "bucket": "redes",
-    "hfLabel": null
-  },
-  {
-    "slug": "audrey-hepburn",
-    "name": "Audrey Hepburn",
-    "bucket": "otros",
-    "hfLabel": "Audrey Hepburn"
-  },
-  {
-    "slug": "letizia",
-    "name": "Reina Letizia",
-    "bucket": "otros",
-    "hfLabel": null
-  },
-  {
-    "slug": "papa-francisco",
-    "name": "Papa Francisco",
-    "bucket": "otros",
-    "hfLabel": "Pope Francis"
-  },
-  {
-    "slug": "spider-man",
-    "name": "Spider-Man",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "black-panther",
-    "name": "Black Panther",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
     "slug": "scarlet-witch",
     "name": "Scarlet Witch",
     "bucket": "ficcion",
@@ -812,24 +122,6 @@
   {
     "slug": "vision",
     "name": "Vision",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "deadpool",
-    "name": "Deadpool",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "wolverine",
-    "name": "Wolverine",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "groot",
-    "name": "Groot",
     "bucket": "ficcion",
     "hfLabel": null
   },
@@ -888,36 +180,6 @@
     "hfLabel": null
   },
   {
-    "slug": "batman",
-    "name": "Batman",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "superman",
-    "name": "Superman",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "wonder-woman",
-    "name": "Wonder Woman",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "joker",
-    "name": "Joker",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "harley-quinn",
-    "name": "Harley Quinn",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
     "slug": "aquaman",
     "name": "Aquaman",
     "bucket": "ficcion",
@@ -944,30 +206,6 @@
   {
     "slug": "catwoman",
     "name": "Catwoman",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "darth-vader",
-    "name": "Darth Vader",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "yoda",
-    "name": "Yoda",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "luke-skywalker",
-    "name": "Luke Skywalker",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "leia",
-    "name": "Leia Organa",
     "bucket": "ficcion",
     "hfLabel": null
   },
@@ -1008,18 +246,6 @@
     "hfLabel": null
   },
   {
-    "slug": "mandalorian",
-    "name": "The Mandalorian",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "grogu",
-    "name": "Grogu",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
     "slug": "obi-wan",
     "name": "Obi-Wan Kenobi",
     "bucket": "ficcion",
@@ -1040,18 +266,6 @@
   {
     "slug": "bb8",
     "name": "BB-8",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "woody",
-    "name": "Woody",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "buzz-lightyear",
-    "name": "Buzz Lightyear",
     "bucket": "ficcion",
     "hfLabel": null
   },
@@ -1142,12 +356,6 @@
   {
     "slug": "sadness",
     "name": "Tristeza",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "elsa",
-    "name": "Elsa",
     "bucket": "ficcion",
     "hfLabel": null
   },
@@ -1244,12 +452,6 @@
   {
     "slug": "mermaid-sebastian",
     "name": "Sebastián",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "shrek",
-    "name": "Shrek",
     "bucket": "ficcion",
     "hfLabel": null
   },
@@ -1356,12 +558,6 @@
     "hfLabel": null
   },
   {
-    "slug": "spongebob",
-    "name": "Bob Esponja",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
     "slug": "patrick-star",
     "name": "Patricio",
     "bucket": "ficcion",
@@ -1386,12 +582,6 @@
     "hfLabel": null
   },
   {
-    "slug": "pikachu",
-    "name": "Pikachu",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
     "slug": "ash-ketchum",
     "name": "Ash Ketchum",
     "bucket": "ficcion",
@@ -1406,12 +596,6 @@
   {
     "slug": "eevee",
     "name": "Eevee",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "goku",
-    "name": "Goku",
     "bucket": "ficcion",
     "hfLabel": null
   },
@@ -1550,12 +734,6 @@
   {
     "slug": "nobara",
     "name": "Nobara",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "mario",
-    "name": "Mario",
     "bucket": "ficcion",
     "hfLabel": null
   },
@@ -1836,18 +1014,6 @@
     "hfLabel": null
   },
   {
-    "slug": "harry-potter",
-    "name": "Harry Potter",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "hermione",
-    "name": "Hermione Granger",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
     "slug": "ron-weasley",
     "name": "Ron Weasley",
     "bucket": "ficcion",
@@ -1892,12 +1058,6 @@
   {
     "slug": "gollum",
     "name": "Gollum",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "jack-sparrow",
-    "name": "Jack Sparrow",
     "bucket": "ficcion",
     "hfLabel": null
   },
@@ -1962,12 +1122,6 @@
     "hfLabel": null
   },
   {
-    "slug": "stitch",
-    "name": "Stitch",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
     "slug": "baymax",
     "name": "Baymax",
     "bucket": "ficcion",
@@ -1976,18 +1130,6 @@
   {
     "slug": "jack-skellington",
     "name": "Jack Skellington",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "wednesday-addams",
-    "name": "Wednesday Addams",
-    "bucket": "ficcion",
-    "hfLabel": null
-  },
-  {
-    "slug": "eleven-stranger",
-    "name": "Eleven",
     "bucket": "ficcion",
     "hfLabel": null
   },
