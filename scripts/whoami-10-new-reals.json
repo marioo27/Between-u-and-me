@@ -1,0 +1,154 @@
+[
+  {
+    "nameEs": "Taylor Swift",
+    "nameEn": "Taylor Swift",
+    "wiki": "Taylor_Swift",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "file": "taylor-swift.jpg",
+    "image": "/portraits/test/nuevas/taylor-swift.jpg",
+    "source": "commons-bake",
+    "status": "ok",
+    "role": "cantante",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Rosalía",
+    "nameEn": "Rosalía",
+    "wiki": "Rosalía",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "file": "rosalia.jpg",
+    "image": "/portraits/test/nuevas/rosalia.jpg",
+    "source": "commons-bake",
+    "status": "ok",
+    "role": "cantante",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Selena Gomez",
+    "nameEn": "Selena Gomez",
+    "wiki": "Selena_Gomez",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "file": "selena-gomez.jpg",
+    "image": "/portraits/test/nuevas/selena-gomez.jpg",
+    "source": "commons-bake",
+    "status": "ok",
+    "role": "actriz",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Leonardo DiCaprio",
+    "nameEn": "Leonardo DiCaprio",
+    "wiki": "Leonardo_DiCaprio",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "file": "leonardo-dicaprio.jpg",
+    "image": "/portraits/test/nuevas/leonardo-dicaprio.jpg",
+    "source": "commons-bake",
+    "status": "ok",
+    "role": "actor",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Keanu Reeves",
+    "nameEn": "Keanu Reeves",
+    "wiki": "Keanu_Reeves",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "file": "keanu-reeves.jpg",
+    "image": "/portraits/test/nuevas/keanu-reeves.jpg",
+    "source": "rescued-git-e3b2e3b",
+    "status": "ok",
+    "role": "actor",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Rihanna",
+    "nameEn": "Rihanna",
+    "wiki": "Rihanna",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "file": "rihanna.jpg",
+    "image": "/portraits/test/nuevas/rihanna.jpg",
+    "source": "rescued-git-e3b2e3b",
+    "status": "ok",
+    "role": "cantante",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Timothée Chalamet",
+    "nameEn": "Timothée Chalamet",
+    "wiki": "Timothée_Chalamet",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "file": "timothee-chalamet.jpg",
+    "image": "/portraits/test/nuevas/timothee-chalamet.jpg",
+    "source": "rescued-git-e3b2e3b",
+    "status": "ok",
+    "role": "actor",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Billie Eilish",
+    "nameEn": "Billie Eilish",
+    "wiki": "Billie_Eilish",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "file": "billie-eilish.jpg",
+    "image": "/portraits/test/nuevas/billie-eilish.jpg",
+    "source": "rescued-git-e3b2e3b",
+    "status": "ok",
+    "role": "cantante",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Audrey Hepburn",
+    "nameEn": "Audrey Hepburn",
+    "wiki": "Audrey_Hepburn",
+    "tags": [
+      "people",
+      "actors",
+      "history"
+    ],
+    "file": "audrey-hepburn.jpg",
+    "image": "/portraits/test/nuevas/audrey-hepburn.jpg",
+    "source": "rescued-git-e3b2e3b",
+    "status": "ok",
+    "role": "actriz",
+    "folder": "nuevas"
+  },
+  {
+    "nameEs": "Charlie Chaplin",
+    "nameEn": "Charlie Chaplin",
+    "wiki": "Charlie_Chaplin",
+    "tags": [
+      "people",
+      "actors",
+      "history"
+    ],
+    "file": "charlie-chaplin.jpg",
+    "image": "/portraits/test/nuevas/charlie-chaplin.jpg",
+    "source": "rescued-git-e3b2e3b",
+    "status": "ok",
+    "role": "actor",
+    "folder": "nuevas"
+  }
+]

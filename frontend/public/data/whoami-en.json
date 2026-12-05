@@ -1,91 +1,13 @@
 [
   {
-    "name": "Pedro Sánchez",
-    "wiki": "Pedro_Sánchez",
+    "name": "Shakira",
+    "wiki": "Shakira",
     "tags": [
       "people",
-      "politics"
+      "music"
     ],
-    "image": "/portraits/test/rescatadas/pedro-sanchez.jpg",
-    "role": "politician"
-  },
-  {
-    "name": "Ibai Llanos",
-    "wiki": "Ibai_Llanos",
-    "tags": [
-      "people",
-      "influencers"
-    ],
-    "image": "/portraits/test/rescatadas/ibai-llanos.jpg",
-    "role": "streamer"
-  },
-  {
-    "name": "Penélope Cruz",
-    "wiki": "Penélope_Cruz",
-    "tags": [
-      "people",
-      "actors"
-    ],
-    "image": "/portraits/test/rescatadas/penelope-cruz.jpg",
-    "role": "actress"
-  },
-  {
-    "name": "Pedro Pascal",
-    "wiki": "Pedro_Pascal",
-    "tags": [
-      "people",
-      "actors"
-    ],
-    "image": "/portraits/test/rescatadas/pedro-pascal.jpg",
-    "role": "actor"
-  },
-  {
-    "name": "Rafael Nadal",
-    "wiki": "Rafael_Nadal",
-    "tags": [
-      "people",
-      "sports"
-    ],
-    "image": "/portraits/test/rescatadas/rafael-nadal.jpg",
-    "role": "athlete"
-  },
-  {
-    "name": "Zendaya",
-    "wiki": "Zendaya",
-    "tags": [
-      "people",
-      "actors"
-    ],
-    "image": "/portraits/test/rescatadas/zendaya.jpg",
-    "role": "actress"
-  },
-  {
-    "name": "Elon Musk",
-    "wiki": "Elon_Musk",
-    "tags": [
-      "people"
-    ],
-    "image": "/portraits/test/rescatadas/elon-musk.jpg",
-    "role": "entrepreneur"
-  },
-  {
-    "name": "Greta Thunberg",
-    "wiki": "Greta_Thunberg",
-    "tags": [
-      "people"
-    ],
-    "image": "/portraits/test/rescatadas/greta-thunberg.jpg",
-    "role": "activist"
-  },
-  {
-    "name": "Barack Obama",
-    "wiki": "Barack_Obama",
-    "tags": [
-      "people",
-      "politics"
-    ],
-    "image": "/portraits/test/rescatadas/barack-obama.jpg",
-    "role": "politician"
+    "image": "/portraits/musica/shakira.jpg",
+    "role": "singer"
   },
   {
     "name": "Dua Lipa",
@@ -94,7 +16,7 @@
       "people",
       "music"
     ],
-    "image": "/portraits/test/rescatadas/dua-lipa.jpg",
+    "image": "/portraits/musica/dua-lipa.jpg",
     "role": "singer"
   },
   {
@@ -104,17 +26,117 @@
       "people",
       "music"
     ],
-    "image": "/portraits/test/nuevas/taylor-swift.jpg",
+    "image": "/portraits/musica/taylor-swift.jpg",
     "role": "singer"
   },
   {
-    "name": "Rosalía",
-    "wiki": "Rosalía",
+    "name": "Billie Eilish",
+    "wiki": "Billie_Eilish",
     "tags": [
       "people",
       "music"
     ],
-    "image": "/portraits/test/nuevas/rosalia.jpg",
+    "image": "/portraits/musica/billie-eilish.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "The Weeknd",
+    "wiki": "The_Weeknd",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/the-weeknd.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Harry Styles",
+    "wiki": "Harry_Styles",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/harry-styles.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Ariana Grande",
+    "wiki": "Ariana_Grande",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/ariana-grande.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Rihanna",
+    "wiki": "Rihanna",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/rihanna.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Justin Bieber",
+    "wiki": "Justin_Bieber",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/justin-bieber.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Ed Sheeran",
+    "wiki": "Ed_Sheeran",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/ed-sheeran.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Lady Gaga",
+    "wiki": "Lady_Gaga",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/lady-gaga.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Adele",
+    "wiki": "Adele",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/adele.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Kanye West",
+    "wiki": "Kanye_West",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/kanye-west.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Chris Martin",
+    "wiki": "Chris_Martin",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/coldplay-chris.jpg",
     "role": "singer"
   },
   {
@@ -122,29 +144,139 @@
     "wiki": "Selena_Gomez",
     "tags": [
       "people",
+      "music"
+    ],
+    "image": "/portraits/musica/selenag.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Lionel Messi",
+    "wiki": "Lionel_Messi",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/lionel-messi.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Cristiano Ronaldo",
+    "wiki": "Cristiano_Ronaldo",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/cristiano-ronaldo.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Neymar",
+    "wiki": "Neymar",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/neymar.jpg",
+    "role": "footballer"
+  },
+  {
+    "name": "Lewis Hamilton",
+    "wiki": "Lewis_Hamilton",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/lewis-hamilton.jpg",
+    "role": "racing driver"
+  },
+  {
+    "name": "Serena Williams",
+    "wiki": "Serena_Williams",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/serena-williams.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "Novak Djokovic",
+    "wiki": "Novak_Djokovic",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/novak-djokovic.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "LeBron James",
+    "wiki": "LeBron_James",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/lebron-james.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "Stephen Curry",
+    "wiki": "Stephen_Curry",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/stephen-curry.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "Michael Jordan",
+    "wiki": "Michael_Jordan",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/michael-jordan.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "Usain Bolt",
+    "wiki": "Usain_Bolt",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/usain-bolt.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "Conor McGregor",
+    "wiki": "Conor_McGregor",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/deporte/conor-mcgregor.jpg",
+    "role": "fighter"
+  },
+  {
+    "name": "Zendaya",
+    "wiki": "Zendaya",
+    "tags": [
+      "people",
       "actors"
     ],
-    "image": "/portraits/test/nuevas/selena-gomez.jpg",
+    "image": "/portraits/actores/zendaya.jpg",
     "role": "actress"
   },
   {
-    "name": "Leonardo DiCaprio",
-    "wiki": "Leonardo_DiCaprio",
+    "name": "Pedro Pascal",
+    "wiki": "Pedro_Pascal",
     "tags": [
       "people",
       "actors"
     ],
-    "image": "/portraits/test/nuevas/leonardo-dicaprio.jpg",
-    "role": "actor"
-  },
-  {
-    "name": "Keanu Reeves",
-    "wiki": "Keanu_Reeves",
-    "tags": [
-      "people",
-      "actors"
-    ],
-    "image": "/portraits/test/nuevas/keanu-reeves.jpg",
+    "image": "/portraits/actores/pedro-pascal.jpg",
     "role": "actor"
   },
   {
@@ -154,48 +286,357 @@
       "people",
       "actors"
     ],
-    "image": "/portraits/test/nuevas/timothee-chalamet.jpg",
+    "image": "/portraits/actores/timothee-chalamet.jpg",
     "role": "actor"
   },
   {
-    "name": "Audrey Hepburn",
-    "wiki": "Audrey_Hepburn",
+    "name": "Penélope Cruz",
+    "wiki": "Penélope_Cruz",
     "tags": [
       "people",
-      "actors",
-      "history"
+      "actors"
     ],
-    "image": "/portraits/test/nuevas/audrey-hepburn.jpg",
+    "image": "/portraits/actores/penelope-cruz.jpg",
     "role": "actress"
   },
   {
-    "name": "Woody",
-    "wiki": "Sheriff_Woody",
+    "name": "Javier Bardem",
+    "wiki": "Javier_Bardem",
     "tags": [
-      "characters",
-      "pixar"
+      "people",
+      "actors"
     ],
-    "image": "/portraits/test/rescatadas/woody.jpg",
-    "role": "Toy Story"
+    "image": "/portraits/actores/javier-bardem.jpg",
+    "role": "actor"
   },
   {
-    "name": "Yoda",
-    "wiki": "Yoda",
+    "name": "Antonio Banderas",
+    "wiki": "Antonio_Banderas",
     "tags": [
-      "characters",
-      "starwars"
+      "people",
+      "actors"
     ],
-    "image": "/portraits/test/rescatadas/yoda.jpg",
-    "role": "Star Wars"
+    "image": "/portraits/actores/antonio-banderas.jpg",
+    "role": "actor"
   },
   {
-    "name": "Black Widow",
-    "wiki": "Black_Widow_(Natasha_Romanova)",
+    "name": "Leonardo DiCaprio",
+    "wiki": "Leonardo_DiCaprio",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/leonardo-dicaprio.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Keanu Reeves",
+    "wiki": "Keanu_Reeves",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/keanu-reeves.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Tom Holland",
+    "wiki": "Tom_Holland",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/tom-holland.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Robert Downey Jr.",
+    "wiki": "Robert_Downey_Jr.",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/robert-downey-jr.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Scarlett Johansson",
+    "wiki": "Scarlett_Johansson",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/scarlett-johansson.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Chris Hemsworth",
+    "wiki": "Chris_Hemsworth",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/chris-hemsworth.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Chris Evans",
+    "wiki": "Chris_Evans",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/chris-evans.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Margot Robbie",
+    "wiki": "Margot_Robbie",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/margot-robbie.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Ryan Reynolds",
+    "wiki": "Ryan_Reynolds",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/ryan-reynolds.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Emma Stone",
+    "wiki": "Emma_Stone",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/emma-stone.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Florence Pugh",
+    "wiki": "Florence_Pugh",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/florence-pugh.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Anya Taylor-Joy",
+    "wiki": "Anya_Taylor-Joy",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/anya-taylor-joy.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Jenna Ortega",
+    "wiki": "Jenna_Ortega",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/jenna-ortega.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Millie Bobby Brown",
+    "wiki": "Millie_Bobby_Brown",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/millie-bobby-brown.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Dwayne Johnson",
+    "wiki": "Dwayne_Johnson",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/actores/dwayne-johnson.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Barack Obama",
+    "wiki": "Barack_Obama",
+    "tags": [
+      "people",
+      "politics"
+    ],
+    "image": "/portraits/otros/barack-obama.jpg",
+    "role": "politician"
+  },
+  {
+    "name": "Iron Man",
+    "wiki": "Iron_Man",
     "tags": [
       "characters",
       "marvel"
     ],
-    "image": "/portraits/test/nuevas/black-widow.jpg",
+    "image": "/portraits/ficcion/iron-man.jpg",
     "role": "Marvel"
+  },
+  {
+    "name": "Black Widow",
+    "wiki": "Black_Widow",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/black-widow.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Thor",
+    "wiki": "Thor",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/thor.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Hulk",
+    "wiki": "Hulk",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/hulk.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Captain America",
+    "wiki": "Captain_America",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/captain-america.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Doctor Strange",
+    "wiki": "Doctor_Strange",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/doctor-strange.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Loki",
+    "wiki": "Loki",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/loki.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Thanos",
+    "wiki": "Thanos",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/thanos.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Olaf",
+    "wiki": "Olaf",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/olaf.jpg",
+    "role": "Frozen"
+  },
+  {
+    "name": "Rick Sanchez",
+    "wiki": "Rick_Sanchez",
+    "tags": [
+      "characters",
+      "rick"
+    ],
+    "image": "/portraits/ficcion/rick-sanchez.jpg",
+    "role": "Rick and Morty"
+  },
+  {
+    "name": "Morty Smith",
+    "wiki": "Morty_Smith",
+    "tags": [
+      "characters",
+      "rick"
+    ],
+    "image": "/portraits/ficcion/morty-smith.jpg",
+    "role": "Rick and Morty"
+  },
+  {
+    "name": "Summer Smith",
+    "wiki": "Summer_Smith",
+    "tags": [
+      "characters",
+      "rick"
+    ],
+    "image": "/portraits/ficcion/summer-smith.jpg",
+    "role": "Rick and Morty"
+  },
+  {
+    "name": "Mickey Mouse",
+    "wiki": "Mickey_Mouse",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/mickey-mouse.jpg",
+    "role": "Disney"
+  },
+  {
+    "name": "Pato Donald",
+    "wiki": "Pato_Donald",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/donald-duck.jpg",
+    "role": "Disney"
+  },
+  {
+    "name": "Winnie the Pooh",
+    "wiki": "Winnie_the_Pooh",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/winnie-pooh.jpg",
+    "role": "Winnie the Pooh"
+  },
+  {
+    "name": "Kevin (Minion)",
+    "wiki": "Kevin_(Minion)",
+    "tags": [
+      "characters",
+      "illumination"
+    ],
+    "image": "/portraits/ficcion/minion-kevin.jpg",
+    "role": "Despicable Me"
   }
 ]

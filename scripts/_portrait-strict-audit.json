@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-05T12:53:08.814Z",
+  "rulesDoc": "scripts/WHOAMI_PORTRAIT_RULES.md",
+  "attemptedRealPeople": 20,
+  "survivedStrictVisual": [
+    "Lionel Messi",
+    "Pedro Sánchez",
+    "Ibai Llanos",
+    "Penélope Cruz",
+    "Pedro Pascal",
+    "Rafael Nadal",
+    "Cristiano Ronaldo",
+    "Zendaya",
+    "Elon Musk",
+    "Greta Thunberg"
+  ],
+  "survivedCount": 10,
+  "failedVisual": [
+    {
+      "name": "Bad Bunny",
+      "reason": "scoreboard text not a portrait"
+    },
+    {
+      "name": "Nicki Nicole",
+      "reason": "low-res video still, mic covering face"
+    },
+    {
+      "name": "Taylor Swift",
+      "reason": "MSG streetscape, person not in frame"
+    },
+    {
+      "name": "Duki",
+      "reason": "album logo AMERI"
+    },
+    {
+      "name": "Chris Rock",
+      "reason": "wrong person / non-portrait"
+    },
+    {
+      "name": "Pablo Motos",
+      "reason": "bridges photo"
+    },
+    {
+      "name": "Shakira",
+      "reason": "wrong person Shakira Khan"
+    },
+    {
+      "name": "Albert Einstein",
+      "reason": "college sign"
+    },
+    {
+      "name": "Mariano Rajoy",
+      "reason": "no good 2024+ commons after search"
+    },
+    {
+      "name": "J. K. Rowling",
+      "reason": "no good 2024+ commons after search"
+    }
+  ]
+}

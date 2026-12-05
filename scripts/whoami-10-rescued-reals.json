@@ -1,0 +1,150 @@
+[
+  {
+    "nameEs": "Pedro Sánchez",
+    "nameEn": "Pedro Sánchez",
+    "wiki": "Pedro_Sánchez",
+    "tags": [
+      "people",
+      "politics"
+    ],
+    "file": "pedro-sanchez.jpg",
+    "image": "/portraits/test/rescatadas/pedro-sanchez.jpg",
+    "source": "pre_crop/commons-era",
+    "status": "ok",
+    "role": "político",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Ibai Llanos",
+    "nameEn": "Ibai Llanos",
+    "wiki": "Ibai_Llanos",
+    "tags": [
+      "people",
+      "influencers"
+    ],
+    "file": "ibai-llanos.jpg",
+    "image": "/portraits/test/rescatadas/ibai-llanos.jpg",
+    "source": "pre_crop/commons-era",
+    "status": "ok",
+    "role": "streamer",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Penélope Cruz",
+    "nameEn": "Penélope Cruz",
+    "wiki": "Penélope_Cruz",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "file": "penelope-cruz.jpg",
+    "image": "/portraits/test/rescatadas/penelope-cruz.jpg",
+    "source": "pre_crop/commons-era",
+    "status": "ok",
+    "role": "actriz",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Pedro Pascal",
+    "nameEn": "Pedro Pascal",
+    "wiki": "Pedro_Pascal",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "file": "pedro-pascal.jpg",
+    "image": "/portraits/test/rescatadas/pedro-pascal.jpg",
+    "source": "pre_crop/commons-era",
+    "status": "ok",
+    "role": "actor",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Rafael Nadal",
+    "nameEn": "Rafael Nadal",
+    "wiki": "Rafael_Nadal",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "file": "rafael-nadal.jpg",
+    "image": "/portraits/test/rescatadas/rafael-nadal.jpg",
+    "source": "pre_crop/commons-era",
+    "status": "ok",
+    "role": "deportista",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Zendaya",
+    "nameEn": "Zendaya",
+    "wiki": "Zendaya",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "file": "zendaya.jpg",
+    "image": "/portraits/test/rescatadas/zendaya.jpg",
+    "source": "pre_crop/commons-era",
+    "status": "ok",
+    "role": "actriz",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Elon Musk",
+    "nameEn": "Elon Musk",
+    "wiki": "Elon_Musk",
+    "tags": [
+      "people"
+    ],
+    "file": "elon-musk.jpg",
+    "image": "/portraits/test/rescatadas/elon-musk.jpg",
+    "source": "pre_crop/commons-era",
+    "status": "ok",
+    "role": "empresario",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Greta Thunberg",
+    "nameEn": "Greta Thunberg",
+    "wiki": "Greta_Thunberg",
+    "tags": [
+      "people"
+    ],
+    "file": "greta-thunberg.jpg",
+    "image": "/portraits/test/rescatadas/greta-thunberg.jpg",
+    "source": "pre_crop/commons-era",
+    "status": "ok",
+    "role": "activista",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Barack Obama",
+    "nameEn": "Barack Obama",
+    "wiki": "Barack_Obama",
+    "tags": [
+      "people",
+      "politics"
+    ],
+    "file": "barack-obama.jpg",
+    "image": "/portraits/test/rescatadas/barack-obama.jpg",
+    "source": "rescued-git-e3b2e3b",
+    "status": "ok",
+    "role": "político",
+    "folder": "rescatadas"
+  },
+  {
+    "nameEs": "Dua Lipa",
+    "nameEn": "Dua Lipa",
+    "wiki": "Dua_Lipa",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "file": "dua-lipa.jpg",
+    "image": "/portraits/test/rescatadas/dua-lipa.jpg",
+    "source": "rescued-git-e3b2e3b",
+    "status": "ok",
+    "role": "cantante",
+    "folder": "rescatadas"
+  }
+]

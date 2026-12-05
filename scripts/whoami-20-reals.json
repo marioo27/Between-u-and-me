@@ -1,0 +1,142 @@
+[
+  {
+    "nameEs": "Lionel Messi",
+    "nameEn": "Lionel Messi",
+    "wiki": "Lionel_Messi",
+    "tags": ["people", "sports"],
+    "role": "deportista"
+  },
+  {
+    "nameEs": "Pedro Sánchez",
+    "nameEn": "Pedro Sánchez",
+    "wiki": "Pedro_Sánchez",
+    "tags": ["people", "politics"],
+    "role": "político"
+  },
+  {
+    "nameEs": "Ibai Llanos",
+    "nameEn": "Ibai Llanos",
+    "wiki": "Ibai_Llanos",
+    "tags": ["people", "influencers"],
+    "role": "streamer"
+  },
+  {
+    "nameEs": "Penélope Cruz",
+    "nameEn": "Penélope Cruz",
+    "wiki": "Penélope_Cruz",
+    "tags": ["people", "actors"],
+    "role": "actriz"
+  },
+  {
+    "nameEs": "Bad Bunny",
+    "nameEn": "Bad Bunny",
+    "wiki": "Bad_Bunny",
+    "tags": ["people", "music"],
+    "role": "cantante"
+  },
+  {
+    "nameEs": "Nicki Nicole",
+    "nameEn": "Nicki Nicole",
+    "wiki": "Nicki_Nicole",
+    "tags": ["people", "music"],
+    "role": "cantante"
+  },
+  {
+    "nameEs": "Duki",
+    "nameEn": "Duki",
+    "wiki": "Duki",
+    "tags": ["people", "music"],
+    "role": "cantante"
+  },
+  {
+    "nameEs": "Pedro Pascal",
+    "nameEn": "Pedro Pascal",
+    "wiki": "Pedro_Pascal",
+    "tags": ["people", "actors"],
+    "role": "actor"
+  },
+  {
+    "nameEs": "Chris Rock",
+    "nameEn": "Chris Rock",
+    "wiki": "Chris_Rock",
+    "tags": ["people", "comedy"],
+    "role": "cómico"
+  },
+  {
+    "nameEs": "Mariano Rajoy",
+    "nameEn": "Mariano Rajoy",
+    "wiki": "Mariano_Rajoy",
+    "tags": ["people", "politics"],
+    "role": "político"
+  },
+  {
+    "nameEs": "Pablo Motos",
+    "nameEn": "Pablo Motos",
+    "wiki": "Pablo_Motos",
+    "tags": ["people", "tv"],
+    "role": "presentador"
+  },
+  {
+    "nameEs": "J. K. Rowling",
+    "nameEn": "J. K. Rowling",
+    "wiki": "J._K._Rowling",
+    "tags": ["people", "writers"],
+    "role": "escritora"
+  },
+  {
+    "nameEs": "Rafael Nadal",
+    "nameEn": "Rafael Nadal",
+    "wiki": "Rafael_Nadal",
+    "tags": ["people", "sports"],
+    "role": "deportista"
+  },
+  {
+    "nameEs": "Cristiano Ronaldo",
+    "nameEn": "Cristiano Ronaldo",
+    "wiki": "Cristiano_Ronaldo",
+    "tags": ["people", "sports"],
+    "role": "deportista"
+  },
+  {
+    "nameEs": "Shakira",
+    "nameEn": "Shakira",
+    "wiki": "Shakira",
+    "tags": ["people", "music"],
+    "role": "cantante"
+  },
+  {
+    "nameEs": "Taylor Swift",
+    "nameEn": "Taylor Swift",
+    "wiki": "Taylor_Swift",
+    "tags": ["people", "music"],
+    "role": "cantante"
+  },
+  {
+    "nameEs": "Zendaya",
+    "nameEn": "Zendaya",
+    "wiki": "Zendaya",
+    "tags": ["people", "actors"],
+    "role": "actriz"
+  },
+  {
+    "nameEs": "Elon Musk",
+    "nameEn": "Elon Musk",
+    "wiki": "Elon_Musk",
+    "tags": ["people"],
+    "role": "empresario"
+  },
+  {
+    "nameEs": "Greta Thunberg",
+    "nameEn": "Greta Thunberg",
+    "wiki": "Greta_Thunberg",
+    "tags": ["people"],
+    "role": "activista"
+  },
+  {
+    "nameEs": "Albert Einstein",
+    "nameEn": "Albert Einstein",
+    "wiki": "Albert_Einstein",
+    "tags": ["people", "history"],
+    "role": "científico"
+  }
+]
