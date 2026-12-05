@@ -308,7 +308,7 @@ export function gameAction(
       const seatId = String(data?.seatId ?? '');
       if (!seatId) throw new Error('Missing seat');
       const deviceId = room.deviceBySocket.get(socketId);
-      if (!deviceId || !room.connectedDeviceIds.has(deviceId)) {
+      if (!deviceId || !deviceOnline(room, deviceId)) {
         throw new Error('Not in room');
       }
       const yourSeats = new Set(room.claims.get(deviceId) ?? []);
