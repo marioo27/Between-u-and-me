@@ -1,71 +1,201 @@
 [
   {
-    "name": "Rosalía",
-    "wiki": "Rosalía_(singer)",
+    "name": "Pedro Sánchez",
+    "wiki": "Pedro_Sánchez",
     "tags": [
       "people",
-      "music"
+      "politics"
     ],
-    "image": "/portraits/rosalia.jpg"
+    "image": "/portraits/test/rescatadas/pedro-sanchez.jpg",
+    "role": "politician"
   },
   {
-    "name": "Berto Romero",
-    "wiki": "Berto_Romero",
-    "tags": [
-      "people",
-      "tv"
-    ],
-    "image": "/portraits/berto-romero.jpg"
-  },
-  {
-    "name": "ElRubius",
-    "wiki": "Elrubius",
+    "name": "Ibai Llanos",
+    "wiki": "Ibai_Llanos",
     "tags": [
       "people",
       "influencers"
     ],
-    "image": "/portraits/elrubius.jpg"
+    "image": "/portraits/test/rescatadas/ibai-llanos.jpg",
+    "role": "streamer"
   },
   {
-    "name": "Albert Einstein",
-    "wiki": "Albert_Einstein",
+    "name": "Penélope Cruz",
+    "wiki": "Penélope_Cruz",
     "tags": [
       "people",
-      "history"
+      "actors"
     ],
-    "image": "/portraits/albert-einstein.jpg"
+    "image": "/portraits/test/rescatadas/penelope-cruz.jpg",
+    "role": "actress"
   },
   {
-    "name": "Frida Kahlo",
-    "wiki": "Frida_Kahlo",
+    "name": "Pedro Pascal",
+    "wiki": "Pedro_Pascal",
     "tags": [
       "people",
+      "actors"
+    ],
+    "image": "/portraits/test/rescatadas/pedro-pascal.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Rafael Nadal",
+    "wiki": "Rafael_Nadal",
+    "tags": [
+      "people",
+      "sports"
+    ],
+    "image": "/portraits/test/rescatadas/rafael-nadal.jpg",
+    "role": "athlete"
+  },
+  {
+    "name": "Zendaya",
+    "wiki": "Zendaya",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/test/rescatadas/zendaya.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Elon Musk",
+    "wiki": "Elon_Musk",
+    "tags": [
+      "people"
+    ],
+    "image": "/portraits/test/rescatadas/elon-musk.jpg",
+    "role": "entrepreneur"
+  },
+  {
+    "name": "Greta Thunberg",
+    "wiki": "Greta_Thunberg",
+    "tags": [
+      "people"
+    ],
+    "image": "/portraits/test/rescatadas/greta-thunberg.jpg",
+    "role": "activist"
+  },
+  {
+    "name": "Barack Obama",
+    "wiki": "Barack_Obama",
+    "tags": [
+      "people",
+      "politics"
+    ],
+    "image": "/portraits/test/rescatadas/barack-obama.jpg",
+    "role": "politician"
+  },
+  {
+    "name": "Dua Lipa",
+    "wiki": "Dua_Lipa",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/test/rescatadas/dua-lipa.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Taylor Swift",
+    "wiki": "Taylor_Swift",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/test/nuevas/taylor-swift.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Rosalía",
+    "wiki": "Rosalía",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/test/nuevas/rosalia.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Selena Gomez",
+    "wiki": "Selena_Gomez",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/test/nuevas/selena-gomez.jpg",
+    "role": "actress"
+  },
+  {
+    "name": "Leonardo DiCaprio",
+    "wiki": "Leonardo_DiCaprio",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/test/nuevas/leonardo-dicaprio.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Keanu Reeves",
+    "wiki": "Keanu_Reeves",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/test/nuevas/keanu-reeves.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Timothée Chalamet",
+    "wiki": "Timothée_Chalamet",
+    "tags": [
+      "people",
+      "actors"
+    ],
+    "image": "/portraits/test/nuevas/timothee-chalamet.jpg",
+    "role": "actor"
+  },
+  {
+    "name": "Audrey Hepburn",
+    "wiki": "Audrey_Hepburn",
+    "tags": [
+      "people",
+      "actors",
       "history"
     ],
-    "image": "/portraits/frida-kahlo.jpg"
+    "image": "/portraits/test/nuevas/audrey-hepburn.jpg",
+    "role": "actress"
   },
   {
-    "name": "Jack Sparrow",
-    "wiki": "Jack_Sparrow",
+    "name": "Woody",
+    "wiki": "Sheriff_Woody",
     "tags": [
-      "movies"
+      "characters",
+      "pixar"
     ],
-    "image": "/portraits/jack-sparrow.jpg"
+    "image": "/portraits/test/rescatadas/woody.jpg",
+    "role": "Toy Story"
   },
   {
-    "name": "Wednesday Addams",
-    "wiki": "Wednesday_Addams",
+    "name": "Yoda",
+    "wiki": "Yoda",
     "tags": [
-      "series"
+      "characters",
+      "starwars"
     ],
-    "image": "/portraits/wednesday-addams.jpg"
+    "image": "/portraits/test/rescatadas/yoda.jpg",
+    "role": "Star Wars"
   },
   {
-    "name": "Bugs Bunny",
-    "wiki": "Bugs_Bunny",
+    "name": "Black Widow",
+    "wiki": "Black_Widow_(Natasha_Romanova)",
     "tags": [
-      "cartoons"
+      "characters",
+      "marvel"
     ],
-    "image": "/portraits/bugs-bunny.jpg"
+    "image": "/portraits/test/nuevas/black-widow.jpg",
+    "role": "Marvel"
   }
 ]

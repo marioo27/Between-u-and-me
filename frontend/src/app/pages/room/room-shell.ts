@@ -353,8 +353,10 @@ export class RoomShell implements OnInit, OnDestroy {
   }
 
   protected canRerollWhoami(seatId: string): boolean {
-    const whoami = this.state()?.whoami;
-    if (!whoami) return false;
+    const st = this.state();
+    const whoami = st?.whoami;
+    if (!whoami || !st) return false;
+    if ((st.yourSeatIds ?? []).includes(seatId)) return false;
     if (whoami.phase !== 'play') return true;
     return !(whoami.rerollsUsed ?? []).includes(seatId);
   }

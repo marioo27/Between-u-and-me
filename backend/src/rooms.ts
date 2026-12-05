@@ -305,9 +305,16 @@ export function gameAction(
       assertAllSeatsClaimed(room);
       whoamiStartPlay(room);
     } else if (action === 'rerollCharacter') {
-      if (!isHostSocket(room, socketId)) throw new Error('Only host can reroll');
       const seatId = String(data?.seatId ?? '');
       if (!seatId) throw new Error('Missing seat');
+      const deviceId = room.deviceBySocket.get(socketId);
+      if (!deviceId || !room.connectedDeviceIds.has(deviceId)) {
+        throw new Error('Not in room');
+      }
+      const yourSeats = new Set(room.claims.get(deviceId) ?? []);
+      if (yourSeats.has(seatId)) {
+        throw new Error('Cannot reroll your own character');
+      }
       whoamiRerollCharacter(room, seatId);
     }
   }

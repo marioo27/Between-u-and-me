@@ -1,14 +1,5 @@
 [
   {
-    "nameEs": "Rosalía",
-    "nameEn": "Rosalía",
-    "wiki": "Rosalía_(singer)",
-    "tags": [
-      "people",
-      "music"
-    ]
-  },
-  {
     "nameEs": "Bad Bunny",
     "nameEn": "Bad Bunny",
     "wiki": "Bad_Bunny",
@@ -19,19 +10,44 @@
     "role": "cantante"
   },
   {
+    "nameEs": "Nicki Nicole",
+    "nameEn": "Nicki Nicole",
+    "wiki": "Nicki_Nicole",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "role": "cantante"
+  },
+  {
+    "nameEs": "YSY A",
+    "nameEn": "YSY A",
+    "wiki": "YSY_A",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "role": "cantante",
+    "needsReplacement": true,
+    "replaceNote": "better-commons-photo"
+  },
+  {
+    "nameEs": "Duki",
+    "nameEn": "Duki",
+    "wiki": "Duki",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "role": "cantante",
+    "status": "rejected",
+    "rejectReason": "not-a-photo-letters-logo",
+    "needsReplacement": true
+  },
+  {
     "nameEs": "Lionel Messi",
     "nameEn": "Lionel Messi",
     "wiki": "Lionel_Messi",
-    "tags": [
-      "people",
-      "sports"
-    ],
-    "role": "deportista"
-  },
-  {
-    "nameEs": "Rafael Nadal",
-    "nameEn": "Rafael Nadal",
-    "wiki": "Rafael_Nadal",
     "tags": [
       "people",
       "sports"
@@ -49,32 +65,12 @@
     "role": "actor"
   },
   {
-    "nameEs": "Penélope Cruz",
-    "nameEn": "Penélope Cruz",
-    "wiki": "Penélope_Cruz",
+    "nameEs": "Chris Rock",
+    "nameEn": "Chris Rock",
+    "wiki": "Chris_Rock",
     "tags": [
       "people",
-      "actors"
-    ],
-    "role": "actriz"
-  },
-  {
-    "nameEs": "Andreu Buenafuente",
-    "nameEn": "Andreu Buenafuente",
-    "wiki": "Andreu_Buenafuente",
-    "tags": [
-      "people",
-      "tv"
-    ],
-    "role": "cómico"
-  },
-  {
-    "nameEs": "Berto Romero",
-    "nameEn": "Berto Romero",
-    "wiki": "Berto_Romero",
-    "tags": [
-      "people",
-      "tv"
+      "comedy"
     ],
     "role": "cómico"
   },
@@ -89,14 +85,54 @@
     "role": "streamer"
   },
   {
-    "nameEs": "ElRubius",
-    "nameEn": "ElRubius",
-    "wiki": "Elrubius",
+    "nameEs": "J. K. Rowling",
+    "nameEn": "J. K. Rowling",
+    "wiki": "J._K._Rowling",
     "tags": [
       "people",
-      "influencers"
+      "writers"
     ],
-    "role": "youtuber"
+    "role": "escritora"
+  },
+  {
+    "nameEs": "Pablo Motos",
+    "nameEn": "Pablo Motos",
+    "wiki": "Pablo_Motos",
+    "tags": [
+      "people",
+      "tv"
+    ],
+    "role": "presentador"
+  },
+  {
+    "nameEs": "Mariano Rajoy",
+    "nameEn": "Mariano Rajoy",
+    "wiki": "Mariano_Rajoy",
+    "tags": [
+      "people",
+      "politics"
+    ],
+    "role": "político"
+  },
+  {
+    "nameEs": "Pedro Sánchez",
+    "nameEn": "Pedro Sánchez",
+    "wiki": "Pedro_Sánchez",
+    "tags": [
+      "people",
+      "politics"
+    ],
+    "role": "político"
+  },
+  {
+    "nameEs": "Al Capone",
+    "nameEn": "Al Capone",
+    "wiki": "Al_Capone",
+    "tags": [
+      "people",
+      "crime"
+    ],
+    "role": "criminal"
   },
   {
     "nameEs": "Albert Einstein",
@@ -109,22 +145,14 @@
     "role": "científico"
   },
   {
-    "nameEs": "Frida Kahlo",
-    "nameEn": "Frida Kahlo",
-    "wiki": "Frida_Kahlo",
+    "nameEs": "Penélope Cruz",
+    "nameEn": "Penélope Cruz",
+    "wiki": "Penélope_Cruz",
     "tags": [
       "people",
-      "history"
+      "actors"
     ],
-    "role": "artista"
-  },
-  {
-    "nameEs": "Darth Vader",
-    "nameEn": "Darth Vader",
-    "wiki": "Darth_Vader",
-    "tags": [
-      "movies"
-    ]
+    "role": "actriz"
   },
   {
     "nameEs": "Jack Sparrow",
@@ -135,43 +163,11 @@
     ]
   },
   {
-    "nameEs": "Eleven",
-    "nameEn": "Eleven",
-    "wiki": "Eleven_(Stranger_Things)",
+    "nameEs": "Darth Vader",
+    "nameEn": "Darth Vader",
+    "wiki": "Darth_Vader",
     "tags": [
-      "series"
-    ]
-  },
-  {
-    "nameEs": "Wednesday Addams",
-    "nameEn": "Wednesday Addams",
-    "wiki": "Wednesday_Addams",
-    "tags": [
-      "series"
-    ]
-  },
-  {
-    "nameEs": "Elsa",
-    "nameEn": "Elsa",
-    "wiki": "Elsa_(Frozen)",
-    "tags": [
-      "disney"
-    ]
-  },
-  {
-    "nameEs": "Mickey Mouse",
-    "nameEn": "Mickey Mouse",
-    "wiki": "Mickey_Mouse",
-    "tags": [
-      "disney"
-    ]
-  },
-  {
-    "nameEs": "Spider-Man",
-    "nameEn": "Spider-Man",
-    "wiki": "Spider-Man",
-    "tags": [
-      "marvel"
+      "movies"
     ]
   },
   {
@@ -179,7 +175,8 @@
     "nameEn": "Iron Man",
     "wiki": "Iron_Man",
     "tags": [
-      "marvel"
+      "marvel",
+      "comics"
     ]
   },
   {
@@ -191,11 +188,39 @@
     ]
   },
   {
+    "nameEs": "Mickey Mouse",
+    "nameEn": "Mickey Mouse",
+    "wiki": "Mickey_Mouse",
+    "tags": [
+      "disney",
+      "animation"
+    ]
+  },
+  {
+    "nameEs": "Sonic",
+    "nameEn": "Sonic",
+    "wiki": "Sonic_the_Hedgehog",
+    "tags": [
+      "games"
+    ],
+    "needsReplacement": true,
+    "replaceNote": "better-commons-photo"
+  },
+  {
     "nameEs": "Pikachu",
     "nameEn": "Pikachu",
     "wiki": "Pikachu",
     "tags": [
-      "cartoons"
+      "pokemon",
+      "games"
+    ]
+  },
+  {
+    "nameEs": "Wednesday Addams",
+    "nameEn": "Wednesday Addams",
+    "wiki": "Wednesday_Addams",
+    "tags": [
+      "series"
     ]
   }
 ]

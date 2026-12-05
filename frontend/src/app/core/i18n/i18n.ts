@@ -189,7 +189,7 @@ const messages = {
     whoamiRerollPick: 'Elige a quién cambiar el personaje',
     whoamiRerollUsed: 'Ya cambiado',
     whoamiRerollHint:
-      'Si un personaje no se conoce: elige jugador y pulsa Cambiar. En partida, una vez por persona (en sala lo hace el anfitrión).',
+      'Si un personaje no se conoce: elige jugador y pulsa Cambiar. En partida, una vez por persona (cualquiera en la sala; no el tuyo).',
     menuWhoami: 'Quién soy',
   },
   en: {
@@ -377,7 +377,7 @@ const messages = {
     whoamiRerollPick: 'Pick whose character to change',
     whoamiRerollUsed: 'Already changed',
     whoamiRerollHint:
-      'If a character is unknown: pick a player and tap Change. During play, once per person (in a room, the host does it).',
+      'If a character is unknown: pick a player and tap Change. During play, once per person (anyone in the room; not your own).',
     menuWhoami: 'Who Am I',
   },
 } as const;

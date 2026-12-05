@@ -322,36 +322,34 @@
             </li>
           }
         </ul>
-        @if (st.youAreHost) {
-          <section class="whoami__reroll-bar" [attr.aria-label]="t().whoamiRerollPick">
-            <p class="room__hint">{{ t().whoamiRerollHint }}</p>
-            <p class="room__hint">{{ t().whoamiRerollPick }}</p>
-            <div class="whoami__reroll-chips" role="group" [attr.aria-label]="t().whoamiRerollPick">
-              @for (seat of st.seats; track seat.id) {
-                <button
-                  type="button"
-                  class="chip"
-                  [class.chip--active]="rerollTargetId() === seat.id"
-                  [disabled]="!canRerollWhoami(seat.id)"
-                  (click)="selectRerollTarget(seat.id)"
-                >
-                  {{ seat.name }}
-                  @if (!canRerollWhoami(seat.id)) {
-                    <span class="whoami__reroll-used"> · {{ t().whoamiRerollUsed }}</span>
-                  }
-                </button>
-              }
-            </div>
-            <button
-              type="button"
-              class="die"
-              [disabled]="!canRerollSelected()"
-              (click)="rerollSelected()"
-            >
-              {{ t().whoamiReroll }}
-            </button>
-          </section>
-        }
+        <section class="whoami__reroll-bar" [attr.aria-label]="t().whoamiRerollPick">
+          <p class="room__hint">{{ t().whoamiRerollHint }}</p>
+          <p class="room__hint">{{ t().whoamiRerollPick }}</p>
+          <div class="whoami__reroll-chips" role="group" [attr.aria-label]="t().whoamiRerollPick">
+            @for (seat of st.seats; track seat.id) {
+              <button
+                type="button"
+                class="chip"
+                [class.chip--active]="rerollTargetId() === seat.id"
+                [disabled]="!canRerollWhoami(seat.id)"
+                (click)="selectRerollTarget(seat.id)"
+              >
+                {{ seat.name }}
+                @if (!canRerollWhoami(seat.id)) {
+                  <span class="whoami__reroll-used"> · {{ t().whoamiRerollUsed }}</span>
+                }
+              </button>
+            }
+          </div>
+          <button
+            type="button"
+            class="die"
+            [disabled]="!canRerollSelected()"
+            (click)="rerollSelected()"
+          >
+            {{ t().whoamiReroll }}
+          </button>
+        </section>
         @if (visibleWhoami().length === 0) {
           <p class="room__status">{{ t().whoamiClaimFirst }}</p>
         }
