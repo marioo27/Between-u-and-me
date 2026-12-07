@@ -59,7 +59,7 @@ Settings menu (☰) is shown once in the [Español](#capturas-ejemplos) screensh
 
 ![Who Am I — setup](docs/screenshots/whoami-setup-en.png)
 
-#### Who Am I — memorize / play (hold to reveal)
+#### Who Am I — memorize / play (hold to reveal)   
 
 ![Who Am I — play](docs/screenshots/whoami-play-en.png)
 
