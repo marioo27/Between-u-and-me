@@ -3,7 +3,7 @@
 <p align="left">
   <img src="https://img.shields.io/badge/Angular-22-DD0031?style=for-the-badge&logo=angular&logoColor=white"/>
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
   <img src="https://img.shields.io/badge/Vitest-Tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white"/>
   <img src="https://img.shields.io/badge/Deploy-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white"/>
   <img src="https://img.shields.io/badge/API-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white"/>
@@ -117,6 +117,7 @@ Who Am I entries are real characters only (fiction or public figures / ad mascot
 
 - **Angular 22** — standalone components
 - **TypeScript 6** — frontend (`~6.0.2`); backend TypeScript 5.x
+- **Node.js 24** (Angular 22 needs ^22.22.3 / ^24.15+) — CI and API Docker use 24
 - **Express + Socket.IO** — in-memory rooms (per-tab `deviceId` via `sessionStorage`)
 - **CSS tokens** — Overprint + Sticker (+ personalization theme / type scale)
 - **Vitest** — unit tests (deck / deal logic)
