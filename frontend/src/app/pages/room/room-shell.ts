@@ -12,7 +12,9 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
-import { RoomService } from '../../core/room/room.service';
+import { PreferencesService } from '../../core/preferences/preferences';
+import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
+import { ROOM_UNREACHABLE, RoomService } from '../../core/room/room.service';
 import type { ImpostorSetup } from '../../core/room/room.types';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import {
@@ -54,12 +56,21 @@ export class RoomShell implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nService);
+  private readonly prefs = inject(PreferencesService);
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly t = this.i18n.t;
 
   protected readonly state = this.rooms.state;
   protected readonly error = this.rooms.error;
+  protected readonly displayError = computed(() => {
+    const err = this.error();
+    if (!err) return null;
+    if (err === ROOM_UNREACHABLE || /unreachable|Not connected/i.test(err)) {
+      return this.t().roomConnectFailed;
+    }
+    return err;
+  });
   protected readonly nameDraft = signal('');
   protected readonly draftClaim = signal<string[]>([]);
   protected readonly holding = signal(false);
@@ -144,7 +155,10 @@ export class RoomShell implements OnInit, OnDestroy {
     return 'home';
   });
 
-  protected readonly atmPaper = computed(() => GAME_ATMOSPHERE[this.atmPreset()].paper);
+  protected readonly atmPaper = computed(() => {
+    const base = GAME_ATMOSPHERE[this.atmPreset()];
+    return surfaceForTheme(base.paper, base.ink, this.prefs.prefs().theme).paper;
+  });
 
   protected readonly maxImp = computed(() => maxImpostors(this.state()?.seats.length ?? 0));
   protected readonly allCategoriesSelected = computed(() => {

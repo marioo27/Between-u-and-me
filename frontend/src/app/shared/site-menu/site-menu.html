@@ -17,8 +17,8 @@
   @if (open()) {
     <div class="site-menu__panel" role="menu" [attr.aria-label]="t().menuTitle">
       <section class="site-menu__section">
-        <h2 class="site-menu__heading">{{ t().langLabel }}</h2>
-        <div class="site-menu__row" role="group" [attr.aria-label]="t().langLabel">
+        <h2 class="site-menu__heading">{{ langHeading() }}</h2>
+        <div class="site-menu__row" role="group" [attr.aria-label]="langHeading()">
           <button
             type="button"
             class="site-menu__chip"
@@ -62,8 +62,20 @@
       </section>
 
       <section class="site-menu__section">
-        <h2 class="site-menu__heading">{{ t().menuCredits }}</h2>
-        <p class="site-menu__hint">{{ t().footerCredit }}</p>
+        <a
+          class="site-menu__link"
+          role="menuitem"
+          routerLink="/personalizacion"
+          (click)="close()"
+        >
+          {{ t().menuPersonalization }}
+        </a>
+      </section>
+
+      <section class="site-menu__section">
+        <a class="site-menu__link" role="menuitem" routerLink="/creditos" (click)="close()">
+          {{ t().menuCredits }}
+        </a>
       </section>
     </div>
   }

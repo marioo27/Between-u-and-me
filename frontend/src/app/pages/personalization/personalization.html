@@ -1,0 +1,160 @@
+<main class="prefs">
+  <header class="prefs__bar">
+    <div class="container prefs__bar-inner">
+      <h1 class="display prefs__title">{{ t().prefsTitle }}</h1>
+      <app-site-menu />
+    </div>
+  </header>
+
+  <section class="container prefs__panel">
+    <section class="prefs__block">
+      <h2 class="prefs__heading">{{ langHeading() }}</h2>
+      <div class="prefs__row" role="group" [attr.aria-label]="langHeading()">
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="locale() === 'es'"
+          (click)="setLocale('es')"
+        >
+          {{ t().langEs }}
+        </button>
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="locale() === 'en'"
+          (click)="setLocale('en')"
+        >
+          {{ t().langEn }}
+        </button>
+      </div>
+    </section>
+
+    <section class="prefs__block">
+      <h2 class="prefs__heading">{{ t().prefsTheme }}</h2>
+      <div class="prefs__row" role="group" [attr.aria-label]="t().prefsTheme">
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="prefs().theme === 'light'"
+          (click)="setTheme('light')"
+        >
+          {{ t().prefsThemeLight }}
+        </button>
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="prefs().theme === 'dark'"
+          (click)="setTheme('dark')"
+        >
+          {{ t().prefsThemeDark }}
+        </button>
+      </div>
+    </section>
+
+    <section class="prefs__block">
+      <h2 class="prefs__heading">{{ t().prefsFontSize }}</h2>
+      <div class="prefs__row" role="group" [attr.aria-label]="t().prefsFontSize">
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="fontPreset() === 'small'"
+          (click)="setFontPreset('small')"
+        >
+          {{ t().prefsFontSmall }}
+        </button>
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="fontPreset() === 'normal'"
+          (click)="setFontPreset('normal')"
+        >
+          {{ t().prefsFontNormal }}
+        </button>
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="fontPreset() === 'large'"
+          (click)="setFontPreset('large')"
+        >
+          {{ t().prefsFontLarge }}
+        </button>
+        @if (fontPreset() === 'custom') {
+          <span class="prefs__hint">{{ t().prefsFontCustom }}</span>
+        }
+      </div>
+      <label class="prefs__slider-label">
+        <span>{{ t().prefsFontSlider }} ({{ prefs().fontScale }}%)</span>
+        <input
+          class="prefs__slider"
+          type="range"
+          min="85"
+          max="130"
+          step="1"
+          [value]="prefs().fontScale"
+          (input)="onSlider($event)"
+        />
+      </label>
+    </section>
+
+    <section class="prefs__block">
+      <h2 class="prefs__heading">{{ t().prefsShadow }}</h2>
+      <div class="prefs__row" role="group" [attr.aria-label]="t().prefsShadow">
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="prefs().shadow === 'full'"
+          (click)="setShadow('full')"
+        >
+          {{ t().prefsShadowFull }}
+        </button>
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="prefs().shadow === 'soft'"
+          (click)="setShadow('soft')"
+        >
+          {{ t().prefsShadowSoft }}
+        </button>
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="prefs().shadow === 'off'"
+          (click)="setShadow('off')"
+        >
+          {{ t().prefsShadowOff }}
+        </button>
+      </div>
+      <p class="prefs__preview">
+        <button type="button" class="die" tabindex="-1">{{ t().prefsShadow }}</button>
+      </p>
+    </section>
+
+    <section class="prefs__block">
+      <h2 class="prefs__heading">{{ t().prefsReducedMotion }}</h2>
+      <div class="prefs__row" role="group" [attr.aria-label]="t().prefsReducedMotion">
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="!prefs().reducedMotion"
+          (click)="setReducedMotion(false)"
+        >
+          {{ t().prefsReducedMotionOff }}
+        </button>
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="prefs().reducedMotion"
+          (click)="setReducedMotion(true)"
+        >
+          {{ t().prefsReducedMotionOn }}
+        </button>
+      </div>
+    </section>
+
+    <p class="prefs__footer">
+      <button type="button" class="prefs__back" (click)="goBack()">
+        {{ t().prefsBack }}
+      </button>
+    </p>
+  </section>
+</main>

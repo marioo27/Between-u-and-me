@@ -11,6 +11,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
+import { PreferencesService } from '../../core/preferences/preferences';
+import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
 import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
@@ -52,17 +54,21 @@ const WORD_FILES: Record<Locale, string> = {
   styleUrl: './impostor.css',
   templateUrl: './impostor.html',
   host: {
-    '[style.--atmosphere-paper]': 'atm.paper',
-    '[style.--atmosphere-ink]': 'atm.ink',
-    '[style.background]': 'atm.paper',
+    '[style.--atmosphere-paper]': 'atm().paper',
+    '[style.--atmosphere-ink]': 'atm().ink',
+    '[style.background]': 'atm().paper',
   },
 })
 export class Impostor {
   private readonly http = inject(HttpClient);
   private readonly i18n = inject(I18nService);
+  private readonly prefs = inject(PreferencesService);
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly atm = GAME_ATMOSPHERE.impostor;
+  protected readonly atm = computed(() => {
+    const base = GAME_ATMOSPHERE.impostor;
+    return { ...base, ...surfaceForTheme(base.paper, base.ink, this.prefs.prefs().theme) };
+  });
   protected readonly t = this.i18n.t;
   protected readonly nameMax = PLAYER_NAME_MAX;
 

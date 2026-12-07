@@ -217,7 +217,7 @@
   padding: var(--space-sm) var(--space-md);
   border: 0;
   box-shadow: inset 0 0 0 2px var(--color-ink);
-  background: color-mix(in oklab, var(--atmosphere-paper) 82%, white);
+  background: color-mix(in oklab, var(--atmosphere-paper) 82%, var(--surface-lift));
   color: var(--color-ink);
   cursor: pointer;
   text-align: left;
@@ -225,7 +225,7 @@
 }
 
 .game__filters-toggle:hover {
-  background: color-mix(in oklab, var(--atmosphere-paper) 70%, white);
+  background: color-mix(in oklab, var(--atmosphere-paper) 70%, var(--surface-lift));
 }
 
 .game__filters-toggle-text {

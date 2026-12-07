@@ -98,7 +98,7 @@
   flex: 1;
   padding: var(--space-sm) var(--space-md);
   border: 2px solid var(--color-ink);
-  background: color-mix(in oklab, var(--color-paper) 80%, white);
+  background: color-mix(in oklab, var(--color-paper) 80%, var(--surface-lift));
   font: 600 var(--text-md) / 1.2 var(--font-body);
 }
 
@@ -173,7 +173,7 @@
   height: min(68dvh, 32rem);
   margin: 0 auto;
   border: 9px solid var(--color-ink);
-  background: color-mix(in oklab, var(--color-paper) 85%, white);
+  background: color-mix(in oklab, var(--color-paper) 85%, var(--surface-lift));
   perspective: 900px;
   cursor: pointer;
   touch-action: none;

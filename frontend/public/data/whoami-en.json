@@ -446,7 +446,7 @@
       "people",
       "influencers"
     ],
-    "image": "/portraits/streamers/karmaland-null.jpg",
+    "image": "/portraits/streamers/mangel.jpg",
     "role": "YouTuber"
   },
   {
@@ -616,7 +616,7 @@
       "people",
       "influencers"
     ],
-    "image": "/portraits/streamers/rivers_gg.jpg",
+    "image": "/portraits/streamers/rivers-gg.jpg",
     "role": "streamer"
   },
   {
@@ -626,7 +626,7 @@
       "people",
       "influencers"
     ],
-    "image": "/portraits/streamers/ari_gameplays.jpg",
+    "image": "/portraits/streamers/ari-gameplays.jpg",
     "role": "streamer"
   },
   {
@@ -850,16 +850,6 @@
     "role": "TikToker"
   },
   {
-    "name": "Yolo Aventuras",
-    "wiki": "Yolo_Aventuras",
-    "tags": [
-      "people",
-      "influencers"
-    ],
-    "image": "/portraits/tiktokers/yolo-aventura.jpg",
-    "role": "TikToker"
-  },
-  {
     "name": "Fede Vigevani",
     "wiki": "Fede_Vigevani",
     "tags": [
@@ -887,16 +877,6 @@
       "influencers"
     ],
     "image": "/portraits/tiktokers/luisito-comunica.jpg",
-    "role": "YouTuber"
-  },
-  {
-    "name": "Werevertumorro",
-    "wiki": "Werevertumorro",
-    "tags": [
-      "people",
-      "influencers"
-    ],
-    "image": "/portraits/tiktokers/werevertumorro.jpg",
     "role": "YouTuber"
   },
   {
@@ -1879,16 +1859,6 @@
     "role": "Frozen"
   },
   {
-    "name": "Olaf",
-    "wiki": "Olaf",
-    "tags": [
-      "characters",
-      "disney"
-    ],
-    "image": "/portraits/ficcion/olaf.jpg",
-    "role": "Frozen"
-  },
-  {
     "name": "Shrek",
     "wiki": "Shrek",
     "tags": [
@@ -2067,5 +2037,2015 @@
     ],
     "image": "/portraits/ficcion/eleven-stranger.jpg",
     "role": "Stranger Things"
+  },
+  {
+    "name": "Scarlet Witch",
+    "wiki": "Scarlet_Witch",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/scarlet-witch.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Vaiana",
+    "wiki": "Vaiana",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/moana.jpg",
+    "role": "Moana"
+  },
+  {
+    "name": "Simba",
+    "wiki": "Simba",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/simba.jpg",
+    "role": "The Lion King"
+  },
+  {
+    "name": "Ariel",
+    "wiki": "Ariel",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/ariel.jpg",
+    "role": "The Little Mermaid"
+  },
+  {
+    "name": "Bella",
+    "wiki": "Bella",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/belle.jpg",
+    "role": "Beauty and the Beast"
+  },
+  {
+    "name": "Homer Simpson",
+    "wiki": "Homer_Simpson",
+    "tags": [
+      "characters",
+      "simpsons"
+    ],
+    "image": "/portraits/ficcion/homer-simpson.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Bart Simpson",
+    "wiki": "Bart_Simpson",
+    "tags": [
+      "characters",
+      "simpsons"
+    ],
+    "image": "/portraits/ficcion/bart-simpson.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Ash Ketchum",
+    "wiki": "Ash_Ketchum",
+    "tags": [
+      "characters",
+      "pokemon"
+    ],
+    "image": "/portraits/ficcion/ash-ketchum.jpg",
+    "role": "Pokémon"
+  },
+  {
+    "name": "Naruto",
+    "wiki": "Naruto",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/naruto.jpg",
+    "role": "Naruto"
+  },
+  {
+    "name": "Sonic",
+    "wiki": "Sonic",
+    "tags": [
+      "characters",
+      "games"
+    ],
+    "image": "/portraits/ficcion/sonic.jpg",
+    "role": "Sonic"
+  },
+  {
+    "name": "Ferb",
+    "wiki": "Ferb",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/ferb.jpg",
+    "role": "Phineas and Ferb"
+  },
+  {
+    "name": "Candace",
+    "wiki": "Candace",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/candace.jpg",
+    "role": "Phineas and Ferb"
+  },
+  {
+    "name": "Voldemort",
+    "wiki": "Voldemort",
+    "tags": [
+      "characters",
+      "movies"
+    ],
+    "image": "/portraits/ficcion/voldemort.jpg",
+    "role": "Harry Potter"
+  },
+  {
+    "name": "Frodo",
+    "wiki": "Frodo",
+    "tags": [
+      "characters",
+      "movies"
+    ],
+    "image": "/portraits/ficcion/frodo.jpg",
+    "role": "The Lord of the Rings"
+  },
+  {
+    "name": "Gamora",
+    "wiki": "Gamora",
+    "tags": [
+      "characters",
+      "marvel"
+    ],
+    "image": "/portraits/ficcion/gamora.jpg",
+    "role": "Marvel"
+  },
+  {
+    "name": "Palpatine",
+    "wiki": "Palpatine",
+    "tags": [
+      "characters",
+      "starwars"
+    ],
+    "image": "/portraits/ficcion/palpatine.jpg",
+    "role": "Star Wars"
+  },
+  {
+    "name": "Aladdín",
+    "wiki": "Aladdín",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/aladdin.jpg",
+    "role": "Aladdin"
+  },
+  {
+    "name": "Jasmín",
+    "wiki": "Jasmín",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/jasmine.jpg",
+    "role": "Aladdin"
+  },
+  {
+    "name": "Genio",
+    "wiki": "Genio",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/genie.jpg",
+    "role": "Aladdin"
+  },
+  {
+    "name": "Po",
+    "wiki": "Po",
+    "tags": [
+      "characters",
+      "dreamworks"
+    ],
+    "image": "/portraits/ficcion/kung-fu-panda.jpg",
+    "role": "Kung Fu Panda"
+  },
+  {
+    "name": "Marge Simpson",
+    "wiki": "Marge_Simpson",
+    "tags": [
+      "characters",
+      "simpsons"
+    ],
+    "image": "/portraits/ficcion/marge-simpson.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Lisa Simpson",
+    "wiki": "Lisa_Simpson",
+    "tags": [
+      "characters",
+      "simpsons"
+    ],
+    "image": "/portraits/ficcion/lisa-simpson.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Mr. Burns",
+    "wiki": "Mr._Burns",
+    "tags": [
+      "characters",
+      "simpsons"
+    ],
+    "image": "/portraits/ficcion/burns.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Krusty",
+    "wiki": "Krusty",
+    "tags": [
+      "characters",
+      "simpsons"
+    ],
+    "image": "/portraits/ficcion/krusty.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Ned Flanders",
+    "wiki": "Ned_Flanders",
+    "tags": [
+      "characters",
+      "simpsons"
+    ],
+    "image": "/portraits/ficcion/ned-flanders.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Moe Szyslak",
+    "wiki": "Moe_Szyslak",
+    "tags": [
+      "characters",
+      "simpsons"
+    ],
+    "image": "/portraits/ficcion/moe.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Beth Smith",
+    "wiki": "Beth_Smith",
+    "tags": [
+      "characters",
+      "rick"
+    ],
+    "image": "/portraits/ficcion/beth-smith.jpg",
+    "role": "Rick and Morty"
+  },
+  {
+    "name": "Jerry Smith",
+    "wiki": "Jerry_Smith",
+    "tags": [
+      "characters",
+      "rick"
+    ],
+    "image": "/portraits/ficcion/jerry-smith.jpg",
+    "role": "Rick and Morty"
+  },
+  {
+    "name": "Patricio",
+    "wiki": "Patricio",
+    "tags": [
+      "characters",
+      "nickelodeon"
+    ],
+    "image": "/portraits/ficcion/patrick-star.jpg",
+    "role": "SpongeBob"
+  },
+  {
+    "name": "Calamardo",
+    "wiki": "Calamardo",
+    "tags": [
+      "characters",
+      "nickelodeon"
+    ],
+    "image": "/portraits/ficcion/squidward.jpg",
+    "role": "SpongeBob"
+  },
+  {
+    "name": "Don Cangrejo",
+    "wiki": "Don_Cangrejo",
+    "tags": [
+      "characters",
+      "nickelodeon"
+    ],
+    "image": "/portraits/ficcion/mr-krabs.jpg",
+    "role": "SpongeBob"
+  },
+  {
+    "name": "Arenita",
+    "wiki": "Arenita",
+    "tags": [
+      "characters",
+      "nickelodeon"
+    ],
+    "image": "/portraits/ficcion/sandy-cheeks.jpg",
+    "role": "SpongeBob"
+  },
+  {
+    "name": "Sasuke",
+    "wiki": "Sasuke",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/sasuke.jpg",
+    "role": "Naruto"
+  },
+  {
+    "name": "Sakura",
+    "wiki": "Sakura",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/sakura.jpg",
+    "role": "Naruto"
+  },
+  {
+    "name": "Kakashi",
+    "wiki": "Kakashi",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/kakashi.jpg",
+    "role": "Naruto"
+  },
+  {
+    "name": "Luffy",
+    "wiki": "Luffy",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/luffy.jpg",
+    "role": "One Piece"
+  },
+  {
+    "name": "Zoro",
+    "wiki": "Zoro",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/zoro.jpg",
+    "role": "One Piece"
+  },
+  {
+    "name": "Nami",
+    "wiki": "Nami",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/nami-op.jpg",
+    "role": "One Piece"
+  },
+  {
+    "name": "Sanji",
+    "wiki": "Sanji",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/sanji.jpg",
+    "role": "One Piece"
+  },
+  {
+    "name": "Ichigo",
+    "wiki": "Ichigo",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/ichigo.jpg",
+    "role": "Bleach"
+  },
+  {
+    "name": "Eren Yeager",
+    "wiki": "Eren_Yeager",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/eren-yeager.jpg",
+    "role": "Attack on Titan"
+  },
+  {
+    "name": "Mikasa",
+    "wiki": "Mikasa",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/mikasa.jpg",
+    "role": "Attack on Titan"
+  },
+  {
+    "name": "Tanjiro",
+    "wiki": "Tanjiro",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/tanjiro.jpg",
+    "role": "Demon Slayer"
+  },
+  {
+    "name": "Nezuko",
+    "wiki": "Nezuko",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/nezuko.jpg",
+    "role": "Demon Slayer"
+  },
+  {
+    "name": "Zenitsu",
+    "wiki": "Zenitsu",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/zenitsu.jpg",
+    "role": "Demon Slayer"
+  },
+  {
+    "name": "Inosuke",
+    "wiki": "Inosuke",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/inosuke.jpg",
+    "role": "Demon Slayer"
+  },
+  {
+    "name": "Gojo Satoru",
+    "wiki": "Gojo_Satoru",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/gojo.jpg",
+    "role": "Jujutsu Kaisen"
+  },
+  {
+    "name": "Yuji Itadori",
+    "wiki": "Yuji_Itadori",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/yuji-itadori.jpg",
+    "role": "Jujutsu Kaisen"
+  },
+  {
+    "name": "Megumi Fushiguro",
+    "wiki": "Megumi_Fushiguro",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/megumi.jpg",
+    "role": "Jujutsu Kaisen"
+  },
+  {
+    "name": "Nobara",
+    "wiki": "Nobara",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/nobara.jpg",
+    "role": "Jujutsu Kaisen"
+  },
+  {
+    "name": "Luigi",
+    "wiki": "Luigi",
+    "tags": [
+      "characters",
+      "games"
+    ],
+    "image": "/portraits/ficcion/luigi.jpg",
+    "role": "Super Mario"
+  },
+  {
+    "name": "Peach",
+    "wiki": "Peach",
+    "tags": [
+      "characters",
+      "games"
+    ],
+    "image": "/portraits/ficcion/peach.jpg",
+    "role": "Super Mario"
+  },
+  {
+    "name": "Bowser",
+    "wiki": "Bowser",
+    "tags": [
+      "characters",
+      "games"
+    ],
+    "image": "/portraits/ficcion/bowser.jpg",
+    "role": "Super Mario"
+  },
+  {
+    "name": "Link",
+    "wiki": "Link",
+    "tags": [
+      "characters",
+      "games"
+    ],
+    "image": "/portraits/ficcion/link.jpg",
+    "role": "The Legend of Zelda"
+  },
+  {
+    "name": "Zelda",
+    "wiki": "Zelda",
+    "tags": [
+      "characters",
+      "games"
+    ],
+    "image": "/portraits/ficcion/zelda.jpg",
+    "role": "The Legend of Zelda"
+  },
+  {
+    "name": "Princesa Chicle",
+    "wiki": "Princesa_Chicle",
+    "tags": [
+      "characters",
+      "cartoon"
+    ],
+    "image": "/portraits/ficcion/princess-bubblegum.jpg",
+    "role": "Adventure Time"
+  },
+  {
+    "name": "Steven Universe",
+    "wiki": "Steven_Universe",
+    "tags": [
+      "characters",
+      "cartoon"
+    ],
+    "image": "/portraits/ficcion/steven-universe.jpg",
+    "role": "Steven Universe"
+  },
+  {
+    "name": "Garnet",
+    "wiki": "Garnet",
+    "tags": [
+      "characters",
+      "cartoon"
+    ],
+    "image": "/portraits/ficcion/garnet.jpg",
+    "role": "Steven Universe"
+  },
+  {
+    "name": "Darwin",
+    "wiki": "Darwin",
+    "tags": [
+      "characters",
+      "cartoon"
+    ],
+    "image": "/portraits/ficcion/darwin.jpg",
+    "role": "The Amazing World of Gumball"
+  },
+  {
+    "name": "Alphonse Elric",
+    "wiki": "Alphonse_Elric",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/alphonse.jpg",
+    "role": "Fullmetal Alchemist"
+  },
+  {
+    "name": "Aang",
+    "wiki": "Aang",
+    "tags": [
+      "characters",
+      "avatar"
+    ],
+    "image": "/portraits/ficcion/aang.jpg",
+    "role": "Avatar: The Last Airbender"
+  },
+  {
+    "name": "Katara",
+    "wiki": "Katara",
+    "tags": [
+      "characters",
+      "avatar"
+    ],
+    "image": "/portraits/ficcion/katara.jpg",
+    "role": "Avatar: The Last Airbender"
+  },
+  {
+    "name": "Zuko",
+    "wiki": "Zuko",
+    "tags": [
+      "characters",
+      "avatar"
+    ],
+    "image": "/portraits/ficcion/zuko.jpg",
+    "role": "Avatar: The Last Airbender"
+  },
+  {
+    "name": "Toph",
+    "wiki": "Toph",
+    "tags": [
+      "characters",
+      "avatar"
+    ],
+    "image": "/portraits/ficcion/toph.jpg",
+    "role": "Avatar: The Last Airbender"
+  },
+  {
+    "name": "Sokka",
+    "wiki": "Sokka",
+    "tags": [
+      "characters",
+      "avatar"
+    ],
+    "image": "/portraits/ficcion/sokka.jpg",
+    "role": "Avatar: The Last Airbender"
+  },
+  {
+    "name": "Phineas",
+    "wiki": "Phineas",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/phineas.jpg",
+    "role": "Phineas and Ferb"
+  },
+  {
+    "name": "Perry",
+    "wiki": "Perry",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/perry.jpg",
+    "role": "Phineas and Ferb"
+  },
+  {
+    "name": "Doofenshmirtz",
+    "wiki": "Doofenshmirtz",
+    "tags": [
+      "characters",
+      "disney"
+    ],
+    "image": "/portraits/ficcion/doofenshmirtz.jpg",
+    "role": "Phineas and Ferb"
+  },
+  {
+    "name": "Finn",
+    "wiki": "Finn",
+    "tags": [
+      "characters",
+      "cartoon"
+    ],
+    "image": "/portraits/ficcion/finn-adventure.jpg",
+    "role": "Adventure Time"
+  },
+  {
+    "name": "Jake",
+    "wiki": "Jake",
+    "tags": [
+      "characters",
+      "cartoon"
+    ],
+    "image": "/portraits/ficcion/jake-adventure.jpg",
+    "role": "Adventure Time"
+  },
+  {
+    "name": "Marceline",
+    "wiki": "Marceline",
+    "tags": [
+      "characters",
+      "cartoon"
+    ],
+    "image": "/portraits/ficcion/marceline.jpg",
+    "role": "Adventure Time"
+  },
+  {
+    "name": "Gumball",
+    "wiki": "Gumball",
+    "tags": [
+      "characters",
+      "cartoon"
+    ],
+    "image": "/portraits/ficcion/gumball.jpg",
+    "role": "The Amazing World of Gumball"
+  },
+  {
+    "name": "Light Yagami",
+    "wiki": "Light_Yagami",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/light-yagami.jpg",
+    "role": "Death Note"
+  },
+  {
+    "name": "L",
+    "wiki": "L",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/l-death-note.jpg",
+    "role": "Death Note"
+  },
+  {
+    "name": "Edward Elric",
+    "wiki": "Edward_Elric",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/edward-elric.jpg",
+    "role": "Fullmetal Alchemist"
+  },
+  {
+    "name": "Steve Harrington",
+    "wiki": "Steve_Harrington",
+    "tags": [
+      "characters",
+      "series"
+    ],
+    "image": "/portraits/ficcion/steve-harrington.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Walter White",
+    "wiki": "Walter_White",
+    "tags": [
+      "characters",
+      "series"
+    ],
+    "image": "/portraits/ficcion/walter-white.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Jesse Pinkman",
+    "wiki": "Jesse_Pinkman",
+    "tags": [
+      "characters",
+      "series"
+    ],
+    "image": "/portraits/ficcion/jesse-pinkman.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Saul Goodman",
+    "wiki": "Saul_Goodman",
+    "tags": [
+      "characters",
+      "series"
+    ],
+    "image": "/portraits/ficcion/saul-goodman.jpg",
+    "role": "Better Call Saul"
+  },
+  {
+    "name": "Vegeta",
+    "wiki": "Vegeta",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/vegeta.jpg",
+    "role": "Dragon Ball"
+  },
+  {
+    "name": "Gohan",
+    "wiki": "Gohan",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/gohan.jpg",
+    "role": "Dragon Ball"
+  },
+  {
+    "name": "Piccolo",
+    "wiki": "Piccolo",
+    "tags": [
+      "characters",
+      "anime"
+    ],
+    "image": "/portraits/ficcion/piccolo.jpg",
+    "role": "Dragon Ball"
+  },
+  {
+    "name": "Tyrion Lannister",
+    "wiki": "Tyrion_Lannister",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/tyrion-lannister.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Jon Snow",
+    "wiki": "Jon_Snow",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/jon-snow.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Queen Cersei Lannister",
+    "wiki": "Queen_Cersei_Lannister",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/queen-cersei-lannister.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Daenerys Targaryen",
+    "wiki": "Daenerys_Targaryen",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/daenerys-targaryen.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Sansa Stark",
+    "wiki": "Sansa_Stark",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/sansa-stark.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Arya Stark",
+    "wiki": "Arya_Stark",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/arya-stark.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Ser Jaime Lannister",
+    "wiki": "Ser_Jaime_Lannister",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/ser-jaime-lannister.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Ser Jorah Mormont",
+    "wiki": "Ser_Jorah_Mormont",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/ser-jorah-mormont.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Theon Greyjoy",
+    "wiki": "Theon_Greyjoy",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/theon-greyjoy.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Samwell Tarly",
+    "wiki": "Samwell_Tarly",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/samwell-tarly.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Lord Varys",
+    "wiki": "Lord_Varys",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lord-varys.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Petyr \"Littlefinger\" Baelish",
+    "wiki": "Petyr_\"Littlefinger\"_Baelish",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/petyr-littlefinger-baelish.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Brienne of Tarth",
+    "wiki": "Brienne_of_Tarth",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/brienne-of-tarth.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Davos Seaworth",
+    "wiki": "Davos_Seaworth",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/davos-seaworth.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Bran Stark",
+    "wiki": "Bran_Stark",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/bran-stark.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Missandei",
+    "wiki": "Missandei",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/missandei.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Sandor Clegane",
+    "wiki": "Sandor_Clegane",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/sandor-clegane.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Bronn",
+    "wiki": "Bronn",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/bronn.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Grey Worm",
+    "wiki": "Grey_Worm",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/grey-worm.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Tormund Giantsbane",
+    "wiki": "Tormund_Giantsbane",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/tormund-giantsbane.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Melisandre",
+    "wiki": "Melisandre",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/melisandre.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Lord Tywin Lannister",
+    "wiki": "Lord_Tywin_Lannister",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lord-tywin-lannister.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Margaery Tyrell",
+    "wiki": "Margaery_Tyrell",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/margaery-tyrell.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Prince Joffrey Baratheon",
+    "wiki": "Prince_Joffrey_Baratheon",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/prince-joffrey-baratheon.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Gilly",
+    "wiki": "Gilly",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/gilly.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Lady Catelyn Stark",
+    "wiki": "Lady_Catelyn_Stark",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lady-catelyn-stark.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Tommen Baratheon",
+    "wiki": "Tommen_Baratheon",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/tommen-baratheon.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Gendry",
+    "wiki": "Gendry",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/gendry.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Stannis Baratheon",
+    "wiki": "Stannis_Baratheon",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/stannis-baratheon.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Robb Stark",
+    "wiki": "Robb_Stark",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/robb-stark.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Lord Roose Bolton",
+    "wiki": "Lord_Roose_Bolton",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lord-roose-bolton.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Daario Naharis",
+    "wiki": "Daario_Naharis",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/daario-naharis.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Shae",
+    "wiki": "Shae",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/shae.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Ramsay Snow",
+    "wiki": "Ramsay_Snow",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/ramsay-snow.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Jaqen H'ghar",
+    "wiki": "Jaqen_H'ghar",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/jaqen-h-ghar.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Ygritte",
+    "wiki": "Ygritte",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/ygritte.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Ellaria Sand",
+    "wiki": "Ellaria_Sand",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/ellaria-sand.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "High Sparrow",
+    "wiki": "High_Sparrow",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/high-sparrow.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Lord Eddard Stark",
+    "wiki": "Lord_Eddard_Stark",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lord-eddard-stark.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Lord Commander Jeor Mormont",
+    "wiki": "Lord_Commander_Jeor_Mormont",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lord-commander-jeor-mormont.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "King Robert Baratheon",
+    "wiki": "King_Robert_Baratheon",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/king-robert-baratheon.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Viserys Targaryen",
+    "wiki": "Viserys_Targaryen",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/viserys-targaryen.jpg",
+    "role": "Game of Thrones"
+  },
+  {
+    "name": "Rachel Green",
+    "wiki": "Rachel_Green",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/rachel-green.jpg",
+    "role": "Friends"
+  },
+  {
+    "name": "Monica Geller",
+    "wiki": "Monica_Geller",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/monica-geller.jpg",
+    "role": "Friends"
+  },
+  {
+    "name": "Phoebe Buffay",
+    "wiki": "Phoebe_Buffay",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/phoebe-buffay.jpg",
+    "role": "Friends"
+  },
+  {
+    "name": "Joey Tribbiani",
+    "wiki": "Joey_Tribbiani",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/joey-tribbiani.jpg",
+    "role": "Friends"
+  },
+  {
+    "name": "Chandler Bing",
+    "wiki": "Chandler_Bing",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/chandler-bing.jpg",
+    "role": "Friends"
+  },
+  {
+    "name": "Ross Geller",
+    "wiki": "Ross_Geller",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/ross-geller.jpg",
+    "role": "Friends"
+  },
+  {
+    "name": "Dwight Kurt Schrute",
+    "wiki": "Dwight_Kurt_Schrute",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/dwight-kurt-schrute.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Jim Halpert",
+    "wiki": "Jim_Halpert",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/jim-halpert.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Stanley Hudson",
+    "wiki": "Stanley_Hudson",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/stanley-hudson.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Phyllis Lapin-Vance",
+    "wiki": "Phyllis_Lapin-Vance",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/phyllis-lapin-vance.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Pam Beesly",
+    "wiki": "Pam_Beesly",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/pam-beesly.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Kevin Malone",
+    "wiki": "Kevin_Malone",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/kevin-malone.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Angela Martin",
+    "wiki": "Angela_Martin",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/angela-martin.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Oscar Martinez",
+    "wiki": "Oscar_Martinez",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/oscar-martinez.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Meredith Palmer",
+    "wiki": "Meredith_Palmer",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/meredith-palmer.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Creed Bratton",
+    "wiki": "Creed_Bratton",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/creed-bratton.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Andy Bernard",
+    "wiki": "Andy_Bernard",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/andy-bernard.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Kelly Kapoor",
+    "wiki": "Kelly_Kapoor",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/kelly-kapoor.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Ryan Howard",
+    "wiki": "Ryan_Howard",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/ryan-howard.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Michael Scott",
+    "wiki": "Michael_Scott",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/michael-scott.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Toby Flenderson",
+    "wiki": "Toby_Flenderson",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/toby-flenderson.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Darryl Philbin",
+    "wiki": "Darryl_Philbin",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/darryl-philbin.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Erin Hannon",
+    "wiki": "Erin_Hannon",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/erin-hannon.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Gabe Lewis",
+    "wiki": "Gabe_Lewis",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/gabe-lewis.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Jan Levinson",
+    "wiki": "Jan_Levinson",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/jan-levinson.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Nellie Bertram",
+    "wiki": "Nellie_Bertram",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/nellie-bertram.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Roy Anderson",
+    "wiki": "Roy_Anderson",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/roy-anderson.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Clark",
+    "wiki": "Clark",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/clark.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Pete",
+    "wiki": "Pete",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/pete.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Robert California",
+    "wiki": "Robert_California",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/robert-california.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Holly Flax",
+    "wiki": "Holly_Flax",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/holly-flax.jpg",
+    "role": "The Office"
+  },
+  {
+    "name": "Skyler White",
+    "wiki": "Skyler_White",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/skyler-white.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Walter White Jr.",
+    "wiki": "Walter_White_Jr.",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/walter-white-jr.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Hank Schrader",
+    "wiki": "Hank_Schrader",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/hank-schrader.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Marie Schrader",
+    "wiki": "Marie_Schrader",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/marie-schrader.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Michael 'Mike' Ehrmantraut",
+    "wiki": "Michael_'Mike'_Ehrmantraut",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/michael-mike-ehrmantraut.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Gustavo 'Gus' Fring",
+    "wiki": "Gustavo_'Gus'_Fring",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/gustavo-gus-fring.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Todd Alquist",
+    "wiki": "Todd_Alquist",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/todd-alquist.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Lydia Rodarte-Quayle",
+    "wiki": "Lydia_Rodarte-Quayle",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lydia-rodarte-quayle.jpg",
+    "role": "Breaking Bad"
+  },
+  {
+    "name": "Joyce Byers",
+    "wiki": "Joyce_Byers",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/joyce-byers.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Lucas Sinclair",
+    "wiki": "Lucas_Sinclair",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lucas-sinclair.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Mike Wheeler",
+    "wiki": "Mike_Wheeler",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/mike-wheeler.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Dustin Henderson",
+    "wiki": "Dustin_Henderson",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/dustin-henderson.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Nancy Wheeler",
+    "wiki": "Nancy_Wheeler",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/nancy-wheeler.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Chief Jim Hopper",
+    "wiki": "Chief_Jim_Hopper",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/chief-jim-hopper.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Jonathan Byers",
+    "wiki": "Jonathan_Byers",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/jonathan-byers.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Will Byers",
+    "wiki": "Will_Byers",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/will-byers.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Karen Wheeler",
+    "wiki": "Karen_Wheeler",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/karen-wheeler.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Maxine \"Max\" Mayfield",
+    "wiki": "Maxine_\"Max\"_Mayfield",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/maxine-max-mayfield.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Holly Wheeler",
+    "wiki": "Holly_Wheeler",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/holly-wheeler.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Robin Buckley",
+    "wiki": "Robin_Buckley",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/robin-buckley.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Murray Bauman",
+    "wiki": "Murray_Bauman",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/murray-bauman.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Erica Sinclair",
+    "wiki": "Erica_Sinclair",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/erica-sinclair.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Billy Hargrove",
+    "wiki": "Billy_Hargrove",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/billy-hargrove.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Henry Creel / Vecna",
+    "wiki": "Henry_Creel_/_Vecna",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/henry-creel-vecna.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Dr. Martin Brenner",
+    "wiki": "Dr._Martin_Brenner",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/dr-martin-brenner.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Dr. Sam Owens",
+    "wiki": "Dr._Sam_Owens",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/dr-sam-owens.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Dr. Kay",
+    "wiki": "Dr._Kay",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/dr-kay.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Bob Newby",
+    "wiki": "Bob_Newby",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/bob-newby.jpg",
+    "role": "Stranger Things"
+  },
+  {
+    "name": "Charles Montgomery Burns",
+    "wiki": "Charles_Montgomery_Burns",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/charles-montgomery-burns.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Lenny Leonard",
+    "wiki": "Lenny_Leonard",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/lenny-leonard.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Chief Clancy Wiggum",
+    "wiki": "Chief_Clancy_Wiggum",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/chief-clancy-wiggum.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Seymour Skinner",
+    "wiki": "Seymour_Skinner",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/seymour-skinner.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Carl Carlson",
+    "wiki": "Carl_Carlson",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/carl-carlson.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Apu Nahasapeemapetilon",
+    "wiki": "Apu_Nahasapeemapetilon",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/apu-nahasapeemapetilon.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Abraham Simpson",
+    "wiki": "Abraham_Simpson",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/abraham-simpson.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Nelson Muntz",
+    "wiki": "Nelson_Muntz",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/nelson-muntz.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Kent Brockman",
+    "wiki": "Kent_Brockman",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/kent-brockman.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Krusty the Klown",
+    "wiki": "Krusty_the_Klown",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/krusty-the-klown.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Maggie Simpson",
+    "wiki": "Maggie_Simpson",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/maggie-simpson.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Ralph Wiggum",
+    "wiki": "Ralph_Wiggum",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/ralph-wiggum.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Barney Gumble",
+    "wiki": "Barney_Gumble",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/barney-gumble.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Dr. Julius Hibbert",
+    "wiki": "Dr._Julius_Hibbert",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/dr-julius-hibbert.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Waylon Smithers",
+    "wiki": "Waylon_Smithers",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/waylon-smithers.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Groundskeeper Willie",
+    "wiki": "Groundskeeper_Willie",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/groundskeeper-willie.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Sideshow Mel",
+    "wiki": "Sideshow_Mel",
+    "tags": [
+      "ficcion",
+      "series"
+    ],
+    "image": "/portraits/ficcion/sideshow-mel.jpg",
+    "role": "The Simpsons"
+  },
+  {
+    "name": "Catwoman",
+    "wiki": "Catwoman",
+    "tags": [
+      "ficcion",
+      "comics"
+    ],
+    "image": "/portraits/ficcion/catwoman.jpg",
+    "role": "DC Comics"
   }
 ]

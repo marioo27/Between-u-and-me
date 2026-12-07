@@ -22,6 +22,7 @@ export class SiteMenu {
   protected readonly open = signal(false);
   protected readonly locale = this.i18n.locale;
   protected readonly t = this.i18n.t;
+  protected readonly langHeading = this.i18n.langHeading;
 
   @HostBinding('class.site-menu-host--open')
   protected get hostOpen(): boolean {

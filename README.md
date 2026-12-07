@@ -2,7 +2,7 @@
 
 <p align="left">
   <img src="https://img.shields.io/badge/Angular-22-DD0031?style=for-the-badge&logo=angular&logoColor=white"/>
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
   <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
   <img src="https://img.shields.io/badge/Vitest-Tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white"/>
   <img src="https://img.shields.io/badge/Deploy-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white"/>
@@ -29,7 +29,11 @@ Between U & Me is a small game stash for your friend group. Games today:
 - **Impostor** — pass-the-phone or room mode with seat claims per device.
 - **Who Am I** — characters to guess with yes/no questions; portraits when available; local or room. Host can **reroll** an impossible character once per seat during play.
 
-Language (ES ↔ EN) lives in the **settings menu (☰)** in the header. Each game has **Room · multi-device** (create / join). Leaving a room asks for double confirmation.
+Language (ES ↔ EN) lives in the **settings menu (☰)** in the header, plus a **Personalization** page (`/personalizacion`: theme, font size, button shadow, reduce motion). **Credits** (`/creditos`) list the author and Who Am I image sources. Each game has **Room · multi-device** (create / join). Leaving a room asks for double confirmation.
+
+**Player setup list** (Impostor, Who Am I, room lobbies): edit names inline, **drag handle on the left** to reorder, **× on the right** to remove. In rooms, only the host can edit; changes sync to every device.
+
+**i18n for contributors:** product source language is Spanish (`es`). Any new/changed/removed UI string in `frontend/src/app/core/i18n/i18n.ts` (and paired content banks `*-es.json` / `*-en.json`) must update **`es` and `en` in the same change**.
 
 ### Screenshots (examples)
 
@@ -38,6 +42,14 @@ Settings menu (☰) is shown once in the [Español](#capturas-ejemplos) screensh
 #### Home
 
 ![Home](docs/screenshots/home-en.png)
+
+#### Personalization
+
+![Personalization](docs/screenshots/personalization-en.png)
+
+#### Credits (author + Who Am I image sources)
+
+![Credits](docs/screenshots/credits-en.png)
 
 #### Never Have I Ever
 
@@ -80,10 +92,13 @@ Settings menu (☰) is shown once in the [Español](#capturas-ejemplos) screensh
 - Home: brand toast, three color cards, then pick a game
 - Floating print-style atmospheres (per game / NHIE by category)
 - Per-game multi-device rooms (create or join with a code)
-- Header settings menu: language, game shortcuts, credits
+- Header settings menu: language, Personalization, Credits, game shortcuts
+- Personalization page: theme, type scale, button shadow, reduce motion
+- Credits page: app author + portrait attribution (TVmaze / press & promo stills)
+- Shared player setup list (edit / drag-reorder / remove) for Impostor, Who Am I, and room lobbies
 - NHIE: JSON prompt banks; room syncs the same phrase
 - Impostor: players, categories, chaos, discreet cards, hold-to-flip reveal (local + room setup)
-- Who Am I: large character bank (heroes / villains / secondary, series / movies / games / ads / famous people); local portraits when baked, otherwise Wikipedia; in rooms the **host** can change a character (**1 reroll per seat** in play)
+- Who Am I: ~405 characters (~60% fiction) with local portraits; in rooms the **host** can change a character (**1 reroll per seat** in play)
 - Static UI on Netlify + rooms API on Render (Docker)
 
 ### Content banks (counts)
@@ -94,19 +109,20 @@ Mirrored under `frontend/public/data/` and `backend/data/` (ES + EN where the ga
 |------|------|---------|
 | **Never Have I Ever** | **630** prompts · **10** categories | *Never have I ever done it without really wanting to.* |
 | **Impostor** | **16** categories · **320** words (20 each) | Category *animales* → word **Cat** (hint: couch) |
-| **Who Am I** | **548** characters | **Iron Man** |
+| **Who Am I** | **405** characters (~60% fiction) | **Iron Man** |
 
-Who Am I entries are real characters only (fiction or public figures / ad mascots treated as characters). Animals or objects only when they are named characters (e.g. Toothless, BMO). Portraits: prefer `/portraits/*.jpg`; if missing, the UI falls back to a Wikipedia thumb. Helper: `scripts/bake-missing-whoami-portraits.mjs`.
+Who Am I entries are real characters only (fiction or public figures / ad mascots treated as characters). Animals or objects only when they are named characters (e.g. Toothless, BMO). Portraits live under `frontend/public/portraits/<bucket>/`. Helper scripts under `scripts/`.
 
 ### Tech stack
 
 - **Angular 22** — standalone components
-- **TypeScript 5** — app language
-- **Express + Socket.IO** — in-memory rooms (device-stable claims)
-- **CSS tokens** — Overprint + Sticker
+- **TypeScript 6** — frontend (`~6.0.2`); backend TypeScript 5.x
+- **Express + Socket.IO** — in-memory rooms (per-tab `deviceId` via `sessionStorage`)
+- **CSS tokens** — Overprint + Sticker (+ personalization theme / type scale)
 - **Vitest** — unit tests (deck / deal logic)
 - **Static JSON** — `frontend/public/data/` (+ mirrored banks under `backend/data/`)
 - **Netlify** — UI · **Render** — API
+- **CI** — GitHub Actions: frontend tests, backend `npm test` (typecheck), room smokes against a local API
 
 ### Run locally
 
@@ -142,13 +158,15 @@ npm test       # Unit tests
 npm run dev    # tsx watch
 npm run build  # tsc + copy data
 npm start      # node dist/index.js
+npm test       # typecheck (tsc --noEmit)
 ```
 
-**Who Am I portraits** (repo root):
+**Who Am I portraits / room smokes** (repo root; API on `:3000` for room smokes):
 
 ```bash
 node scripts/bake-missing-whoami-portraits.mjs --limit=80
-node scripts/smoke-whoami-rooms.mts   # via: node backend/node_modules/tsx/dist/cli.mjs scripts/smoke-whoami-rooms.mts
+node scripts/smoke-rooms-multi.mjs
+node scripts/smoke-whoami-rooms.mjs
 ```
 
 More detail: [frontend/README.md](frontend/README.md)
@@ -170,8 +188,8 @@ Between-u-and-me/
 │   ├── public/portraits/    # Who Am I face crops
 │   └── src/app/
 │         ├── core/i18n/ room/ whoami/
-│         ├── pages/ home/ neverHaveIEver/ impostor/ whoAmI/ room/
-│         └── shared/ site-menu/ game-atmosphere/ whoami-portrait/
+│         ├── pages/ home/ neverHaveIEver/ impostor/ whoAmI/ room/ personalization/ credits/
+│         └── shared/ site-menu/ game-atmosphere/ whoami-portrait/ player-setup-list/
 ├── scripts/                 # bank expand / portrait bake helpers
 ├── LICENSE
 └── README.md
@@ -226,7 +244,11 @@ Between U & Me es un almacén pequeño de juegos. Ahora mismo:
 - **Impostor** — pasar el móvil o sala con claim de asientos por dispositivo.
 - **Quién soy** — personajes; ves ajenos y adivinas el tuyo; fotos cuando hay; local o sala. El **anfitrión** puede **cambiar** un personaje imposible (**1 vez por asiento** en partida).
 
-El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego hay **Sala · varios dispositivos** (crear o unirse). Salir de una sala pide doble confirmación.
+El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**, y hay una página de **Personalización** (`/personalizacion`: tema, tamaño de letra, sombra de botones, reducir movimiento). **Créditos** (`/creditos`) indican el autor y de dónde salen las fotos de Quién soy. En cada juego hay **Sala · varios dispositivos** (crear o unirse). Salir de una sala pide doble confirmación.
+
+**Lista de jugadores** (Impostor, Quién soy, lobbies de sala): editar nombres, **arrastrar a la izquierda** para reordenar, **× a la derecha** para quitar. En salas solo el host edita; se sincroniza en todos los dispositivos.
+
+**i18n para contribuidores:** el idioma fuente del producto es español (`es`). Cualquier string nueva/cambiada/eliminada en `frontend/src/app/core/i18n/i18n.ts` (y bancos `*-es.json` / `*-en.json`) debe actualizar **`es` y `en` en el mismo cambio**.
 
 ### Capturas (ejemplos)
 
@@ -237,6 +259,14 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego 
 #### Menú ☰ (idioma + atajos; una sola captura para ES/EN)
 
 ![Menú](docs/screenshots/menu-es.png)
+
+#### Personalización
+
+![Personalización](docs/screenshots/personalization-es.png)
+
+#### Créditos (autor + fuentes de imágenes de Quién soy)
+
+![Créditos](docs/screenshots/credits-es.png)
 
 #### Yo Nunca
 
@@ -279,9 +309,12 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**. En cada juego 
 - Portada con brindis, cajitas de color y catálogo de juegos
 - Atmósferas con iconos flotantes (por juego / por categoría en Yo Nunca)
 - Salas por juego (crear / unirse con código) vía Socket.IO
-- Menú ☰: idioma, juegos, créditos
+- Menú ☰: idioma, Personalización, Créditos, juegos
+- Página de personalización: tema, tipografía, sombra, reducir movimiento
+- Página de créditos: autor + atribución de retratos (TVmaze / stills y prensa)
+- Lista compartida de jugadores (editar / reordenar / quitar) en Impostor, Quién soy y salas
 - Impostor en sala con el mismo tipo de ajustes que en local
-- Quién soy: bank amplio (buenos/malos, protagonistas/secundarios, series/pelis/juegos/anuncios/famosos); retratos locales si existen, si no Wikipedia; en sala el host puede **Cambiar** / **Cambiar el mío**
+- Quién soy: ~405 personajes (~60% ficción) con retratos locales; en sala el host puede **Cambiar** / **Cambiar el mío**
 - Modo local pass-the-phone sigue disponible
 
 ### Bancos de contenido (números)
@@ -292,15 +325,15 @@ Misma data en `frontend/public/data/` y `backend/data/` (ES + EN cuando el juego
 |-------|----------|---------|
 | **Yo Nunca** | **630** frases · **10** categorías | *Yo nunca lo he hecho sin haber querido.* |
 | **Impostor** | **16** categorías · **320** palabras (20 por categoría) | Categoría *animales* → palabra **Gato** (pista: sofá) |
-| **Quién soy** | **548** personajes | **Iron Man** |
+| **Quién soy** | **405** personajes (~60% ficción) | **Iron Man** |
 
-Quién soy: solo personajes de verdad (ficción o famosos / mascotas de anuncio que cuenten como personaje). Animales/objetos solo si tienen nombre propio (p. ej. Desdentado, BMO). Fotos: `/portraits/*.jpg` si hay; si no, thumb de Wikipedia. Script: `scripts/bake-missing-whoami-portraits.mjs`.
+Quién soy: solo personajes de verdad (ficción o famosos / mascotas de anuncio que cuenten como personaje). Animales/objetos solo si tienen nombre propio (p. ej. Desdentado, BMO). Fotos en `frontend/public/portraits/<bucket>/`. Scripts en `scripts/`.
 
 ### Tecnologías
 
-- **Angular 22** + **Express / Socket.IO**
-- **JSON** de contenido + salas en memoria en el API
-- **Netlify** (UI) + **Render** (API Docker)
+- **Angular 22** + **TypeScript 6** (front) · **Express / Socket.IO** (API)
+- **JSON** de contenido + salas en memoria; `deviceId` por pestaña (`sessionStorage`)
+- **Netlify** (UI) + **Render** (API Docker) · CI con tests y smokes de salas
 
 ### Ejecutar en local
 

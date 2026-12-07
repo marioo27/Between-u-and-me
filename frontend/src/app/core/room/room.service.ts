@@ -4,15 +4,41 @@ import { environment } from '../../../environments/environment';
 import { getDeviceId } from './device-id';
 import type { GameId, ImpostorSetup, PublicRoomState } from './room.types';
 
+/** Stable error code for UI i18n (never show this string raw). */
+export const ROOM_UNREACHABLE = 'unreachable';
+
 @Injectable({ providedIn: 'root' })
 export class RoomService {
   private socket: Socket | null = null;
   private roomCode: string | null = null;
+  private slowTimer: ReturnType<typeof setTimeout> | null = null;
+  private hintTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly state = signal<PublicRoomState | null>(null);
   readonly connecting = signal(false);
   readonly waking = signal(false);
+  readonly wakingSlow = signal(false);
+  readonly wakingHint = signal(false);
   readonly error = signal<string | null>(null);
+
+  private clearPhaseTimers(): void {
+    if (this.slowTimer) {
+      clearTimeout(this.slowTimer);
+      this.slowTimer = null;
+    }
+    if (this.hintTimer) {
+      clearTimeout(this.hintTimer);
+      this.hintTimer = null;
+    }
+  }
+
+  private resetWakeFlags(): void {
+    this.clearPhaseTimers();
+    this.connecting.set(false);
+    this.waking.set(false);
+    this.wakingSlow.set(false);
+    this.wakingHint.set(false);
+  }
 
   connect(): Promise<void> {
     if (this.socket?.connected) {
@@ -20,7 +46,12 @@ export class RoomService {
     }
     this.connecting.set(true);
     this.waking.set(true);
+    this.wakingSlow.set(false);
+    this.wakingHint.set(false);
     this.error.set(null);
+    this.clearPhaseTimers();
+    this.slowTimer = setTimeout(() => this.wakingSlow.set(true), 3000);
+    this.hintTimer = setTimeout(() => this.wakingHint.set(true), 10000);
 
     return new Promise((resolve, reject) => {
       if (this.socket) {
@@ -42,8 +73,7 @@ export class RoomService {
       const finishOk = () => {
         if (settled) return;
         settled = true;
-        this.connecting.set(false);
-        this.waking.set(false);
+        this.resetWakeFlags();
         this.error.set(null);
         clearTimeout(failTimer);
         // Keep connect listener: mobile reconnects need rejoin.
@@ -53,8 +83,7 @@ export class RoomService {
       const finishFail = (message: string) => {
         if (settled) return;
         settled = true;
-        this.connecting.set(false);
-        this.waking.set(false);
+        this.resetWakeFlags();
         this.error.set(message);
         clearTimeout(failTimer);
         socket.off('connect', onConnect);
@@ -84,7 +113,7 @@ export class RoomService {
       };
 
       const failTimer = setTimeout(() => {
-        finishFail('Room server unreachable');
+        finishFail(ROOM_UNREACHABLE);
       }, 20000);
 
       socket.on('connect', onConnect);
@@ -106,6 +135,7 @@ export class RoomService {
   }
 
   disconnect(): void {
+    this.resetWakeFlags();
     this.socket?.removeAllListeners();
     this.socket?.disconnect();
     this.socket = null;

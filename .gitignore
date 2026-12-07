@@ -5,6 +5,7 @@ frontend/dist/
 frontend/.angular/
 backend/node_modules/
 backend/dist/
+*.tsbuildinfo
 
 # Logs & OS
 *.log
@@ -12,9 +13,10 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Editors
+# Editors / agent local
 .idea/
 .vscode/
+.cursor/
 *.swp
 *~
 
@@ -29,3 +31,12 @@ frontend/coverage/
 
 # Local screenshot capture temp
 docs/screenshots/.chrome-capture-profile*/
+
+# Portrait / script scratch (generated locally)
+frontend/public/portraits/_raw/
+frontend/public/portraits/_audit_rescue/
+scripts/*-report.json
+scripts/_*report.json
+scripts/_*.json
+scripts/_*.txt
+scripts/_smoke-*-run.mts

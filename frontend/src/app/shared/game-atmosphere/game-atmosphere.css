@@ -12,6 +12,10 @@
   background: transparent;
 }
 
+:host-context(html[data-theme='dark']) .atmosphere__motif {
+  opacity: 0.28;
+}
+
 .atmosphere__motif {
   position: absolute;
   left: var(--x);

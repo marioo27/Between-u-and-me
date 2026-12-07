@@ -37,7 +37,7 @@
   border: 3px solid var(--color-ink);
   border-radius: 12px;
   box-shadow: 3px 3px 0 var(--color-ink);
-  background: color-mix(in oklab, var(--color-paper) 70%, white);
+  background: color-mix(in oklab, var(--color-paper) 70%, var(--surface-lift));
   box-sizing: border-box;
 }
 

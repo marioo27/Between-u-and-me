@@ -3,7 +3,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { I18nService } from '../../core/i18n/i18n';
-import { RoomService } from '../../core/room/room.service';
+import { PreferencesService } from '../../core/preferences/preferences';
+import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
+import { ROOM_UNREACHABLE, RoomService } from '../../core/room/room.service';
 import type { GameId } from '../../core/room/room.types';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import {
@@ -32,6 +34,7 @@ export class RoomHub {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly i18n = inject(I18nService);
+  private readonly prefs = inject(PreferencesService);
   protected readonly t = this.i18n.t;
 
   private readonly gameParam = toSignal(
@@ -61,6 +64,32 @@ export class RoomHub {
   protected readonly busy = signal(false);
   protected readonly error = this.rooms.error;
   protected readonly waking = this.rooms.waking;
+  protected readonly wakingSlow = this.rooms.wakingSlow;
+  protected readonly wakingHint = this.rooms.wakingHint;
+
+  private lastAction: 'create' | 'join' | null = null;
+
+  protected readonly displayError = computed(() => {
+    const err = this.error();
+    if (!err) return null;
+    if (err === ROOM_UNREACHABLE || /unreachable|Not connected/i.test(err)) {
+      return this.t().roomConnectFailed;
+    }
+    if (err === 'Room not found' || err === this.t().roomNotFound) {
+      return this.t().roomNotFound;
+    }
+    return err;
+  });
+
+  protected readonly showRetry = computed(() => {
+    const err = this.error();
+    return !!err && (err === ROOM_UNREACHABLE || /unreachable|Not connected/i.test(err));
+  });
+
+  protected readonly wakeMessage = computed(() => {
+    if (!this.waking()) return null;
+    return this.wakingSlow() ? this.t().roomWakingSlow : this.t().roomWaking;
+  });
 
   protected readonly atmPreset = computed<GameAtmospherePreset>(() => {
     const g = this.game();
@@ -68,7 +97,10 @@ export class RoomHub {
     if (g === 'whoami') return 'whoami';
     return 'home';
   });
-  protected readonly atmPaper = computed(() => GAME_ATMOSPHERE[this.atmPreset()].paper);
+  protected readonly atmPaper = computed(() => {
+    const base = GAME_ATMOSPHERE[this.atmPreset()];
+    return surfaceForTheme(base.paper, base.ink, this.prefs.prefs().theme).paper;
+  });
 
   constructor() {
     const fromQuery = this.route.snapshot.queryParamMap.get('error');
@@ -94,6 +126,7 @@ export class RoomHub {
       this.rooms.error.set(this.t().roomNeedGame);
       return;
     }
+    this.lastAction = 'create';
     this.busy.set(true);
     try {
       const state = await this.rooms.create(g);
@@ -108,6 +141,7 @@ export class RoomHub {
   protected async join(): Promise<void> {
     const code = this.joinCode().trim();
     if (!code) return;
+    this.lastAction = 'join';
     this.busy.set(true);
     try {
       const state = await this.rooms.join(code);
@@ -117,5 +151,15 @@ export class RoomHub {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  protected async retryConnect(): Promise<void> {
+    this.rooms.error.set(null);
+    this.rooms.disconnect();
+    if (this.lastAction === 'join') {
+      await this.join();
+      return;
+    }
+    await this.onCreate();
   }
 }

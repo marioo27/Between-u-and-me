@@ -1,14 +1,16 @@
 const STORAGE_KEY = 'bum-device-id';
 
 /**
- * Stable per-browser id so room claims survive Socket.IO reconnects and
- * mobile tab discards. localStorage (not session) — sessionStorage often
- * resets on iOS/Android when the tab is evicted, which left guests without
- * yourSecrets / visible characters mid-round.
+ * Per-tab device id so multiple browser tabs can be different “devices”
+ * (create/join several rooms in parallel on the same machine).
+ *
+ * Uses sessionStorage (not localStorage). Trade-off: on some mobile browsers,
+ * an evicted background tab may lose sessionStorage and thus mid-round claims;
+ * that is accepted so desktop multi-tab rooms work.
  */
 export function getDeviceId(): string {
   try {
-    const existing = localStorage.getItem(STORAGE_KEY);
+    const existing = sessionStorage.getItem(STORAGE_KEY);
     if (existing && /^[a-zA-Z0-9_-]{8,64}$/.test(existing)) {
       return existing;
     }
@@ -16,17 +18,9 @@ export function getDeviceId(): string {
     /* private mode / blocked */
   }
 
-  // Migrate older sessionStorage ids so mid-session upgrades keep claims.
+  // Drop legacy shared localStorage id so tabs never collide.
   try {
-    const legacy = sessionStorage.getItem(STORAGE_KEY);
-    if (legacy && /^[a-zA-Z0-9_-]{8,64}$/.test(legacy)) {
-      try {
-        localStorage.setItem(STORAGE_KEY, legacy);
-      } catch {
-        /* ignore */
-      }
-      return legacy;
-    }
+    localStorage.removeItem(STORAGE_KEY);
   } catch {
     /* ignore */
   }
@@ -37,7 +31,7 @@ export function getDeviceId(): string {
       : `d${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
 
   try {
-    localStorage.setItem(STORAGE_KEY, id);
+    sessionStorage.setItem(STORAGE_KEY, id);
   } catch {
     /* ignore */
   }

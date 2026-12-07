@@ -10,6 +10,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
+import { PreferencesService } from '../../core/preferences/preferences';
+import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   atmosphereMotifs,
@@ -48,6 +50,7 @@ const PROMPT_FILES: Record<Locale, string> = {
 export class Nhie {
   private readonly http = inject(HttpClient);
   private readonly i18n = inject(I18nService);
+  private readonly prefs = inject(PreferencesService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly t = this.i18n.t;
@@ -94,10 +97,11 @@ export class Nhie {
   protected readonly atmosphere = computed(() => {
     const category = this.currentCategory();
     const theme = atmosphereTheme(category);
+    const surface = surfaceForTheme(theme.paper, theme.ink, this.prefs.prefs().theme);
     return {
       category,
-      paper: theme.paper,
-      ink: theme.ink,
+      paper: surface.paper,
+      ink: surface.ink,
       accent: theme.accent,
       accent2: theme.accent2,
       sticker: theme.sticker,

@@ -9,11 +9,21 @@
   </header>
 
   <section class="container room__panel room__panel--hub">
-    @if (waking()) {
-      <p class="room__status" role="status">{{ t().roomWaking }}</p>
+    @if (wakeMessage(); as wakeMsg) {
+      <p class="room__status" role="status">{{ wakeMsg }}</p>
+      @if (wakingHint()) {
+        <p class="room__status room__hint--center">{{ t().roomWakingHint }}</p>
+      }
     }
-    @if (error()) {
-      <p class="room__error" role="alert">{{ error() }}</p>
+    @if (displayError(); as errMsg) {
+      <p class="room__error" role="alert">{{ errMsg }}</p>
+      @if (showRetry()) {
+        <p class="room__hint--center">
+          <button type="button" class="die die--sm" [disabled]="busy()" (click)="retryConnect()">
+            {{ t().roomConnectRetry }}
+          </button>
+        </p>
+      }
     }
 
     @if (mode() === 'choose') {

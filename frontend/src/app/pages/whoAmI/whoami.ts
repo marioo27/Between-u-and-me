@@ -10,6 +10,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
+import { PreferencesService } from '../../core/preferences/preferences';
+import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import type { WhoamiCharacter } from '../../core/whoami/whoami-portrait';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
@@ -42,17 +44,21 @@ const FILES: Record<Locale, string> = {
   styleUrls: ['./whoami.css', '../../shared/whoami-portrait/whoami-seen-layout.css'],
   templateUrl: './whoami.html',
   host: {
-    '[style.--atmosphere-paper]': 'atm.paper',
-    '[style.--atmosphere-ink]': 'atm.ink',
-    '[style.background]': 'atm.paper',
+    '[style.--atmosphere-paper]': 'atm().paper',
+    '[style.--atmosphere-ink]': 'atm().ink',
+    '[style.background]': 'atm().paper',
   },
 })
 export class WhoAmI {
   private readonly http = inject(HttpClient);
   private readonly i18n = inject(I18nService);
+  private readonly prefs = inject(PreferencesService);
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly atm = GAME_ATMOSPHERE.whoami;
+  protected readonly atm = computed(() => {
+    const base = GAME_ATMOSPHERE.whoami;
+    return { ...base, ...surfaceForTheme(base.paper, base.ink, this.prefs.prefs().theme) };
+  });
   protected readonly t = this.i18n.t;
   protected readonly loadState = signal<LoadState>('loading');
   protected readonly bank = signal<WhoamiCharacter[]>([]);

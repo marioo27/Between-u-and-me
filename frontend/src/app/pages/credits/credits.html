@@ -1,0 +1,40 @@
+<main class="credits">
+  <header class="credits__bar">
+    <div class="container credits__bar-inner">
+      <h1 class="display credits__title">{{ t().creditsTitle }}</h1>
+      <app-site-menu />
+    </div>
+  </header>
+
+  <section class="container credits__panel">
+    <section class="credits__block">
+      <h2 class="credits__heading">{{ t().creditsAuthorHeading }}</h2>
+      <p class="credits__body">{{ t().creditsAuthorBody }}</p>
+    </section>
+
+    <section class="credits__block">
+      <h2 class="credits__heading">{{ t().creditsImagesHeading }}</h2>
+      <p class="credits__body">{{ t().creditsImagesIntro }}</p>
+      <ul class="credits__list">
+        <li>
+          {{ t().creditsImagesTvmaze }}
+          (<a
+            class="credits__link"
+            href="https://www.tvmaze.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ t().creditsTvmazeLink }}</a
+          >)
+        </li>
+        <li>{{ t().creditsImagesPress }}</li>
+      </ul>
+      <p class="credits__note">{{ t().creditsImagesNote }}</p>
+    </section>
+
+    <p class="credits__footer">
+      <button type="button" class="credits__back" (click)="goBack()">
+        {{ t().prefsBack }}
+      </button>
+    </p>
+  </section>
+</main>

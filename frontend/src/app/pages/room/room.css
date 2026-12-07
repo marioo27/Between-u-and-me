@@ -256,7 +256,7 @@
   min-width: 0;
   padding: var(--space-sm) var(--space-md);
   border: 2px solid var(--color-ink);
-  background: color-mix(in oklab, var(--color-paper) 80%, white);
+  background: color-mix(in oklab, var(--color-paper) 80%, var(--surface-lift));
   font: 600 var(--text-md) / 1.2 var(--font-body);
 }
 
@@ -368,7 +368,7 @@
   min-height: 2.75rem;
   padding: 0.65rem 0.9rem;
   border: 2px solid var(--color-ink);
-  background: color-mix(in oklab, var(--color-paper) 80%, white);
+  background: color-mix(in oklab, var(--color-paper) 80%, var(--surface-lift));
   font: 600 var(--text-sm) / 1.2 var(--font-outlier);
   text-align: left;
   cursor: pointer;
@@ -402,7 +402,7 @@
   margin: var(--space-md) auto;
   padding: 0;
   border: 9px solid var(--color-ink);
-  background: color-mix(in oklab, var(--color-paper) 85%, white);
+  background: color-mix(in oklab, var(--color-paper) 85%, var(--surface-lift));
   cursor: pointer;
   user-select: none;
   touch-action: none;

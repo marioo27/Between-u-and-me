@@ -9,8 +9,8 @@
   </header>
 
   <section class="container room__panel">
-    @if (error()) {
-      <p class="room__error" role="alert">{{ error() }}</p>
+    @if (displayError(); as errMsg) {
+      <p class="room__error" role="alert">{{ errMsg }}</p>
     }
 
     @if (state(); as st) {

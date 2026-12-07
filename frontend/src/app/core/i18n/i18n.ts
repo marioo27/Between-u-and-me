@@ -49,7 +49,19 @@ const messages = {
       personalidad_pensamientos_y_emociones: 'Personalidad, pensamientos y emociones',
       otros: 'Otros',
     } as Record<string, string>,
-    footerCredit: 'Hecho por MGR',
+    creditsTitle: 'Créditos',
+    creditsAuthorHeading: 'App',
+    creditsAuthorBody: 'Between U & Me — hecho por MGR.',
+    creditsImagesHeading: 'Imágenes (Quién soy)',
+    creditsImagesIntro:
+      'Los retratos del juego Quién soy vienen de material ya publicado. No usamos Wikimedia Commons ni imágenes generadas con IA.',
+    creditsImagesTvmaze:
+      'TVmaze — stills de reparto y fichas de personaje (sobre todo series).',
+    creditsImagesPress:
+      'Stills oficiales, material promocional o fotos de prensa (cine, series, música, deporte, creadores).',
+    creditsImagesNote:
+      'Se recortan a cuadrado solo para la partida. Los derechos pertenecen a sus titulares; aquí se usan para identificar al personaje en el juego.',
+    creditsTvmazeLink: 'tvmaze.com',
     langLabel: 'Idioma',
     langEs: 'Español',
     langEn: 'English',
@@ -60,10 +72,8 @@ const messages = {
     menuHome: 'Inicio',
     menuNhie: 'Yo Nunca',
     menuImpostor: 'Impostor',
-    menuHelp: 'Ayuda',
     menuHowToPlay: 'Cómo jugar',
     menuCredits: 'Créditos',
-    menuLicense: 'Licencia MIT',
     homeHowToTitle: 'Cómo usar Between U & Me',
     homeHowToBody:
       '1) Elige un juego del catálogo.\n2) Todo se juega en un solo móvil: pasadlo entre vosotros.\n3) El idioma y la ayuda están en el menú ☰ de arriba a la derecha.',
@@ -148,6 +158,30 @@ const messages = {
     roomNotFound: 'Sala no encontrada',
     roomCodePlaceholder: 'Código',
     roomWaking: 'Conectando con el servidor…',
+    roomWakingSlow: 'El servidor se está despertando. Puede tardar unos segundos…',
+    roomWakingHint:
+      'Si es la primera vez en un rato, el servidor gratis tarda en arrancar.',
+    roomConnectFailed: 'No se pudo conectar. Comprueba la red o inténtalo de nuevo.',
+    roomConnectRetry: 'Reintentar',
+    menuPersonalization: 'Personalización',
+    prefsTitle: 'Personalización',
+    prefsBack: 'Volver',
+    prefsTheme: 'Tema',
+    prefsThemeLight: 'Claro',
+    prefsThemeDark: 'Oscuro',
+    prefsFontSize: 'Tamaño de letra',
+    prefsFontSmall: 'Pequeño',
+    prefsFontNormal: 'Normal',
+    prefsFontLarge: 'Grande',
+    prefsFontCustom: 'Personalizado',
+    prefsFontSlider: 'Ajuste fino',
+    prefsShadow: 'Sombra de botones',
+    prefsShadowFull: 'Completa',
+    prefsShadowSoft: 'Suave',
+    prefsShadowOff: 'Sin sombra',
+    prefsReducedMotion: 'Reducir movimiento',
+    prefsReducedMotionOn: 'Activado',
+    prefsReducedMotionOff: 'Desactivado',
     roomLeave: 'Salir',
     roomLeaveConfirm1: '¿Salir de la sala?',
     roomLeaveConfirm2: 'Te desconectas de esta partida en este dispositivo.',
@@ -237,7 +271,19 @@ const messages = {
       personalidad_pensamientos_y_emociones: 'Personality, thoughts & emotions',
       otros: 'Other',
     } as Record<string, string>,
-    footerCredit: 'Made by MGR',
+    creditsTitle: 'Credits',
+    creditsAuthorHeading: 'App',
+    creditsAuthorBody: 'Between U & Me — made by MGR.',
+    creditsImagesHeading: 'Images (Who Am I)',
+    creditsImagesIntro:
+      'Who Am I portraits come from already-published material. We do not use Wikimedia Commons or AI-generated images.',
+    creditsImagesTvmaze:
+      'TVmaze — cast stills and character pages (mostly TV).',
+    creditsImagesPress:
+      'Official stills, promotional assets, or press photos (film, TV, music, sports, creators).',
+    creditsImagesNote:
+      'Photos are square-cropped only for play. Rights remain with their owners; we use them to identify the character in-game.',
+    creditsTvmazeLink: 'tvmaze.com',
     langLabel: 'Language',
     langEs: 'Español',
     langEn: 'English',
@@ -248,10 +294,8 @@ const messages = {
     menuHome: 'Home',
     menuNhie: 'Never Have I Ever',
     menuImpostor: 'Impostor',
-    menuHelp: 'Help',
     menuHowToPlay: 'How to play',
     menuCredits: 'Credits',
-    menuLicense: 'MIT License',
     homeHowToTitle: 'How to use Between U & Me',
     homeHowToBody:
       '1) Pick a game from the catalog.\n2) Everything runs on one phone — pass it around.\n3) Language and help are in the ☰ menu at the top right.',
@@ -336,6 +380,30 @@ const messages = {
     roomNotFound: 'Room not found',
     roomCodePlaceholder: 'Code',
     roomWaking: 'Connecting to the server…',
+    roomWakingSlow: 'The server is waking up. This can take a few seconds…',
+    roomWakingHint:
+      'If it’s been a while, the free-tier server can take a moment to start.',
+    roomConnectFailed: 'Could not connect. Check your network or try again.',
+    roomConnectRetry: 'Retry',
+    menuPersonalization: 'Personalization',
+    prefsTitle: 'Personalization',
+    prefsBack: 'Back',
+    prefsTheme: 'Theme',
+    prefsThemeLight: 'Light',
+    prefsThemeDark: 'Dark',
+    prefsFontSize: 'Font size',
+    prefsFontSmall: 'Small',
+    prefsFontNormal: 'Normal',
+    prefsFontLarge: 'Large',
+    prefsFontCustom: 'Custom',
+    prefsFontSlider: 'Fine tune',
+    prefsShadow: 'Button shadow',
+    prefsShadowFull: 'Full',
+    prefsShadowSoft: 'Soft',
+    prefsShadowOff: 'Off',
+    prefsReducedMotion: 'Reduce motion',
+    prefsReducedMotionOn: 'On',
+    prefsReducedMotionOff: 'Off',
     roomLeave: 'Leave',
     roomLeaveConfirm1: 'Leave this room?',
     roomLeaveConfirm2: 'You’ll disconnect from this game on this device.',
@@ -392,6 +460,13 @@ export class I18nService {
 
   readonly locale = this.localeSignal.asReadonly();
   readonly t = computed(() => messages[this.localeSignal()]);
+  /** Selected-language word first, English always second (e.g. Idioma/Language). */
+  readonly langHeading = computed(() => {
+    const loc = this.localeSignal();
+    const selected = messages[loc].langLabel;
+    const other = messages[loc === 'es' ? 'en' : 'es'].langLabel;
+    return `${selected}/${other}`;
+  });
 
   setLocale(locale: Locale): void {
     this.localeSignal.set(locale);

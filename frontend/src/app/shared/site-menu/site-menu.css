@@ -25,7 +25,7 @@
   height: 2.5rem;
   padding: 0;
   border: 2px solid var(--color-ink);
-  background: color-mix(in oklab, var(--color-paper) 70%, white);
+  background: var(--color-paper-2);
   cursor: pointer;
 }
 
