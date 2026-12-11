@@ -114,11 +114,17 @@ function cloneDeal(deal: DraftDeal): DraftDeal {
   };
 }
 
+function canStillBuy(player: DraftPlayerState, slots: number): boolean {
+  return freeSlots(player, slots) > 0 && player.budget >= 1;
+}
+
 function finishIfComplete(deal: DraftDeal): DraftDeal {
   const aFull = freeSlots(deal.players[0], deal.slots) <= 0;
   const bFull = freeSlots(deal.players[1], deal.slots) <= 0;
-  if ((aFull && bFull) || deal.queue.length === 0) {
-    return { ...deal, phase: 'done', queue: aFull && bFull ? [] : deal.queue };
+  const nobodyCanBuy =
+    !canStillBuy(deal.players[0], deal.slots) && !canStillBuy(deal.players[1], deal.slots);
+  if ((aFull && bFull) || deal.queue.length === 0 || nobodyCanBuy) {
+    return { ...deal, phase: 'done', queue: [] };
   }
   return { ...deal, phase: 'play' };
 }
