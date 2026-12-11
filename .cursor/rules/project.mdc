@@ -28,6 +28,18 @@ Any game (or room lobby) with a **list of named players/seats** must support the
 
 Reuse `frontend/src/app/shared/player-setup-list/` (do not invent a one-off list). In rooms, host-only edits; sync rename/reorder/remove to all devices. Applies to Impostor, Who Am I, and **any future player-based game**.
 
+## Who Am I is the shared fame bank
+
+Quién soy (`whoami-es.json` / `whoami-en.json` + `frontend/public/portraits/` + backend mirrors) is the **canonical roster** of famous people/characters for the whole product.
+
+When adding a **person or famous character** to **any other game** (e.g. cantante por nombre real, impostor banks, future quiz games):
+
+1. **Also add them to Who Am I** in the **same change** (all 4 bank files: front/back × es/en), unless they are already there.
+2. Ship a **good portrait** under `frontend/public/portraits/<bucket>/` that passes `scripts/WHOAMI_PORTRAIT_RULES.md` (real press/production photo, recognizable, no AI, no Commons, no junk Bing hits). Visual-QA the baked JPG before wiring.
+3. Reuse the same portrait path from other games; do not invent a parallel photo set.
+
+**Exception — Pokémon:** do **not** dump the Pokédex into Who Am I. Only a **tiny** set of the most iconic ones (e.g. Pikachu) may appear there. The Pokémon game keeps its own full/generation-filtered data.
+
 ## Documentation confirmation
 
 When code changes **contradict** `README.md` / repo docs, or add a **relevant feature not documented** there:

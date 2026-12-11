@@ -45,8 +45,13 @@ Portraits live under `frontend/public/portraits/<bucket>/`. Bank `image` paths m
 | `portraits/redes/` | Instagram / YouTube / humor redes |
 | `portraits/otros/` | Politics / history / royalty (tiny %) |
 | `portraits/ficcion/` | Fiction (`role` = franchise) |
+| `portraits/animales/` | Famous real animals (`tags`: `animals`, `famous`; `role` = species / short label) |
 | `portraits/malas/` | **Temporary only** — rejects while replacing; then delete |
 | `portraits/_raw/` | Scratch before bake; wipe when batch done |
+
+### Famous real animals
+
+Authentic press/archival photos only (no AI, no Commons). Center the **animal** (not a human companion). Subject must be instantly recognizable as that individual when famous for a specific look (e.g. Paul with flag boxes, Punch with plush).
 
 `_audit_rescue/` is archival only — do not pull into a rebuild unless the user explicitly says so.
 

@@ -1,0 +1,350 @@
+<main class="game">
+  <app-game-atmosphere preset="draft" />
+  <header class="game__bar">
+    <div class="container game__bar-inner">
+      <a class="game__back" routerLink="/">{{ t().draftBack }}</a>
+      <h1 class="display game__title">{{ t().draftTitle }}</h1>
+      <app-site-menu />
+    </div>
+  </header>
+
+  <section class="game__panel container" [class.game__panel--wide]="phase() === 'play' || phase() === 'summary'">
+    @if (phase() !== 'setup') {
+      <button type="button" class="game__end" (click)="beginLeave()">
+        {{ t().draftLeave }}
+      </button>
+    }
+
+    @if (loadState() === 'loading') {
+      <p class="game__status" role="status">{{ t().draftLoading }}</p>
+    }
+    @if (loadState() === 'error') {
+      <p class="game__status game__status--error" role="alert">{{ t().draftError }}</p>
+    }
+
+    @if (phase() === 'setup' && loadState() === 'ready') {
+      <div class="setup">
+        <div class="setup__tools">
+          <button type="button" class="die die--sm die--cool" (click)="openHowTo()">
+            {{ t().draftHowToPlay }}
+          </button>
+        </div>
+        <p class="setup__blurb">{{ t().draftSetupBlurb }}</p>
+
+        <section class="setup__block">
+          <h2 class="setup__heading">{{ t().draftPlayers }}</h2>
+          @if (players().length < 2) {
+            <div class="setup__add">
+              <input
+                class="setup__input"
+                type="text"
+                [value]="nameDraft()"
+                [attr.placeholder]="t().draftNamePlaceholder"
+                (input)="onNameInput($any($event.target).value)"
+                (keydown.enter)="$event.preventDefault(); addPlayer()"
+              />
+              <button type="button" class="die setup__add-btn" (click)="addPlayer()">
+                {{ t().draftAddPlayer }}
+              </button>
+            </div>
+          }
+          <app-player-setup-list
+            [players]="players()"
+            [reorderLabel]="t().draftReorder"
+            [removeLabel]="t().draftRemove"
+            (rename)="renamePlayer($event)"
+            (remove)="removePlayer($event)"
+            (reorder)="reorderPlayers($event)"
+          />
+          @if (players().length !== 2) {
+            <p class="setup__note">{{ t().draftNeedPlayers }}</p>
+          }
+        </section>
+
+        <section class="setup__block">
+          <h2 class="setup__heading">{{ t().draftRulesHeading }}</h2>
+          <div class="setup__advanced">
+            <label class="setup__field">
+              <span>{{ t().draftBudget }}</span>
+              <input
+                class="setup__number"
+                type="number"
+                min="5"
+                max="50"
+                [value]="budget()"
+                (input)="setBudget(+$any($event.target).value)"
+              />
+            </label>
+            <label class="setup__field">
+              <span>{{ t().draftSlots }}</span>
+              <input
+                class="setup__number"
+                type="number"
+                min="3"
+                max="7"
+                [value]="slots()"
+                (input)="setSlots(+$any($event.target).value)"
+              />
+            </label>
+          </div>
+          <p class="setup__note">{{ t().draftBudgetHint }}</p>
+        </section>
+
+        <section class="setup__block">
+          <h2 class="setup__heading">{{ t().draftTheme }}</h2>
+          <label class="setup__select-label" for="draft-theme">
+            <span class="visually-hidden">{{ t().draftTheme }}</span>
+            <select
+              id="draft-theme"
+              class="setup__select"
+              [value]="themeSelectValue()"
+              (change)="onThemeSelect($any($event.target).value)"
+            >
+              @for (theme of themes(); track theme.id) {
+                <option [value]="theme.id">{{ theme.title }}</option>
+              }
+              <option value="__custom__">{{ t().draftThemeCustom }}</option>
+            </select>
+          </label>
+
+          @if (themeMode() === 'pack' && themeExamples().length) {
+            <p class="setup__note">
+              {{ t().draftThemeExamples }}
+              {{ themeExamples().join(' · ') }}…
+            </p>
+          }
+
+          @if (themeMode() === 'custom') {
+            <p class="setup__note">{{ t().draftCustomShuffleHint }}</p>
+            <div class="setup__add">
+              <input
+                class="setup__input"
+                type="text"
+                [value]="customDraft()"
+                [attr.placeholder]="t().draftCustomPlaceholder"
+                (input)="onCustomDraft($any($event.target).value)"
+                (keydown.enter)="$event.preventDefault(); addCustomItem()"
+              />
+              <button type="button" class="die setup__add-btn" (click)="addCustomItem()">
+                {{ t().draftAddItem }}
+              </button>
+            </div>
+            <app-player-setup-list
+              [players]="customItems()"
+              [reorderLabel]="t().draftReorder"
+              [removeLabel]="t().draftRemove"
+              (rename)="renameCustom($event)"
+              (remove)="removeCustom($event)"
+              (reorder)="reorderCustom($event)"
+            />
+            <p class="setup__note">
+              {{ t().draftCustomNeed.replace('{count}', '' + slots() * 2) }}
+            </p>
+          }
+        </section>
+
+        <button
+          type="button"
+          class="die"
+          [disabled]="!canStart()"
+          (click)="start()"
+        >
+          {{ t().draftStart }}
+        </button>
+      </div>
+    }
+
+    @if (phase() === 'play' && activeDeal(); as d) {
+      <div class="play">
+        @if (hammerItem(); as item) {
+          <div class="play__hammer">
+            <p class="play__label">{{ t().draftOnAuction }}</p>
+            <p class="display play__item">{{ item }}</p>
+
+            <p class="play__turn">{{ t().draftTurnHint.replace('{name}', turnPlayerName()) }}</p>
+
+            <p class="play__label">{{ t().draftWhoBought }}</p>
+            <div class="play__buyers">
+              <button
+                type="button"
+                class="die play__buyer"
+                [class.die--cool]="buyerIndex() !== 0"
+                [disabled]="!canBuy(0)"
+                (click)="selectBuyer(0)"
+              >
+                {{ d.players[0].name }}
+              </button>
+              <button
+                type="button"
+                class="die play__buyer"
+                [class.die--cool]="buyerIndex() !== 1"
+                [disabled]="!canBuy(1)"
+                (click)="selectBuyer(1)"
+              >
+                {{ d.players[1].name }}
+              </button>
+            </div>
+
+            <p class="play__label">{{ t().draftPriceLabel }}</p>
+            <div class="play__price">
+              <button
+                type="button"
+                class="die die--sm die--cool"
+                (click)="bumpPrice(-1)"
+                [disabled]="priceDraft() <= 1 || maxPrice() < 1"
+              >
+                −1
+              </button>
+              <input
+                class="play__price-input"
+                type="number"
+                min="1"
+                [attr.max]="maxPrice()"
+                [value]="priceDraft()"
+                (input)="onPriceInput($any($event.target).value)"
+                [attr.aria-label]="t().draftPriceLabel"
+              />
+              <span class="play__price-unit">€</span>
+              <button
+                type="button"
+                class="die die--sm die--cool"
+                (click)="bumpPrice(1)"
+                [disabled]="buyerIndex() === null || priceDraft() >= maxPrice()"
+              >
+                +1
+              </button>
+            </div>
+            <p class="setup__note">
+              {{ t().draftPriceHint.replace('{max}', '' + maxPrice()) }}
+            </p>
+
+            <button
+              type="button"
+              class="die"
+              [disabled]="!canConfirm()"
+              (click)="confirmSale()"
+            >
+              {{ t().draftConfirmSale }}
+            </button>
+          </div>
+        }
+
+        <div class="boards" aria-live="polite">
+          @for (p of d.players; track p.id; let i = $index) {
+            <article class="board" [class.board--selected]="buyerIndex() === i">
+              <header class="board__head">
+                <h2 class="display board__name">{{ p.name }}</h2>
+                <p class="board__money">{{ p.budget }} €</p>
+                <p class="board__meta">
+                  {{ t().draftSpentShort.replace('{spent}', '' + spentFor(i === 0 ? 0 : 1)) }}
+                  ·
+                  {{ t().draftSlotsLeft.replace('{count}', '' + freeSlotsFor(i === 0 ? 0 : 1)) }}
+                </p>
+              </header>
+              <ol class="board__slots">
+                @for (row of rowsFor(i === 0 ? 0 : 1); track row.index) {
+                  <li class="board__slot" [class.board__slot--empty]="!row.pick">
+                    <span class="board__num">{{ row.index }}.</span>
+                    @if (row.pick; as pick) {
+                      <span class="board__item">{{ pick.item }}</span>
+                      <span class="board__cost">{{ pick.price }} €</span>
+                    } @else {
+                      <span class="board__empty">{{ t().draftSlotEmpty }}</span>
+                    }
+                  </li>
+                }
+              </ol>
+            </article>
+          }
+        </div>
+      </div>
+    }
+
+    @if (phase() === 'summary' && activeDeal(); as d) {
+      <div class="summary">
+        <p class="summary__lead">{{ t().draftSummaryLead }}</p>
+        <div class="boards">
+          @for (p of d.players; track p.id; let i = $index) {
+            <article class="board">
+              <header class="board__head">
+                <h2 class="display board__name">{{ p.name }}</h2>
+                <p class="board__money">{{ p.budget }} €</p>
+                <p class="board__meta">
+                  {{ t().draftSpentShort.replace('{spent}', '' + spentFor(i === 0 ? 0 : 1)) }}
+                </p>
+              </header>
+              <ol class="board__slots">
+                @for (row of rowsFor(i === 0 ? 0 : 1); track row.index) {
+                  <li class="board__slot" [class.board__slot--empty]="!row.pick">
+                    <span class="board__num">{{ row.index }}.</span>
+                    @if (row.pick; as pick) {
+                      <span class="board__item">{{ pick.item }}</span>
+                      <span class="board__cost">{{ pick.price }} €</span>
+                    } @else {
+                      <span class="board__empty">{{ t().draftSlotEmpty }}</span>
+                    }
+                  </li>
+                }
+              </ol>
+            </article>
+          }
+        </div>
+
+        <p class="summary__vote-label">{{ t().draftWhoWins }}</p>
+        <div class="summary__vote">
+          <button type="button" class="die" (click)="castVote('a')">
+            {{ d.players[0].name }}
+          </button>
+          <button type="button" class="die die--cool" (click)="castVote('tie')">
+            {{ t().draftTie }}
+          </button>
+          <button type="button" class="die" (click)="castVote('b')">
+            {{ d.players[1].name }}
+          </button>
+        </div>
+        @if (vote(); as v) {
+          <p class="summary__result" role="status">
+            @if (v === 'tie') {
+              {{ t().draftVoteTie }}
+            } @else if (v === 'a') {
+              {{ t().draftVoteWin.replace('{name}', d.players[0].name) }}
+            } @else {
+              {{ t().draftVoteWin.replace('{name}', d.players[1].name) }}
+            }
+          </p>
+        }
+
+        <button type="button" class="die" (click)="playAgain()">
+          {{ t().draftPlayAgain }}
+        </button>
+      </div>
+    }
+  </section>
+
+  @if (leaveConfirm()) {
+    <div class="game__modal" role="dialog" aria-modal="true" [attr.aria-label]="t().draftLeaveConfirmTitle">
+      <div class="game__modal-card">
+        <h2 class="game__modal-title">{{ t().draftLeaveConfirmTitle }}</h2>
+        <p>{{ t().draftLeaveConfirmBody }}</p>
+        <div class="game__modal-actions">
+          <button type="button" class="die die--cool" (click)="cancelLeave()">
+            {{ t().draftLeaveNo }}
+          </button>
+          <button type="button" class="die" (click)="confirmLeave()">
+            {{ t().draftLeaveYes }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showHowTo()) {
+    <div class="game__modal" role="dialog" aria-modal="true" [attr.aria-label]="t().draftHowToTitle">
+      <div class="game__modal-card">
+        <h2 class="game__modal-title">{{ t().draftHowToTitle }}</h2>
+        <p class="game__how-body">{{ t().draftHowToBody }}</p>
+        <button type="button" class="die" (click)="closeHowTo()">{{ t().draftHowToClose }}</button>
+      </div>
+    </div>
+  }
+</main>
