@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import {
   Component,
   DestroyRef,
-  HostListener,
   computed,
   effect,
   inject,
@@ -10,8 +9,8 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-
 import { I18nService, Locale } from '../../core/i18n/i18n';
+import { InAppBackService } from '../../core/navigation/in-app-back';
 import { PreferencesService } from '../../core/preferences/preferences';
 import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
@@ -50,7 +49,9 @@ const THEME_FILES: Record<Locale, string> = {
 };
 
 const STORAGE_KEY = 'bum-draft-v1';
-const HISTORY_KEY = 'bumDraft';
+const BACK_GAME = 'draft-game';
+const BACK_HOWTO = 'draft-howto';
+const BACK_LEAVE = 'draft-leave';
 
 let seq = 0;
 function nextId(prefix: string): string {
@@ -74,6 +75,7 @@ export class Draft {
   private readonly i18n = inject(I18nService);
   private readonly prefs = inject(PreferencesService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly inAppBack = inject(InAppBackService);
 
   protected readonly atm = computed(() => {
     const base = GAME_ATMOSPHERE.draft;
@@ -100,18 +102,12 @@ export class Draft {
   protected readonly slots = signal(5);
 
   protected readonly deal = signal<DraftDeal | null>(null);
-  protected readonly vote = signal<'a' | 'b' | 'tie' | null>(null);
   /** Buyer for the current item (null until chosen). */
   protected readonly buyerIndex = signal<0 | 1 | null>(null);
   /** Alternates after each logged sale: whose turn to start the next pick. */
   protected readonly turnIndex = signal<0 | 1>(0);
   /** Price typed for the current sale. */
   protected readonly priceDraft = signal(0);
-
-  /** True while play/summary pushed an extra history entry (mobile back / browser back). */
-  private gameHistoryPushed = false;
-  /** Skip handling the popstate we trigger ourselves when leaving in-game. */
-  private ignoreNextPop = false;
 
   protected readonly canStart = computed(() => {
     if (this.loadState() !== 'ready') return false;
@@ -194,32 +190,8 @@ export class Draft {
         this.persistSetup();
       }
     });
-  }
 
-  /** Browser / gesture back: one step inside Draft, not out of the game. */
-  @HostListener('window:popstate')
-  protected onBrowserBack(): void {
-    if (this.ignoreNextPop) {
-      this.ignoreNextPop = false;
-      return;
-    }
-    // Back while a dialog is open: just close it and keep the in-game history guard.
-    if (this.showHowTo()) {
-      this.showHowTo.set(false);
-      this.gameHistoryPushed = false;
-      if (this.phase() !== 'setup') this.pushGameHistory();
-      return;
-    }
-    if (this.leaveConfirm()) {
-      this.leaveConfirm.set(false);
-      this.gameHistoryPushed = false;
-      if (this.phase() !== 'setup') this.pushGameHistory();
-      return;
-    }
-    if (this.phase() === 'summary' || this.phase() === 'play') {
-      this.gameHistoryPushed = false;
-      this.resetToSetup();
-    }
+    this.destroyRef.onDestroy(() => this.inAppBack.detach());
   }
 
   protected freeSlotsFor(playerIndex: 0 | 1): number {
@@ -330,10 +302,12 @@ export class Draft {
 
   protected openHowTo(): void {
     this.showHowTo.set(true);
+    this.inAppBack.push(BACK_HOWTO, () => this.showHowTo.set(false));
   }
 
   protected closeHowTo(): void {
     this.showHowTo.set(false);
+    this.inAppBack.release(BACK_HOWTO);
   }
 
   protected start(): void {
@@ -357,11 +331,10 @@ export class Draft {
         slots: this.slots(),
       });
       this.deal.set(next);
-      this.vote.set(null);
       this.turnIndex.set(0);
       this.beginSaleTurn(next, 0);
       this.phase.set('play');
-      this.pushGameHistory();
+      this.inAppBack.push(BACK_GAME, () => this.resetToSetup());
       this.persistSetup();
     } catch {
       /* canStart should prevent */
@@ -393,53 +366,38 @@ export class Draft {
     this.applyDeal(next, following);
   }
 
-  protected castVote(choice: 'a' | 'b' | 'tie'): void {
-    this.vote.set(choice);
-  }
-
   protected playAgain(): void {
-    this.popGameHistoryThen(() => this.resetToSetup());
+    this.inAppBack.release(BACK_LEAVE);
+    this.inAppBack.release(BACK_HOWTO);
+    this.inAppBack.release(BACK_GAME);
+    this.resetToSetup();
   }
 
   protected beginLeave(): void {
     if (this.phase() === 'setup') return;
     this.leaveConfirm.set(true);
+    this.inAppBack.push(BACK_LEAVE, () => this.leaveConfirm.set(false));
   }
 
   protected cancelLeave(): void {
     this.leaveConfirm.set(false);
+    this.inAppBack.release(BACK_LEAVE);
   }
 
   protected confirmLeave(): void {
     this.leaveConfirm.set(false);
-    this.popGameHistoryThen(() => this.resetToSetup());
+    this.inAppBack.release(BACK_LEAVE);
+    this.inAppBack.release(BACK_HOWTO);
+    this.inAppBack.release(BACK_GAME);
+    this.resetToSetup();
   }
 
   private resetToSetup(): void {
     this.deal.set(null);
-    this.vote.set(null);
     this.resetSaleForm();
     this.phase.set('setup');
     this.leaveConfirm.set(false);
     this.showHowTo.set(false);
-  }
-
-  private pushGameHistory(): void {
-    if (this.gameHistoryPushed) return;
-    history.pushState({ [HISTORY_KEY]: 'play' }, '');
-    this.gameHistoryPushed = true;
-  }
-
-  /** Drop the in-game history entry (if any), then run `then`. */
-  private popGameHistoryThen(then: () => void): void {
-    if (!this.gameHistoryPushed) {
-      then();
-      return;
-    }
-    this.ignoreNextPop = true;
-    this.gameHistoryPushed = false;
-    then();
-    history.back();
   }
 
   private resetSaleForm(): void {

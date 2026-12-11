@@ -272,7 +272,7 @@ const messages = {
     draftHowToPlay: 'Cómo jugar',
     draftHowToTitle: 'Cómo se juega Draft',
     draftHowToBody:
-      '1) Dos jugadores. Elige presupuesto inicial (por defecto 20 €) y huecos (por defecto 5).\n2) Elegís una temática o inventáis la lista.\n3) Sale un ítem. Pujáis en voz alta en la mesa (el móvil no es la puja).\n4) En el móvil solo apuntáis: quién se lo lleva y a cuánto (mínimo 1 € si le queda dinero; máximo lo que le quede).\n5) Tras cada apunte, empieza el otro jugador (se turnan).\n6) Las dos plantillas van en grande a los lados. Al final la mesa vota quién montó el mejor equipo.',
+      '1) Dos jugadores. Elige presupuesto inicial (por defecto 20 €) y huecos (por defecto 5).\n2) Elegís una temática o inventáis la lista.\n3) Sale un ítem. Pujáis en voz alta en la mesa (el móvil no es la puja).\n4) En el móvil solo apuntáis: quién se lo lleva y a cuánto (mínimo 1 € si le queda dinero; máximo lo que le quede).\n5) Tras cada apunte, empieza el otro jugador (se turnan).\n6) Al final ves las dos plantillas lado a lado y discutís en la mesa quién lo bordó.',
     draftHowToClose: 'Entendido',
     draftSetupBlurb:
       'Marcador de mesa al estilo TikTok: pujáis en alto; el móvil solo anota quién compra y a cuánto. Os turnáis tras cada apunte.',
@@ -311,11 +311,7 @@ const messages = {
     draftSlotsLeft: '{count} huecos',
     draftSpentShort: 'Gastado {spent} €',
     draftSlotEmpty: 'vacío',
-    draftSummaryLead: 'Plantillas finales. ¿Quién lo ha bordado?',
-    draftWhoWins: '¿Quién gana?',
-    draftTie: 'Empate',
-    draftVoteWin: 'Gana {name}',
-    draftVoteTie: 'Empate',
+    draftSummaryLead: 'Plantillas finales. Discutid en la mesa quién lo ha bordado.',
     draftPlayAgain: 'Otra partida',
   },
   en: {
@@ -586,7 +582,7 @@ const messages = {
     draftHowToPlay: 'How to play',
     draftHowToTitle: 'How to play Draft',
     draftHowToBody:
-      '1) Two players. Set the starting budget (default 20 €) and slots (default 5).\n2) Pick a theme or build your own list.\n3) An item is revealed. Bid out loud at the table — the phone is not the auction.\n4) On the phone you only log who got it and for how much (at least 1 € while they have money; max what they have left).\n5) After each log, the other player starts the next one (you take turns).\n6) Both rosters sit big side by side. At the end the table votes who built the better set.',
+      '1) Two players. Set the starting budget (default 20 €) and slots (default 5).\n2) Pick a theme or build your own list.\n3) An item is revealed. Bid out loud at the table — the phone is not the auction.\n4) On the phone you only log who got it and for how much (at least 1 € while they have money; max what they have left).\n5) After each log, the other player starts the next one (you take turns).\n6) At the end both rosters sit side by side — argue at the table who nailed it.',
     draftHowToClose: 'Got it',
     draftSetupBlurb:
       'Table tracker in TikTok style: you bid out loud; the phone only records who buys and for how much. You alternate after each log.',
@@ -625,11 +621,7 @@ const messages = {
     draftSlotsLeft: '{count} slots',
     draftSpentShort: 'Spent {spent} €',
     draftSlotEmpty: 'empty',
-    draftSummaryLead: 'Final rosters. Who nailed it?',
-    draftWhoWins: 'Who wins?',
-    draftTie: 'Tie',
-    draftVoteWin: '{name} wins',
-    draftVoteTie: 'It is a tie',
+    draftSummaryLead: 'Final rosters. Argue at the table who nailed it.',
     draftPlayAgain: 'Play again',
   },
 } as const;

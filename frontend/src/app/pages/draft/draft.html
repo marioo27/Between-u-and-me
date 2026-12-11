@@ -290,30 +290,6 @@
           }
         </div>
 
-        <p class="summary__vote-label">{{ t().draftWhoWins }}</p>
-        <div class="summary__vote">
-          <button type="button" class="die" (click)="castVote('a')">
-            {{ d.players[0].name }}
-          </button>
-          <button type="button" class="die die--cool" (click)="castVote('tie')">
-            {{ t().draftTie }}
-          </button>
-          <button type="button" class="die" (click)="castVote('b')">
-            {{ d.players[1].name }}
-          </button>
-        </div>
-        @if (vote(); as v) {
-          <p class="summary__result" role="status">
-            @if (v === 'tie') {
-              {{ t().draftVoteTie }}
-            } @else if (v === 'a') {
-              {{ t().draftVoteWin.replace('{name}', d.players[0].name) }}
-            } @else {
-              {{ t().draftVoteWin.replace('{name}', d.players[1].name) }}
-            }
-          </p>
-        }
-
         <button type="button" class="die" (click)="playAgain()">
           {{ t().draftPlayAgain }}
         </button>

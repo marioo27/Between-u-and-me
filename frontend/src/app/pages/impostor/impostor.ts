@@ -11,6 +11,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
+import { InAppBackService } from '../../core/navigation/in-app-back';
 import { PreferencesService } from '../../core/preferences/preferences';
 import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
@@ -48,6 +49,10 @@ const WORD_FILES: Record<Locale, string> = {
   en: '/data/impostor-en.json',
 };
 
+const BACK_GAME = 'impostor-game';
+const BACK_HOWTO = 'impostor-howto';
+const BACK_END = 'impostor-end';
+
 @Component({
   imports: [RouterLink, SiteMenu, GameAtmosphere, PlayerSetupList],
   selector: 'app-impostor',
@@ -64,6 +69,7 @@ export class Impostor {
   private readonly i18n = inject(I18nService);
   private readonly prefs = inject(PreferencesService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly inAppBack = inject(InAppBackService);
 
   protected readonly atm = computed(() => {
     const base = GAME_ATMOSPHERE.impostor;
@@ -170,6 +176,8 @@ export class Impostor {
       window.addEventListener('beforeunload', onBeforeUnload);
       onCleanup(() => window.removeEventListener('beforeunload', onBeforeUnload));
     });
+
+    this.destroyRef.onDestroy(() => this.inAppBack.detach());
   }
 
   protected categoryLabel(id: string): string {
@@ -268,6 +276,7 @@ export class Impostor {
     this.impostorsShown.set(false);
     this.phase.set('reveal');
     this.endConfirm.set('idle');
+    this.inAppBack.push(BACK_GAME, () => this.resetToSetupKeepSettings());
   }
 
   protected holdStart(event: Event): void {
@@ -320,14 +329,17 @@ export class Impostor {
 
   protected openHowTo(): void {
     this.showHowTo.set(true);
+    this.inAppBack.push(BACK_HOWTO, () => this.showHowTo.set(false));
   }
 
   protected closeHowTo(): void {
     this.showHowTo.set(false);
+    this.inAppBack.release(BACK_HOWTO);
   }
 
   protected beginEnd(): void {
     this.endConfirm.set('one');
+    this.inAppBack.push(BACK_END, () => this.cancelEnd());
   }
 
   protected confirmEndStep(): void {
@@ -336,12 +348,16 @@ export class Impostor {
       return;
     }
     if (this.endConfirm() === 'two') {
+      this.inAppBack.release(BACK_END);
+      this.inAppBack.release(BACK_HOWTO);
+      this.inAppBack.release(BACK_GAME);
       this.resetToSetupKeepSettings();
     }
   }
 
   protected cancelEnd(): void {
     this.endConfirm.set('idle');
+    this.inAppBack.release(BACK_END);
   }
 
   protected resetToSetupKeepSettings(): void {
@@ -352,6 +368,7 @@ export class Impostor {
     this.impostorsShown.set(false);
     this.phase.set('setup');
     this.endConfirm.set('idle');
+    this.showHowTo.set(false);
   }
 
   @HostListener('window:mouseup')

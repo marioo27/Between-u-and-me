@@ -17,6 +17,7 @@ Short map for AI agents. Project rules live in [`.cursor/rules/`](.cursor/rules/
 - Rooms client: `frontend/src/app/core/room/`
 - Room UI: `frontend/src/app/pages/room/`
 - Games: `frontend/src/app/pages/neverHaveIEver/`, `impostor/`, `whoAmI/`, `singer-realname/` (`/cantante`), `draft/` (`/draft`)
+- In-app back (gesture / browser): `frontend/src/app/core/navigation/in-app-back.ts` — games push a layer on leave-setup so back returns to setup, not home
 - Personalization: `frontend/src/app/pages/personalization/` → `/personalizacion`
 - Credits: `frontend/src/app/pages/credits/` → `/creditos`
 - Shared player setup list: `frontend/src/app/shared/player-setup-list/`

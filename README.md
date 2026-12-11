@@ -29,7 +29,7 @@ Between U & Me is a small game stash for your friend group. Games today:
 - **Impostor** — pass-the-phone or room mode with seat claims per device.
 - **Who Am I** — characters to guess with yes/no questions; portraits when available; local or room. Host can **reroll** an impossible character once per seat during play.
 - **Real name** (`/cantante`) — local only: see the civil name, type the stage name; optional hard hints (text → crop → silhouette); full photo only on reveal.
-- **Draft** (`/draft`) — local only: two players, editable starting budget (default €20) and slots; table bids out loud, phone logs who bought what (min €1); side-by-side rosters; table votes the winner.
+- **Draft** (`/draft`) — local only: two players, editable starting budget (default €20) and slots; table bids out loud, phone logs who bought what (min €1); side-by-side rosters at the end.
 
 Language (ES ↔ EN) lives in the **settings menu (☰)** in the header, plus a **Personalization** page (`/personalizacion`: theme, font size, button shadow, reduce motion). **Credits** (`/creditos`) list the author and Who Am I image sources. Each game has **Room · multi-device** (create / join). Leaving a room asks for double confirmation.
 
@@ -102,7 +102,7 @@ Settings menu (☰) is shown once in the [Español](#capturas-ejemplos) screensh
 - Impostor: players, categories, chaos, discreet cards, hold-to-flip reveal (local + room setup)
 - Who Am I: ~405 characters (~60% fiction) with local portraits; in rooms the **host** can change a character (**1 reroll per seat** in play)
 - Real name (`/cantante`): local quiz — civil name → stage name; optional hints; portraits reused from Who Am I
-- Draft (`/draft`): local duel — editable budget/slots, theme packs + custom, phone as scoreboard (who/price, min €1), table vote
+- Draft (`/draft`): local duel — editable budget/slots, theme packs + custom, phone as scoreboard (who/price, min €1)
 - Static UI on Netlify + rooms API on Render (Docker)
 
 ### Content banks (counts)
@@ -251,7 +251,7 @@ Between U & Me es un almacén pequeño de juegos. Ahora mismo:
 - **Impostor** — pasar el móvil o sala con claim de asientos por dispositivo.
 - **Quién soy** — personajes; ves ajenos y adivinas el tuyo; fotos cuando hay; local o sala. El **anfitrión** puede **cambiar** un personaje imposible (**1 vez por asiento** en partida).
 - **Nombre real** (`/cantante`) — solo local: ves el nombre civil, escribes el artístico; pistas opcionales (texto → recorte → silueta); foto completa solo al revelar.
-- **Draft** (`/draft`) — solo local: dos jugadores, presupuesto editable (default 20 €) y huecos; pujáis en alto, el móvil apunta quién compra (mín. 1 €); plantillas lado a lado; la mesa vota.
+- **Draft** (`/draft`) — solo local: dos jugadores, presupuesto editable (default 20 €) y huecos; pujáis en alto, el móvil apunta quién compra (mín. 1 €); plantillas lado a lado al final.
 
 El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**, y hay una página de **Personalización** (`/personalizacion`: tema, tamaño de letra, sombra de botones, reducir movimiento). **Créditos** (`/creditos`) indican el autor y de dónde salen las fotos de Quién soy. En cada juego hay **Sala · varios dispositivos** (crear o unirse). Salir de una sala pide doble confirmación.
 
@@ -325,7 +325,7 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**, y hay una pág
 - Impostor en sala con el mismo tipo de ajustes que en local
 - Quién soy: ~405 personajes (~60% ficción) con retratos locales; en sala el host puede **Cambiar** / **Cambiar el mío**
 - Nombre real (`/cantante`): quiz local — nombre civil → artístico; pistas opcionales; fotos de Quién soy
-- Draft (`/draft`): duelo local — presupuesto/huecos editables, packs + custom, móvil como marcador (quién/precio, mín. 1 €), voto de la mesa
+- Draft (`/draft`): duelo local — presupuesto/huecos editables, packs + custom, móvil como marcador (quién/precio, mín. 1 €)
 - Modo local pass-the-phone sigue disponible
 
 ### Bancos de contenido (números)
