@@ -76,5 +76,13 @@ jobs:
         env:
           API_URL: http://localhost:3000
         run: node scripts/smoke-rooms-multi.mjs
+      - name: Smoke room security
+        env:
+          API_URL: http://localhost:3000
+        run: node scripts/smoke-room-security.mjs
+      - name: Smoke room reconnect
+        env:
+          API_URL: http://localhost:3000
+        run: node scripts/smoke-room-reconnect.mjs
       - name: Smoke whoami rooms
         run: node scripts/smoke-whoami-rooms.mjs

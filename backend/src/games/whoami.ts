@@ -4,6 +4,20 @@ import type { Room, WhoamiCharacter } from '../types.js';
 
 type Bank = WhoamiCharacter[];
 
+/** Only relative portrait paths or https URLs — drop javascript:/data: etc. */
+export function sanitizePortraitImage(raw: string | undefined): string | undefined {
+  const value = (raw ?? '').trim();
+  if (!value) return undefined;
+  if (value.startsWith('/portraits/')) return value;
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:') return value;
+  } catch {
+    /* not absolute */
+  }
+  return undefined;
+}
+
 function loadBank(locale: 'es' | 'en'): Bank {
   const file = locale === 'es' ? 'whoami-es.json' : 'whoami-en.json';
   return JSON.parse(readFileSync(dataFile(file), 'utf8')) as Bank;
@@ -33,7 +47,7 @@ export function startWhoAmI(room: Room, locale: 'es' | 'en' = 'es'): void {
       name: entry.name,
       wiki: entry.wiki,
       role: entry.role,
-      image: entry.image,
+      image: sanitizePortraitImage(entry.image),
     });
   });
   room.whoami = {
@@ -94,7 +108,7 @@ export function whoamiRerollCharacter(room: Room, seatId: string): void {
     name: next.name,
     wiki: next.wiki,
     role: next.role,
-    image: next.image,
+    image: sanitizePortraitImage(next.image),
   });
 
   if (inPlay) {

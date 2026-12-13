@@ -38,5 +38,9 @@ Short map for AI agents. Project rules live in [`.cursor/rules/`](.cursor/rules/
 
 ## Re-runnable QA plan
 
-Exhaustive report-only QA (local `:4200` + `:3000` + browser): [`docs/qa/exhaustive-qa-suite.md`](docs/qa/exhaustive-qa-suite.md).  
+Exhaustive report-only QA (local `:4200` + `:3000` + browser): [`docs/qa/exhaustive-qa-suite.md`](docs/qa/exhaustive-qa-suite.md). 
 When the user asks to run the exhaustive QA suite again, open that file and follow it end-to-end (sections a–k); default is **report only**, no code until they approve fixes.
+
+## Security review (when expanding the app)
+
+Checklist of vectors reviewed in the rooms audit + what to re-check when adding login, payments, admin, uploads, etc.: [`docs/security/security-review-checklist.md`](docs/security/security-review-checklist.md).

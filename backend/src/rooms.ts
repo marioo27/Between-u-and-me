@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { GameId, ImpostorSetup, PublicRoomState, Room, Seat } from './types.js';
 import { initNhie, nhieNext, nhiePublic } from './games/nhie.js';
 import {
@@ -16,15 +16,17 @@ import {
 } from './games/whoami.js';
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const CODE_LENGTH = 6;
 const ROOM_TTL_MS = 1000 * 60 * 60 * 3;
+const RESUME_TOKEN_RE = /^[a-f0-9]{64}$/;
 
 const rooms = new Map<string, Room>();
 
 function makeCode(): string {
   for (let attempt = 0; attempt < 20; attempt += 1) {
-    const bytes = randomBytes(4);
+    const bytes = randomBytes(CODE_LENGTH);
     let code = '';
-    for (let i = 0; i < 4; i += 1) {
+    for (let i = 0; i < CODE_LENGTH; i += 1) {
       code += CODE_ALPHABET[bytes[i]! % CODE_ALPHABET.length];
     }
     if (!rooms.has(code)) return code;
@@ -38,6 +40,39 @@ function touch(room: Room): void {
 
 function seatId(): string {
   return `s_${randomBytes(4).toString('hex')}`;
+}
+
+function mintResumeToken(): string {
+  return randomBytes(32).toString('hex');
+}
+
+function tokensEqual(a: string, b: string): boolean {
+  const ba = Buffer.from(a, 'utf8');
+  const bb = Buffer.from(b, 'utf8');
+  if (ba.length !== bb.length) return false;
+  return timingSafeEqual(ba, bb);
+}
+
+/**
+ * If this device already has a resume token in the room, require a matching
+ * token. Otherwise mint and store a new one. Returns the token for the ack.
+ */
+export function resolveResumeToken(
+  room: Room,
+  deviceId: string,
+  resumeToken: string | undefined,
+): string {
+  const existing = room.resumeByDevice.get(deviceId);
+  if (existing) {
+    const provided = String(resumeToken ?? '').trim();
+    if (!RESUME_TOKEN_RE.test(provided) || !tokensEqual(existing, provided)) {
+      throw new Error('Invalid resume token');
+    }
+    return existing;
+  }
+  const token = mintResumeToken();
+  room.resumeByDevice.set(deviceId, token);
+  return token;
 }
 
 function bindSocket(room: Room, socketId: string, deviceId: string): void {
@@ -78,7 +113,11 @@ export function cleanupRooms(): void {
 
 setInterval(cleanupRooms, 60_000).unref?.();
 
-export function createRoom(game: GameId, hostSocketId: string, deviceId: string): Room {
+export function createRoom(
+  game: GameId,
+  hostSocketId: string,
+  deviceId: string,
+): { room: Room; resumeToken: string } {
   const code = makeCode();
   const room: Room = {
     code,
@@ -87,33 +126,41 @@ export function createRoom(game: GameId, hostSocketId: string, deviceId: string)
     phase: 'lobby',
     seats: [],
     claims: new Map(),
+    resumeByDevice: new Map(),
     deviceBySocket: new Map(),
     socketByDevice: new Map(),
     createdAt: Date.now(),
     lastActiveAt: Date.now(),
     connectedSocketIds: new Set(),
   };
+  const resumeToken = resolveResumeToken(room, deviceId, undefined);
   bindSocket(room, hostSocketId, deviceId);
   if (game === 'nhie') {
     initNhie(room, 'es');
   }
   rooms.set(code, room);
-  return room;
+  return { room, resumeToken };
 }
 
 export function getRoom(code: string): Room | undefined {
   return rooms.get(code.toUpperCase());
 }
 
-export function joinRoom(code: string, socketId: string, deviceId: string): Room {
+export function joinRoom(
+  code: string,
+  socketId: string,
+  deviceId: string,
+  resumeToken?: string,
+): { room: Room; resumeToken: string } {
   const room = getRoom(code);
   if (!room) {
     throw new Error('Room not found');
   }
+  const token = resolveResumeToken(room, deviceId, resumeToken);
   bindSocket(room, socketId, deviceId);
   pickHost(room);
   touch(room);
-  return room;
+  return { room, resumeToken: token };
 }
 
 export function leaveSocket(socketId: string): Room[] {
@@ -125,7 +172,7 @@ export function leaveSocket(socketId: string): Room[] {
     room.deviceBySocket.delete(socketId);
     if (deviceId && room.socketByDevice.get(deviceId) === socketId) {
       room.socketByDevice.delete(deviceId);
-      // Keep claims for deviceId so reconnect restores seats.
+      // Keep claims + resume token for deviceId so reconnect restores seats.
     }
     pickHost(room);
     touch(room);
@@ -187,12 +234,12 @@ export function claimSeats(room: Room, socketId: string, seatIds: string[]): voi
   touch(room);
 }
 
-function claimsRecord(room: Room): Record<string, string[]> {
-  const out: Record<string, string[]> = {};
-  for (const [deviceId, seats] of room.claims) {
-    out[deviceId] = seats;
+function claimedSeatIds(room: Room): string[] {
+  const ids = new Set<string>();
+  for (const seats of room.claims.values()) {
+    for (const id of seats) ids.add(id);
   }
-  return out;
+  return [...ids];
 }
 
 export function publicState(room: Room, socketId: string): PublicRoomState {
@@ -202,9 +249,8 @@ export function publicState(room: Room, socketId: string): PublicRoomState {
     code: room.code,
     game: room.game,
     phase: room.phase,
-    hostDeviceId: room.hostDeviceId,
     seats: room.seats,
-    claims: claimsRecord(room),
+    claimedSeatIds: claimedSeatIds(room),
     connectedCount: room.connectedSocketIds.size,
     youAreHost: !!deviceId && room.hostDeviceId === deviceId,
     yourSeatIds,
@@ -305,6 +351,7 @@ export function gameAction(
       assertAllSeatsClaimed(room);
       whoamiStartPlay(room);
     } else if (action === 'rerollCharacter') {
+      if (!isHostSocket(room, socketId)) throw new Error('Only host');
       const seatId = String(data?.seatId ?? '');
       if (!seatId) throw new Error('Missing seat');
       const deviceId = room.deviceBySocket.get(socketId);
