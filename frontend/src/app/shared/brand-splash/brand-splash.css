@@ -1,6 +1,5 @@
 .splash {
   /* Match toast video navy */
-  --brand-navy: #101628;
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -9,7 +8,7 @@
   justify-items: center;
   gap: var(--space-md);
   padding: var(--space-lg);
-  background: var(--brand-navy);
+  background: var(--color-brand-navy);
   cursor: pointer;
   opacity: 1;
   transition: opacity 0.4s var(--ease-out);
@@ -23,12 +22,12 @@
 .splash__media,
 .splash__logo {
   display: block;
-  width: min(92vw, 36rem);
+  width: min(92%, 36rem);
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
-  background: var(--brand-navy);
+  background: var(--color-brand-navy);
   border: 0;
   border-radius: 0;
 }
@@ -36,8 +35,8 @@
 .splash__hint {
   margin: 0;
   text-align: center;
-  color: color-mix(in oklab, white 72%, transparent);
-  font: 600 var(--text-sm) / 1.2 var(--font-outlier);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-paper) 72%, transparent);
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
 }

@@ -135,8 +135,10 @@
 }
 
 .chip:disabled {
-  opacity: 0.45;
-  cursor: default;
+  opacity: 0.55;
+  color: var(--color-muted);
+  border-color: var(--color-rule);
+  cursor: not-allowed;
 }
 
 .whoami__note,
@@ -148,7 +150,7 @@
 }
 
 .whoami__error {
-  color: #b42318;
+  color: var(--color-error);
 }
 
 .whoami__big {
@@ -209,9 +211,9 @@
 
 .flip-card__hold {
   color: var(--color-muted);
-  font: 600 var(--text-sm) / 1.2 var(--font-outlier);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .flip-card__face--front {
@@ -240,7 +242,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: color-mix(in oklab, #111 35%, transparent);
+  background: color-mix(in oklab, var(--color-ink) 35%, transparent);
   cursor: pointer;
 }
 
@@ -276,4 +278,11 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  .flip-card__face {
+    transition: none;
+  }
 }

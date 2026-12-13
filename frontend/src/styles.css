@@ -1,6 +1,7 @@
-/* Hallmark · redesign:full · theme: Overprint+Sticker · genre: playful
- * hero: Settled · nav: masthead · footer: statement · signature: die-cut on colour pass
- * axes: light/grotesk-heavy/cool · posture: full-palette · v2.0.0 */
+/* Hallmark · checked: 2026-12-13 · genre: playful
+ * floor: 0 FAIL · fixed: 7 (26a, 34, 48, 67, F11, F23, meta/og) · structural: printed (6b if centred)
+ * built: Hallmark · theme: Overprint+Sticker · hero: Settled · nav: masthead · footer: statement · redesign: polish · v2.0.0
+ * axes: light/grotesk-heavy/cool · posture: full-palette · signature: die-cut on colour pass */
 :root {
   color-scheme: light;
 
@@ -64,6 +65,12 @@
   --sticker-offset: 6px;
   --sticker-radius: 14px;
 
+  --color-bill-cool: oklch(72% 0.1 230);
+  --color-bill-fresh: oklch(74% 0.12 155);
+  --color-bill-warm: oklch(74% 0.16 55);
+  --color-brand-navy: oklch(18% 0.03 270);
+  --atmosphere-strength: 0.42;
+
   /* aliases for any leftover references */
   --ink: var(--color-ink);
   --ink-soft: var(--color-muted);
@@ -103,6 +110,11 @@ html[data-theme='dark'] {
   /* Darker than page paper so inverted sections don't flash white */
   --color-inverse: oklch(10% 0.018 260);
   --color-inverse-ink: oklch(92% 0.012 95);
+  --color-bill-cool: oklch(48% 0.08 230);
+  --color-bill-fresh: oklch(48% 0.09 155);
+  --color-bill-warm: oklch(52% 0.12 55);
+  --color-brand-navy: oklch(14% 0.025 270);
+  --atmosphere-strength: 0.28;
 }
 
 html[data-shadow='soft'] {
@@ -159,6 +171,8 @@ body {
   background: var(--color-paper);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  hanging-punctuation: first last;
+  font-variant-numeric: slashed-zero;
 }
 
 a {

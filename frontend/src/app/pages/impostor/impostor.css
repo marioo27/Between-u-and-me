@@ -176,7 +176,7 @@
   position: relative;
   z-index: 1;
   background: color-mix(in oklab, var(--color-accent) 18%, transparent);
-  box-shadow: 0 0.35rem 0.85rem color-mix(in oklab, #111 12%, transparent);
+  box-shadow: 0 0.35rem 0.85rem color-mix(in oklab, var(--color-ink) 12%, transparent);
 }
 
 .setup__drag {
@@ -418,13 +418,13 @@
 }
 
 .flip-card--civilian.flip-card--open {
-  border-color: #1d4f91;
-  box-shadow: 8px 8px 0 #1d4f91;
+  border-color: var(--color-accent);
+  box-shadow: 8px 8px 0 var(--color-accent);
 }
 
 .flip-card--impostor.flip-card--open {
-  border-color: #b42318;
-  box-shadow: 8px 8px 0 #b42318;
+  border-color: var(--color-error);
+  box-shadow: 8px 8px 0 var(--color-error);
 }
 
 .die:disabled {
@@ -457,9 +457,9 @@
 
 .flip-card__hold {
   color: var(--color-muted);
-  font: 600 var(--text-sm) / 1.2 var(--font-outlier);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .flip-card__face--front {
@@ -487,7 +487,7 @@
 }
 
 .flip-card__role--impostor {
-  color: #b42318;
+  color: var(--color-error);
 }
 
 .flip-card--discreet .flip-card__role {
@@ -525,7 +525,7 @@
 .play__impostors-title,
 .play__impostors-name {
   margin: 0;
-  color: #b42318;
+  color: var(--color-error);
   font: 900 clamp(2.4rem, 10vw, 4rem) / 1.05 var(--font-display);
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -553,7 +553,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: color-mix(in oklab, #111 35%, transparent);
+  background: color-mix(in oklab, var(--color-ink) 35%, transparent);
   cursor: pointer;
 }
 

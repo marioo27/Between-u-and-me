@@ -120,10 +120,9 @@
 
 .hero__brand {
   /* Same navy as toast-blue.webm — box hugs the media */
-  --brand-navy: #101628;
   display: grid;
   place-items: center;
-  background: var(--brand-navy);
+  background: var(--color-brand-navy);
   padding: 0;
   border-bottom: var(--rule-bar) solid var(--color-ink);
   overflow: hidden;
@@ -137,7 +136,7 @@
   object-fit: cover;
   object-position: center;
   display: block;
-  background: var(--brand-navy);
+  background: var(--color-brand-navy);
   border: 0;
   /* Decorative only — never steal clicks from the site menu. */
   pointer-events: none;
@@ -244,15 +243,15 @@
 }
 
 .bill--blue {
-  background: oklch(72% 0.1 230);
+  background: var(--color-bill-cool);
 }
 
 .bill--green {
-  background: oklch(74% 0.12 155);
+  background: var(--color-bill-fresh);
 }
 
 .bill--orange {
-  background: oklch(74% 0.16 55);
+  background: var(--color-bill-warm);
 }
 
 .bill__title {
