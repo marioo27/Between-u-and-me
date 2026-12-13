@@ -21,6 +21,7 @@ const room = {
     { id: 's2', name: 'Cris' },
   ],
   claims: new Map(),
+  resumeByDevice: new Map(),
   deviceBySocket: new Map(),
   socketByDevice: new Map(),
   createdAt: Date.now(),

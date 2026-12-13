@@ -71,6 +71,8 @@ export interface Room {
   seats: Seat[];
   /** deviceId → claimed seat ids */
   claims: Map<string, string[]>;
+  /** deviceId → opaque resume token (never broadcast) */
+  resumeByDevice: Map<string, string>;
   /** socketId → deviceId */
   deviceBySocket: Map<string, string>;
   /** deviceId → current socketId (if online) */
@@ -101,9 +103,9 @@ export interface PublicRoomState {
   code: string;
   game: GameId;
   phase: RoomPhase;
-  hostDeviceId: string;
   seats: Seat[];
-  claims: Record<string, string[]>;
+  /** Seat ids currently claimed (no device ids). */
+  claimedSeatIds: string[];
   connectedCount: number;
   youAreHost: boolean;
   yourSeatIds: string[];

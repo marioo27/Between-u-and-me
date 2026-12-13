@@ -121,11 +121,11 @@ export class RoomShell implements OnInit, OnDestroy {
     }));
   });
 
-  /** True when every lobby seat appears in some device's saved claims. */
+  /** True when every lobby seat appears in claimedSeatIds. */
   protected readonly allSeatsClaimed = computed(() => {
     const st = this.state();
     if (!st || st.seats.length === 0) return false;
-    const claimed = new Set(Object.values(st.claims).flat());
+    const claimed = new Set(st.claimedSeatIds ?? []);
     return st.seats.every((s) => claimed.has(s.id));
   });
 
@@ -310,7 +310,7 @@ export class RoomShell implements OnInit, OnDestroy {
     }
     // During reclaim, offline owners are stealable server-side — don't lock chips.
     if (this.needsReclaim()) return false;
-    return Object.values(st.claims).some((seats) => seats.includes(id));
+    return (st.claimedSeatIds ?? []).includes(id);
   }
 
   protected async saveClaim(): Promise<void> {
