@@ -76,13 +76,10 @@ jobs:
         env:
           API_URL: http://localhost:3000
         run: node scripts/smoke-rooms-multi.mjs
-<<<<<<< Updated upstream
-=======
       - name: Smoke room reconnect
         env:
           API_URL: http://localhost:3000
         run: node scripts/smoke-room-reconnect.mjs
->>>>>>> Stashed changes
       - name: Smoke whoami rooms
         run: node scripts/smoke-whoami-rooms.mjs
       # Rate-limit burst last — same runner IP shares the in-memory bucket.

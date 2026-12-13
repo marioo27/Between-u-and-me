@@ -50,11 +50,7 @@ async function createRoom(host, game) {
     game,
     deviceId: host.deviceId,
   });
-  if (
-    !created.ok &&
-    /rate limited/i.test(created.error || '') &&
-    process.env.NODE_ENV !== 'production'
-  ) {
+  if (!created.ok && /rate limited/i.test(created.error || '')) {
     console.log('create rate-limited; waiting 62s for bucket…');
     await sleep(62_000);
     created = await host.emit('room:create', {
@@ -107,7 +103,7 @@ async function impostorReconnect() {
   await host.emit('room:claim', { code, seatIds: [seats[0].id] });
   await guest.emit('room:claim', { code, seatIds: [seats[1].id] });
 
-  // Third seat: host claims for progress then guest takes? Need 3 claims — use a 3rd client briefly.
+  // Third seat needs a third device.
   const g2 = client('recGuestImpostor02');
   await connect(g2);
   const j2 = await g2.emit('room:join', { code, deviceId: g2.deviceId });
@@ -134,8 +130,7 @@ async function impostorReconnect() {
     resumeToken: hostToken,
   });
   assert(rejoin.ok, `host rejoin: ${rejoin.error}`);
-  // pickHost may have moved host to another online device while we were down —
-  // resume must still restore seats/secrets for this deviceId.
+  // pickHost may have moved host while we were down — seats/secrets must restore.
   assert(rejoin.state.yourSeatIds.includes(hostSeat), 'seat restored');
   assert(
     !!rejoin.state.impostor?.yourSecrets?.[hostSeat],

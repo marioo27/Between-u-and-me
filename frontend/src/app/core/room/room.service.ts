@@ -2,6 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
 import { environment } from '../../../environments/environment';
 import { getDeviceId } from './device-id';
+import { getResumeToken, setResumeToken } from './resume-token';
 import type { GameId, ImpostorSetup, PublicRoomState } from './room.types';
 
 /** Stable error code for UI i18n (never show this string raw). */
@@ -161,29 +162,43 @@ export class RoomService {
 
   async create(game: GameId): Promise<PublicRoomState> {
     await this.connect();
-    const res = await this.emit<{ ok: boolean; state?: PublicRoomState; error?: string }>(
-      'room:create',
-      { game, deviceId: getDeviceId() },
-    );
+    const res = await this.emit<{
+      ok: boolean;
+      state?: PublicRoomState;
+      resumeToken?: string;
+      error?: string;
+    }>('room:create', {
+      game,
+      deviceId: getDeviceId(),
+    });
     if (!res.ok || !res.state) {
       throw new Error(res.error ?? 'Create failed');
     }
     this.state.set(res.state);
     this.roomCode = res.state.code;
+    if (res.resumeToken) setResumeToken(res.state.code, res.resumeToken);
     return res.state;
   }
 
   async join(code: string): Promise<PublicRoomState> {
     await this.connect();
-    const res = await this.emit<{ ok: boolean; state?: PublicRoomState; error?: string }>(
-      'room:join',
-      { code, deviceId: getDeviceId() },
-    );
+    const normalized = code.trim().toUpperCase();
+    const res = await this.emit<{
+      ok: boolean;
+      state?: PublicRoomState;
+      resumeToken?: string;
+      error?: string;
+    }>('room:join', {
+      code: normalized,
+      deviceId: getDeviceId(),
+      resumeToken: getResumeToken(normalized) ?? undefined,
+    });
     if (!res.ok || !res.state) {
       throw new Error(res.error ?? 'Join failed');
     }
     this.state.set(res.state);
     this.roomCode = res.state.code;
+    if (res.resumeToken) setResumeToken(res.state.code, res.resumeToken);
     return res.state;
   }
 

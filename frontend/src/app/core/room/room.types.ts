@@ -29,9 +29,9 @@ export interface PublicRoomState {
   code: string;
   game: GameId;
   phase: RoomPhase;
-  hostDeviceId: string;
   seats: Seat[];
-  claims: Record<string, string[]>;
+  /** Seat ids currently claimed (no device ids). */
+  claimedSeatIds: string[];
   connectedCount: number;
   youAreHost: boolean;
   yourSeatIds: string[];
