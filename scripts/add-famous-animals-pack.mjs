@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const animalesDir = path.join(root, 'frontend/public/portraits/animales');
+const animalesDir = path.join(root, 'frontend/public/portraits/animals');
 const rawRoot = path.join(root, 'frontend/public/portraits/_raw', 'animals-pack');
 
 const FF =
@@ -338,7 +338,7 @@ function wireBanks() {
   const toAdd = [];
 
   for (const entry of FAMOUS_ANIMALS) {
-    const image = `/portraits/animales/${entry.slug}.jpg`;
+    const image = `/portraits/animals/${entry.slug}.jpg`;
     const abs = path.join(animalesDir, `${entry.slug}.jpg`);
     if (!fs.existsSync(abs) || fs.statSync(abs).size < 8000) {
       console.warn('SKIP wire missing portrait', entry.slug);

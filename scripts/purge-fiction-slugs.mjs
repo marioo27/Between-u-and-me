@@ -17,7 +17,7 @@ const BANKS = [
   'backend/data/whoami-es.json',
   'backend/data/whoami-en.json',
 ];
-const images = new Set(slugs.map((s) => `/portraits/ficcion/${s}.jpg`));
+const images = new Set(slugs.map((s) => `/portraits/fiction/${s}.jpg`));
 
 for (const rel of BANKS) {
   const p = path.join(root, rel);
@@ -27,7 +27,7 @@ for (const rel of BANKS) {
   console.log(rel, data.length - next.length, 'removed');
 }
 for (const slug of slugs) {
-  const f = path.join(root, 'frontend/public/portraits/ficcion', `${slug}.jpg`);
+  const f = path.join(root, 'frontend/public/portraits/fiction', `${slug}.jpg`);
   if (fs.existsSync(f)) {
     fs.unlinkSync(f);
     console.log('deleted', slug);

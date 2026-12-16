@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const musicaDir = path.join(root, 'frontend/public/portraits/musica');
+const musicDir = path.join(root, 'frontend/public/portraits/music');
 const rawRoot = path.join(root, 'frontend/public/portraits/_raw', 'singers-fix');
 const FF =
   process.env.FFMPEG ||
@@ -204,7 +204,7 @@ const PAGE_HINTS = {
 fs.mkdirSync(rawRoot, { recursive: true });
 
 for (const job of JOBS) {
-  const dest = path.join(musicaDir, `${job.slug}.jpg`);
+  const dest = path.join(musicDir, `${job.slug}.jpg`);
   const dir = path.join(rawRoot, job.slug);
   fs.mkdirSync(dir, { recursive: true });
 

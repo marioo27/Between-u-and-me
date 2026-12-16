@@ -37,16 +37,16 @@ Portraits live under `frontend/public/portraits/<bucket>/`. Bank `image` paths m
 
 | Path | Bucket |
 |------|--------|
-| `portraits/musica/` | Music |
+| `portraits/music/` | Music |
 | `portraits/streamers/` | Streamers / creadores ES |
 | `portraits/tiktokers/` | TikTokers |
-| `portraits/deporte/` | Sports |
-| `portraits/actores/` | Actors / series-cine |
-| `portraits/redes/` | Instagram / YouTube / humor redes |
-| `portraits/otros/` | Politics / history / royalty (tiny %) |
-| `portraits/ficcion/` | Fiction (`role` = franchise) |
-| `portraits/animales/` | Famous real animals (`tags`: `animals`, `famous`; `role` = species / short label) |
-| `portraits/malas/` | **Temporary only** — rejects while replacing; then delete |
+| `portraits/sports/` | Sports |
+| `portraits/actors/` | Actors / series-cine |
+| `portraits/social/` | Instagram / YouTube / humor redes |
+| `portraits/other/` | Politics / history / royalty (tiny %) |
+| `portraits/fiction/` | Fiction (`role` = franchise) |
+| `portraits/animals/` | Famous real animals (`tags`: `animals`, `famous`; `role` = species / short label) |
+| `portraits/rejects/` | **Temporary only** — rejects while replacing; then delete |
 | `portraits/_raw/` | Scratch before bake; wipe when batch done |
 
 ### Famous real animals
@@ -57,8 +57,8 @@ Authentic press/archival photos only (no AI, no Commons). Center the **animal** 
 
 ## Temporary bad files and crops (cleanup policy)
 
-1. **Temporary only** — bad photos live briefly in `malas/` while hunting a replacement.
-2. **Delete after the good one is confirmed** — good file stays in its bucket; delete from `malas/`.
+1. **Temporary only** — bad photos live briefly in `rejects/` while hunting a replacement.
+2. **Delete after the good one is confirmed** — good file stays in its bucket; delete from `rejects/`.
 3. **Crop on the candidate** — crop in the bucket folder; keep only the clean square.
 4. Bank paths: `/portraits/<bucket>/<slug>.jpg` + ES/EN `role`.
 
@@ -82,7 +82,7 @@ Re-run this filter **periodically** on the whole bank (and on every new batch be
 
 1. Open each portrait and judge pixels against the real/fiction rules (logo/text on face, unrecognizable, bad quality, letterbox, AI/fan art, wrong identity, weak for ~20–30 ES audience → **out**).
 2. **If there is any doubt → out.** Replace via the end-to-end flow; do not leave a “maybe.”
-3. Remove bank entry + move/delete the bad file (`malas/` only while hunting a replacement, then delete).
+3. Remove bank entry + move/delete the bad file (`rejects/` only while hunting a replacement, then delete).
 4. **If too many would change at once** (large wipe, dozens failing, or a full rebuild like “replace everything with 400”): **stop and tell the user** before mass-deleting good photos. Do not silently empty the bank or flood it with unchecked images.
 
 ## Audience (who we pick for)
@@ -159,7 +159,7 @@ Do this **per character**. Be **extremely strict**. Never accept a photo that is
 
 ### 3. Stage raw candidates
 
-1. Save raw downloads to a temp spot (e.g. `portraits/malas/` or a local `_raw/` scratch).
+1. Save raw downloads to a temp spot (e.g. `portraits/rejects/` or a local `_raw/` scratch).
 2. Name them clearly (`zendaya_c1.jpg`, …) so rejects are easy to delete.
 3. **Open each file and look at the pixels** (rule 15). Do not trust the filename or dataset label alone.
 
@@ -194,7 +194,7 @@ node scripts/bake-portraits-to-test.mjs --from=<raw_dir> --out=frontend/public/p
 Use `test/rescatadas/` instead of `nuevas/` when the source is a rescued audit file.
 
 2. If edges still show bars after bake, crop the **candidate in `test/`** (or re-run bake / `crop-letterbox-portraits.mjs` on that file). Keep only the clean square.
-3. Bad bake → treat as another failed candidate: aside to `malas/`, try the next source. Delete from `malas/` once a good one is confirmed.
+3. Bad bake → treat as another failed candidate: aside to `rejects/`, try the next source. Delete from `rejects/` once a good one is confirmed.
 
 ### 6. Final visual QA (mandatory — still 100%)
 
@@ -214,11 +214,11 @@ Fail → discard that bake (counts toward the ~10), try another candidate from s
 2. Set **`role`** (shown under the portrait in-game) — update **ES and EN** together:
    - **Real person:** occupation label (`cantante` / `singer`, `actor` / `actor`, `streamer`, …).
    - **Fiction:** franchise / show / game the character comes from — short and recognizable (e.g. `Pokémon`, `Phineas y Ferb` / `Phineas and Ferb`, `Toy Story`, `Star Wars`, `Marvel`). Not “personaje” / “character”.
-3. After user validates the batch: promote JPGs to `frontend/public/portraits/<slug>.jpg`, update paths, clear WIP from `test/`, empty `malas/`. **Never delete `_audit_rescue/`.**
+3. After user validates the batch: promote JPGs to `frontend/public/portraits/<slug>.jpg`, update paths, clear WIP from `test/`, empty `rejects/`. **Never delete `_audit_rescue/`.**
 
 ### Done when
 
-One square JPG passes **100%** of the rules under `test/` (or root after promote), banks point to it, and leftover rejects are deleted from `malas/`.  
+One square JPG passes **100%** of the rules under `test/` (or root after promote), banks point to it, and leftover rejects are deleted from `rejects/`.  
 **Or** after ~10 failed candidates: character noted, user told, waiting for a hand photo — **no bad portrait in the bank**.
 
 ## Preferred image repos (look here first)

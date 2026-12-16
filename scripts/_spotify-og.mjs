@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const musicaDir = path.join(root, 'frontend/public/portraits/musica');
+const musicDir = path.join(root, 'frontend/public/portraits/music');
 const rawRoot = path.join(root, 'frontend/public/portraits/_raw', 'spotify-og');
 const FF =
   process.env.FFMPEG ||
@@ -80,7 +80,7 @@ for (const [slug, id] of Object.entries(artists)) {
     const buf = Buffer.from(await imgRes.arrayBuffer());
     const raw = path.join(dir, 'spotify.img');
     fs.writeFileSync(raw, buf);
-    const dest = path.join(musicaDir, `${slug}.jpg`);
+    const dest = path.join(musicDir, `${slug}.jpg`);
     if (bake(raw, dest)) console.log('BAKED', slug, buf.length);
     else console.warn('bake fail', slug);
   } catch (e) {

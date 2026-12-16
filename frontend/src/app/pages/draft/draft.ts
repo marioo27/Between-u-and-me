@@ -21,6 +21,8 @@ import {
 } from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
+  DRAFT_MAX_PLAYERS,
+  DRAFT_MIN_PLAYERS,
   DraftDeal,
   canRecord,
   clampBudget,
@@ -28,6 +30,8 @@ import {
   createDeal,
   currentItem,
   freeSlots,
+  itemsNeeded,
+  nextTurnIndex,
   recordPurchase,
   slotRows,
   spent,
@@ -82,6 +86,8 @@ export class Draft {
     return { ...base, ...surfaceForTheme(base.paper, base.ink, this.prefs.prefs().theme) };
   });
   protected readonly t = this.i18n.t;
+  protected readonly maxPlayers = DRAFT_MAX_PLAYERS;
+  protected readonly minPlayers = DRAFT_MIN_PLAYERS;
 
   protected readonly loadState = signal<LoadState>('loading');
   protected readonly themes = signal<DraftTheme[]>([]);
@@ -103,22 +109,39 @@ export class Draft {
 
   protected readonly deal = signal<DraftDeal | null>(null);
   /** Buyer for the current item (null until chosen). */
-  protected readonly buyerIndex = signal<0 | 1 | null>(null);
-  /** Alternates after each logged sale: whose turn to start the next pick. */
-  protected readonly turnIndex = signal<0 | 1>(0);
+  protected readonly buyerIndex = signal<number | null>(null);
+  /** Rotates after each logged sale: whose turn to start the next pick. */
+  protected readonly turnIndex = signal(0);
   /** Price typed for the current sale. */
   protected readonly priceDraft = signal(0);
 
+  protected readonly itemsNeededCount = computed(() =>
+    itemsNeeded(this.slots(), this.players().length),
+  );
+
   protected readonly canStart = computed(() => {
     if (this.loadState() !== 'ready') return false;
-    if (this.players().length !== 2) return false;
+    const n = this.players().length;
+    if (n < DRAFT_MIN_PLAYERS || n > DRAFT_MAX_PLAYERS) return false;
     if (this.players().some((p) => !p.name.trim())) return false;
-    const need = this.slots() * 2;
+    const need = this.itemsNeededCount();
     if (this.themeMode() === 'custom') {
       return this.customItems().filter((i) => i.name.trim()).length >= need;
     }
     const theme = this.themes().find((th) => th.id === this.selectedThemeId());
     return !!theme && theme.items.length >= need;
+  });
+
+  protected readonly packShortageLabel = computed(() => {
+    if (this.themeMode() !== 'pack') return null;
+    if (this.players().length < DRAFT_MIN_PLAYERS) return null;
+    const theme = this.themes().find((th) => th.id === this.selectedThemeId());
+    const need = this.itemsNeededCount();
+    if (!theme || theme.items.length >= need) return null;
+    return this.t()
+      .draftPackNeed.replace('{players}', String(this.players().length))
+      .replace('{slots}', String(this.slots()))
+      .replace('{count}', String(need));
   });
 
   protected readonly activeDeal = computed(() => this.deal());
@@ -152,13 +175,13 @@ export class Draft {
     const d = this.deal();
     const buyer = this.buyerIndex();
     if (!d || buyer === null) return 0;
-    return d.players[buyer].budget;
+    return d.players[buyer]?.budget ?? 0;
   });
 
   protected readonly turnPlayerName = computed(() => {
     const d = this.deal();
     if (!d) return '';
-    return d.players[this.turnIndex()].name;
+    return d.players[this.turnIndex()]?.name ?? '';
   });
 
   constructor() {
@@ -194,29 +217,32 @@ export class Draft {
     this.destroyRef.onDestroy(() => this.inAppBack.detach());
   }
 
-  protected freeSlotsFor(playerIndex: 0 | 1): number {
+  protected freeSlotsFor(playerIndex: number): number {
     const d = this.deal();
     if (!d) return 0;
-    return freeSlots(d.players[playerIndex], d.slots);
+    const p = d.players[playerIndex];
+    return p ? freeSlots(p, d.slots) : 0;
   }
 
-  protected spentFor(playerIndex: 0 | 1): number {
+  protected spentFor(playerIndex: number): number {
     const d = this.deal();
     if (!d) return 0;
-    return spent(d.players[playerIndex], d.budgetStart);
+    const p = d.players[playerIndex];
+    return p ? spent(p, d.budgetStart) : 0;
   }
 
-  protected rowsFor(playerIndex: 0 | 1) {
+  protected rowsFor(playerIndex: number) {
     const d = this.deal();
     if (!d) return [];
-    return slotRows(d.players[playerIndex], d.slots);
+    const p = d.players[playerIndex];
+    return p ? slotRows(p, d.slots) : [];
   }
 
-  protected canBuy(playerIndex: 0 | 1): boolean {
+  protected canBuy(playerIndex: number): boolean {
     const d = this.deal();
     if (!d) return false;
     const p = d.players[playerIndex];
-    return freeSlots(p, d.slots) > 0 && p.budget >= 1;
+    return !!p && freeSlots(p, d.slots) > 0 && p.budget >= 1;
   }
 
   protected onNameInput(value: string): void {
@@ -225,7 +251,7 @@ export class Draft {
 
   protected addPlayer(): void {
     const name = this.nameDraft().trim().slice(0, 20);
-    if (!name || this.players().length >= 2) return;
+    if (!name || this.players().length >= DRAFT_MAX_PLAYERS) return;
     this.players.update((list) => [...list, { id: nextId('p'), name }]);
     this.nameDraft.set('');
   }
@@ -237,7 +263,10 @@ export class Draft {
   }
 
   protected removePlayer(id: string): void {
-    this.players.update((list) => list.filter((p) => p.id !== id));
+    this.players.update((list) => {
+      if (list.length <= DRAFT_MIN_PLAYERS) return list;
+      return list.filter((p) => p.id !== id);
+    });
   }
 
   protected reorderPlayers(event: { from: number; to: number }): void {
@@ -312,8 +341,10 @@ export class Draft {
 
   protected start(): void {
     if (!this.canStart()) return;
-    const [a, b] = this.players();
-    if (!a || !b) return;
+    const roster = this.players()
+      .map((p) => ({ id: p.id, name: p.name.trim() }))
+      .filter((p) => p.name.length > 0);
+    if (roster.length < DRAFT_MIN_PLAYERS) return;
     const items =
       this.themeMode() === 'custom'
         ? this.customItems()
@@ -322,10 +353,7 @@ export class Draft {
         : (this.themes().find((th) => th.id === this.selectedThemeId())?.items ?? []);
     try {
       const next = createDeal({
-        players: [
-          { id: a.id, name: a.name.trim() },
-          { id: b.id, name: b.name.trim() },
-        ],
+        players: roster,
         items,
         budget: this.budget(),
         slots: this.slots(),
@@ -341,7 +369,7 @@ export class Draft {
     }
   }
 
-  protected selectBuyer(index: 0 | 1): void {
+  protected selectBuyer(index: number): void {
     if (!this.canBuy(index)) return;
     this.buyerIndex.set(index);
     this.clampPriceToBuyer(index);
@@ -362,7 +390,7 @@ export class Draft {
     const buyer = this.buyerIndex();
     if (!d || buyer === null || !this.canConfirm()) return;
     const next = recordPurchase(d, buyer, this.priceDraft());
-    const following: 0 | 1 = buyer === 0 ? 1 : 0;
+    const following = nextTurnIndex(d.players.length, buyer);
     this.applyDeal(next, following);
   }
 
@@ -411,10 +439,10 @@ export class Draft {
     return Math.min(cap, Math.max(1, Math.round(value)));
   }
 
-  private clampPriceToBuyer(playerIndex: 0 | 1): void {
+  private clampPriceToBuyer(playerIndex: number): void {
     const d = this.deal();
     if (!d) return;
-    const cap = d.players[playerIndex].budget;
+    const cap = d.players[playerIndex]?.budget ?? 0;
     if (cap < 1) {
       this.priceDraft.set(0);
       return;
@@ -422,24 +450,29 @@ export class Draft {
     this.priceDraft.update((p) => Math.min(cap, Math.max(1, p || 1)));
   }
 
-  /** Prefill buyer for this turn; fall back to the other if they cannot buy. */
-  private beginSaleTurn(deal: DraftDeal, preferred: 0 | 1): void {
-    const a = preferred;
-    const b: 0 | 1 = preferred === 0 ? 1 : 0;
-    const pick = (index: 0 | 1): boolean => {
-      const p = deal.players[index];
-      if (freeSlots(p, deal.slots) <= 0 || p.budget < 1) return false;
+  /** Prefill buyer for this turn; walk the circle until someone can buy. */
+  private beginSaleTurn(deal: DraftDeal, preferred: number): void {
+    const n = deal.players.length;
+    if (n === 0) {
+      this.buyerIndex.set(null);
+      this.priceDraft.set(0);
+      return;
+    }
+    const start = ((preferred % n) + n) % n;
+    for (let step = 0; step < n; step += 1) {
+      const index = (start + step) % n;
+      const p = deal.players[index]!;
+      if (freeSlots(p, deal.slots) <= 0 || p.budget < 1) continue;
       this.turnIndex.set(index);
       this.buyerIndex.set(index);
       this.priceDraft.set(1);
-      return true;
-    };
-    if (pick(a) || pick(b)) return;
+      return;
+    }
     this.buyerIndex.set(null);
     this.priceDraft.set(0);
   }
 
-  private applyDeal(next: DraftDeal, nextTurn: 0 | 1): void {
+  private applyDeal(next: DraftDeal, nextTurn: number): void {
     this.deal.set(next);
     if (next.phase === 'done') {
       this.resetSaleForm();
@@ -451,19 +484,17 @@ export class Draft {
 
   private seedDefaultNames(locale: Locale): void {
     const list = this.players();
-    if (list.length !== 2) return;
-    const defaults =
-      locale === 'es'
-        ? ['Jugador 1', 'Jugador 2']
-        : ['Player 1', 'Player 2'];
-    const isDefault =
-      (list[0]!.name === 'Jugador 1' || list[0]!.name === 'Player 1') &&
-      (list[1]!.name === 'Jugador 2' || list[1]!.name === 'Player 2');
+    if (list.length < DRAFT_MIN_PLAYERS) return;
+    const label = locale === 'es' ? 'Jugador' : 'Player';
+    const isDefault = list.every((p, i) => {
+      const es = `Jugador ${i + 1}`;
+      const en = `Player ${i + 1}`;
+      return p.name === es || p.name === en;
+    });
     if (!isDefault) return;
-    this.players.set([
-      { id: list[0]!.id, name: defaults[0]! },
-      { id: list[1]!.id, name: defaults[1]! },
-    ]);
+    this.players.set(
+      list.map((p, i) => ({ id: p.id, name: `${label} ${i + 1}` })),
+    );
   }
 
   private persistSetup(): void {
@@ -495,12 +526,13 @@ export class Draft {
         slots?: number;
       };
       if (Array.isArray(data.players) && data.players.length > 0) {
-        this.players.set(
-          data.players.slice(0, 2).map((p) => ({
-            id: String(p.id || nextId('p')),
-            name: String(p.name || '').slice(0, 20),
-          })),
-        );
+        const restored = data.players.slice(0, DRAFT_MAX_PLAYERS).map((p) => ({
+          id: String(p.id || nextId('p')),
+          name: String(p.name || '').slice(0, 20),
+        }));
+        if (restored.length >= DRAFT_MIN_PLAYERS) {
+          this.players.set(restored);
+        }
       }
       if (data.themeMode === 'pack' || data.themeMode === 'custom') {
         this.themeMode.set(data.themeMode);

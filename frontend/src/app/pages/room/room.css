@@ -352,6 +352,18 @@
 .chip--active {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+.room__field {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.room__join--center .room__field {
+  width: min(100%, 18rem);
 }
 
 .chip:disabled {
@@ -400,7 +412,9 @@
 .flip-card {
   position: relative;
   width: min(100%, 26rem);
-  height: 16rem;
+  min-height: 16rem;
+  height: auto;
+  aspect-ratio: 26 / 16;
   margin: var(--space-md) auto;
   padding: 0;
   border: 9px solid var(--color-ink);
@@ -420,6 +434,9 @@
   place-items: center;
   gap: 0.5rem;
   padding: var(--space-md);
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
   transition: opacity 0.2s var(--ease-out);
 }
 
@@ -468,7 +485,7 @@
 
 .flip-card__word {
   color: var(--color-ink);
-  font: 800 clamp(1.5rem, 6vw, 2.3rem) / 1.15 var(--font-display);
+  font: 800 clamp(1.125rem, 6vw, 2.3rem) / 1.15 var(--font-display);
   text-align: center;
 }
 

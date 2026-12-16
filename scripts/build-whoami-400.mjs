@@ -25,14 +25,14 @@ const FF =
 const args = new Set(process.argv.slice(2));
 
 function ensureBuckets() {
-  for (const b of [...BUCKETS, 'malas', '_raw']) {
+  for (const b of [...BUCKETS, 'rejects', '_raw']) {
     fs.mkdirSync(path.join(portraits, b), { recursive: true });
   }
   fs.mkdirSync(hfDir, { recursive: true });
 }
 
 function wipeOld() {
-  const killDirs = ['test', 'malas', ...BUCKETS, '_raw'];
+  const killDirs = ['test', 'rejects', ...BUCKETS, '_raw'];
   for (const d of killDirs) {
     const p = path.join(portraits, d);
     if (!fs.existsSync(p)) continue;

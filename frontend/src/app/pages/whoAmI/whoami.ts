@@ -107,6 +107,15 @@ export class WhoAmI {
     return { viewer: viewer.name, others };
   });
 
+  protected readonly memorizeProgressLabel = computed(() => {
+    const total = this.players().length;
+    if (total < 1) return '';
+    const current = Math.min(this.memorizeIndex() + 1, total);
+    return this.t()
+      .whoamiMemorizeProgress.replace('{current}', String(current))
+      .replace('{total}', String(total));
+  });
+
   protected readonly portraitSize = computed<PortraitSize>(() => {
     const n = this.currentMemorize()?.others.length ?? 1;
     if (n <= 1) return 'lg';

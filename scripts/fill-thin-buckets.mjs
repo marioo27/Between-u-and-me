@@ -3,7 +3,7 @@
  * Soft balance — not the full 400.
  *
  *   node scripts/fill-thin-buckets.mjs
- *   node scripts/fill-thin-buckets.mjs --only=musica,ficcion
+ *   node scripts/fill-thin-buckets.mjs --only=music,fiction
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,7 @@ const FF =
 
 /** Soft “a bit of everything” priority — not the whole manifest */
 const PRIORITY = {
-  musica: [
+  music: [
     'rosalia',
     'bad-bunny',
     'drake',
@@ -40,7 +40,7 @@ const PRIORITY = {
     'daddy-yankee',
     'nathy-peluso',
   ],
-  deporte: [
+  sports: [
     'rafael-nadal',
     'carlos-alcaraz',
     'kylian-mbappe',
@@ -59,7 +59,7 @@ const PRIORITY = {
     'aitana-bonmati',
     'charles-leclerc',
   ],
-  actores: [
+  actors: [
     'sydney-sweeney',
     'pedro-alonso',
     'alvaro-morte',
@@ -68,8 +68,8 @@ const PRIORITY = {
     'mario-casas',
     'blanca-suarez',
   ],
-  otros: ['audrey-hepburn', 'letizia', 'papa-francisco'],
-  ficcion: [
+  other: ['audrey-hepburn', 'letizia', 'papa-francisco'],
+  fiction: [
     'spider-man',
     'deadpool',
     'wolverine',
@@ -178,7 +178,7 @@ function parseMurls(html) {
 
 function queriesFor(entry) {
   const n = entry.name;
-  if (entry.bucket === 'ficcion') {
+  if (entry.bucket === 'fiction') {
     const franchise = entry.roleEs || entry.roleEn || '';
     return [
       `"${n}" ${franchise} movie still face`,
@@ -187,7 +187,7 @@ function queriesFor(entry) {
       `${n} ${franchise} production still -cosplay -fanart -lego`,
     ];
   }
-  if (entry.bucket === 'deporte') {
+  if (entry.bucket === 'sports') {
     return [
       `"${n}" foto prensa cara`,
       `${n} portrait press photo`,
@@ -195,7 +195,7 @@ function queriesFor(entry) {
       `${n} red carpet photo`,
     ];
   }
-  if (entry.bucket === 'musica') {
+  if (entry.bucket === 'music') {
     return [
       `"${n}" cantante foto prensa`,
       `${n} singer portrait photo`,

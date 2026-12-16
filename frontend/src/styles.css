@@ -68,7 +68,8 @@
   --color-bill-cool: oklch(72% 0.1 230);
   --color-bill-fresh: oklch(74% 0.12 155);
   --color-bill-warm: oklch(74% 0.16 55);
-  --color-brand-navy: oklch(18% 0.03 270);
+  /* Sampled from toast-blue.webm corners (rgb 11 22 43) */
+  --color-brand-navy: #0b162b;
   --atmosphere-strength: 0.42;
 
   /* aliases for any leftover references */
@@ -113,7 +114,8 @@ html[data-theme='dark'] {
   --color-bill-cool: oklch(48% 0.08 230);
   --color-bill-fresh: oklch(48% 0.09 155);
   --color-bill-warm: oklch(52% 0.12 55);
-  --color-brand-navy: oklch(14% 0.025 270);
+  /* Same as light — must match toast-blue.webm, not theme paper */
+  --color-brand-navy: #0b162b;
   --atmosphere-strength: 0.28;
 }
 
@@ -306,6 +308,45 @@ button {
 .die--warm {
   background: var(--color-accent-2);
   color: var(--color-accent-2-ink);
+}
+
+.setup__field {
+  display: grid;
+  gap: var(--space-2xs);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.setup__field-label {
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  color: var(--color-ink);
+}
+
+/* Gameplay words: never clip mid-glyph; FitLabels shrinks down to 14px if needed. */
+.flip-card__word,
+.flip-card__role,
+.flip-card__meta,
+.prompt-card__text,
+.reveal__name,
+.play__starts-name,
+.room__phrase,
+.whoami__big {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+/* Selected chips: fill + check mark (not color alone). */
+.chip--active::before,
+.prefs__chip--active::before {
+  content: '✓';
+  display: inline-block;
+  margin-right: 0.35em;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .link {

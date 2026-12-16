@@ -33,19 +33,23 @@
       </div>
       <h2 class="whoami__heading">{{ t().roomPlayers }}</h2>
       <div class="whoami__add">
-        <input
-          class="whoami__input"
-          type="text"
-          maxlength="20"
-          [value]="nameDraft()"
-          [attr.placeholder]="t().impostorNamePlaceholder"
-          (input)="nameDraft.set($any($event.target).value)"
-          (keydown.enter)="$event.preventDefault(); addName()"
-        />
+        <label class="setup__field whoami__field">
+          <span class="setup__field-label">{{ t().playerNameLabel }}</span>
+          <input
+            class="whoami__input"
+            type="text"
+            maxlength="20"
+            [value]="nameDraft()"
+            [attr.placeholder]="t().impostorNamePlaceholder"
+            (input)="nameDraft.set($any($event.target).value)"
+            (keydown.enter)="$event.preventDefault(); addName()"
+          />
+        </label>
         <button type="button" class="die" (click)="addName()">{{ t().impostorAdd }}</button>
       </div>
       <app-player-setup-list
         [players]="players()"
+        [emptyLabel]="t().playerListEmpty"
         [reorderLabel]="t().impostorReorder"
         [removeLabel]="t().impostorRemove"
         (rename)="renamePlayer($event)"
@@ -53,14 +57,21 @@
         (reorder)="reorderPlayers($event)"
       />
       @if (players().length < 2) {
-        <p class="whoami__note">{{ t().whoamiNeedPlayers }}</p>
+        <p class="whoami__note" id="whoami-need-players">{{ t().whoamiNeedPlayers }}</p>
       }
-      <button type="button" class="die" [disabled]="!canStart()" (click)="start()">
+      <button
+        type="button"
+        class="die"
+        [disabled]="!canStart()"
+        [attr.aria-describedby]="players().length < 2 ? 'whoami-need-players' : null"
+        (click)="start()"
+      >
         {{ t().whoamiStart }}
       </button>
     }
 
     @if (phase() === 'memorize' && currentMemorize(); as mem) {
+      <p class="whoami__hint">{{ memorizeProgressLabel() }}</p>
       <p class="whoami__hint">{{ t().impostorPassTo }}</p>
       <p class="display whoami__big">{{ mem.viewer }}</p>
       <button

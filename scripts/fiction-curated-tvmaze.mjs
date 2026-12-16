@@ -1,5 +1,5 @@
 /**
- * Curated production stills (mostly TVmaze) → bake to portraits/ficcion/ → --wire banks.
+ * Curated production stills (mostly TVmaze) → bake to portraits/fiction/ → --wire banks.
  * No Wikimedia. Cover-crop square, no white pad.
  */
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { fullManifest } from './whoami-400-manifest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ficcionDir = path.join(root, 'frontend/public/portraits/ficcion');
+const fictionDir = path.join(root, 'frontend/public/portraits/fiction');
 const rawDir = path.join(root, 'frontend/public/portraits/_raw/fiction-curated');
 
 const FF =
@@ -148,7 +148,7 @@ function bake(src, dest) {
 }
 
 async function bakeAll() {
-  fs.mkdirSync(ficcionDir, { recursive: true });
+  fs.mkdirSync(fictionDir, { recursive: true });
   fs.mkdirSync(rawDir, { recursive: true });
   const report = { ok: [], fail: [] };
   for (const { slug, url } of CURATED) {
@@ -156,7 +156,7 @@ async function bakeAll() {
       report.fail.push({ slug, reason: 'no_manifest' });
       continue;
     }
-    const dest = path.join(ficcionDir, `${slug}.jpg`);
+    const dest = path.join(fictionDir, `${slug}.jpg`);
     const raw = path.join(rawDir, `${slug}.img`);
     try {
       await dl(url, raw);
@@ -185,14 +185,14 @@ function wireBanks() {
   const banks = BANK_RELS.map((rel) => ({ rel, data: JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')) }));
   const existingImages = new Set(banks[0].data.map((e) => e.image));
   const ficOrder = fullManifest()
-    .filter((x) => x.bucket === 'ficcion')
+    .filter((x) => x.bucket === 'fiction')
     .map((x) => x.slug);
   const toAdd = [];
   for (const slug of ficOrder) {
     const e = bySlug[slug];
     if (!e) continue;
-    const image = `/portraits/ficcion/${slug}.jpg`;
-    const abs = path.join(ficcionDir, `${slug}.jpg`);
+    const image = `/portraits/fiction/${slug}.jpg`;
+    const abs = path.join(fictionDir, `${slug}.jpg`);
     if (!fs.existsSync(abs) || fs.statSync(abs).size < 8000) continue;
     if (existingImages.has(image)) continue;
     toAdd.push({ e, image });

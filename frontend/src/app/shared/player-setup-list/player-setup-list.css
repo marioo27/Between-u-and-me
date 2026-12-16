@@ -4,6 +4,13 @@
   padding: 0;
 }
 
+.player-list__empty {
+  margin: 0 0 var(--space-sm);
+  max-width: 36ch;
+  color: var(--color-muted);
+  font: 600 var(--text-sm) / 1.35 var(--font-body);
+}
+
 .player-list__row {
   display: flex;
   align-items: center;

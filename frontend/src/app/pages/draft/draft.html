@@ -33,16 +33,20 @@
 
         <section class="setup__block">
           <h2 class="setup__heading">{{ t().draftPlayers }}</h2>
-          @if (players().length < 2) {
+          @if (players().length < maxPlayers) {
             <div class="setup__add">
-              <input
-                class="setup__input"
-                type="text"
-                [value]="nameDraft()"
-                [attr.placeholder]="t().draftNamePlaceholder"
-                (input)="onNameInput($any($event.target).value)"
-                (keydown.enter)="$event.preventDefault(); addPlayer()"
-              />
+              <label class="setup__field">
+                <span class="setup__field-label">{{ t().playerNameLabel }}</span>
+                <input
+                  class="setup__input"
+                  type="text"
+                  maxlength="20"
+                  [value]="nameDraft()"
+                  [attr.placeholder]="t().draftNamePlaceholder"
+                  (input)="onNameInput($any($event.target).value)"
+                  (keydown.enter)="$event.preventDefault(); addPlayer()"
+                />
+              </label>
               <button type="button" class="die setup__add-btn" (click)="addPlayer()">
                 {{ t().draftAddPlayer }}
               </button>
@@ -50,13 +54,14 @@
           }
           <app-player-setup-list
             [players]="players()"
+            [emptyLabel]="t().playerListEmpty"
             [reorderLabel]="t().draftReorder"
             [removeLabel]="t().draftRemove"
             (rename)="renamePlayer($event)"
             (remove)="removePlayer($event)"
             (reorder)="reorderPlayers($event)"
           />
-          @if (players().length !== 2) {
+          @if (players().length < minPlayers) {
             <p class="setup__note">{{ t().draftNeedPlayers }}</p>
           }
         </section>
@@ -138,15 +143,19 @@
               (reorder)="reorderCustom($event)"
             />
             <p class="setup__note">
-              {{ t().draftCustomNeed.replace('{count}', '' + slots() * 2) }}
+              {{ t().draftCustomNeed.replace('{count}', '' + itemsNeededCount()) }}
             </p>
           }
         </section>
 
+        @if (packShortageLabel(); as shortage) {
+          <p class="setup__note" id="draft-pack-need">{{ shortage }}</p>
+        }
         <button
           type="button"
           class="die"
           [disabled]="!canStart()"
+          [attr.aria-describedby]="packShortageLabel() ? 'draft-pack-need' : null"
           (click)="start()"
         >
           {{ t().draftStart }}
@@ -165,24 +174,17 @@
 
             <p class="play__label">{{ t().draftWhoBought }}</p>
             <div class="play__buyers">
-              <button
-                type="button"
-                class="die play__buyer"
-                [class.die--cool]="buyerIndex() !== 0"
-                [disabled]="!canBuy(0)"
-                (click)="selectBuyer(0)"
-              >
-                {{ d.players[0].name }}
-              </button>
-              <button
-                type="button"
-                class="die play__buyer"
-                [class.die--cool]="buyerIndex() !== 1"
-                [disabled]="!canBuy(1)"
-                (click)="selectBuyer(1)"
-              >
-                {{ d.players[1].name }}
-              </button>
+              @for (p of d.players; track p.id; let i = $index) {
+                <button
+                  type="button"
+                  class="die play__buyer"
+                  [class.die--cool]="buyerIndex() !== i"
+                  [disabled]="!canBuy(i)"
+                  (click)="selectBuyer(i)"
+                >
+                  {{ p.name }}
+                </button>
+              }
             </div>
 
             <p class="play__label">{{ t().draftPriceLabel }}</p>
@@ -236,13 +238,13 @@
                 <h2 class="display board__name">{{ p.name }}</h2>
                 <p class="board__money">{{ p.budget }} €</p>
                 <p class="board__meta">
-                  {{ t().draftSpentShort.replace('{spent}', '' + spentFor(i === 0 ? 0 : 1)) }}
+                  {{ t().draftSpentShort.replace('{spent}', '' + spentFor(i)) }}
                   ·
-                  {{ t().draftSlotsLeft.replace('{count}', '' + freeSlotsFor(i === 0 ? 0 : 1)) }}
+                  {{ t().draftSlotsLeft.replace('{count}', '' + freeSlotsFor(i)) }}
                 </p>
               </header>
               <ol class="board__slots">
-                @for (row of rowsFor(i === 0 ? 0 : 1); track row.index) {
+                @for (row of rowsFor(i); track row.index) {
                   <li class="board__slot" [class.board__slot--empty]="!row.pick">
                     <span class="board__num">{{ row.index }}.</span>
                     @if (row.pick; as pick) {
@@ -270,11 +272,11 @@
                 <h2 class="display board__name">{{ p.name }}</h2>
                 <p class="board__money">{{ p.budget }} €</p>
                 <p class="board__meta">
-                  {{ t().draftSpentShort.replace('{spent}', '' + spentFor(i === 0 ? 0 : 1)) }}
+                  {{ t().draftSpentShort.replace('{spent}', '' + spentFor(i)) }}
                 </p>
               </header>
               <ol class="board__slots">
-                @for (row of rowsFor(i === 0 ? 0 : 1); track row.index) {
+                @for (row of rowsFor(i); track row.index) {
                   <li class="board__slot" [class.board__slot--empty]="!row.pick">
                     <span class="board__num">{{ row.index }}.</span>
                     @if (row.pick; as pick) {

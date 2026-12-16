@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const musicaDir = path.join(root, 'frontend/public/portraits/musica');
+const musicDir = path.join(root, 'frontend/public/portraits/music');
 const rawRoot = path.join(root, 'frontend/public/portraits/_raw', 'singers-pack');
 const FF =
   process.env.FFMPEG ||
@@ -325,12 +325,12 @@ async function candidatesFor(entry) {
 }
 
 async function fetchBatch() {
-  fs.mkdirSync(musicaDir, { recursive: true });
+  fs.mkdirSync(musicDir, { recursive: true });
   fs.mkdirSync(rawRoot, { recursive: true });
   const report = { ok: [], fail: [] };
 
   for (const entry of SINGERS) {
-    const dest = path.join(musicaDir, `${entry.slug}.jpg`);
+    const dest = path.join(musicDir, `${entry.slug}.jpg`);
     if (fs.existsSync(dest) && fs.statSync(dest).size > 8000) {
       console.log('SKIP exists', entry.slug);
       report.ok.push(entry.slug);
@@ -375,8 +375,8 @@ function wireBanks() {
   const toAdd = [];
 
   for (const entry of SINGERS) {
-    const image = `/portraits/musica/${entry.slug}.jpg`;
-    const abs = path.join(musicaDir, `${entry.slug}.jpg`);
+    const image = `/portraits/music/${entry.slug}.jpg`;
+    const abs = path.join(musicDir, `${entry.slug}.jpg`);
     if (!fs.existsSync(abs) || fs.statSync(abs).size < 8000) {
       console.warn('SKIP wire missing', entry.slug);
       continue;
