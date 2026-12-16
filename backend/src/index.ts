@@ -56,7 +56,15 @@ function securityLog(
   else console.info(line);
 }
 
-function clientKey(socket: { handshake: { address?: string } }): string {
+/** Prefer leftmost X-Forwarded-For hop (Render/proxy); fall back to socket address. */
+function clientKey(socket: {
+  handshake: { address?: string; headers?: Record<string, string | string[] | undefined> };
+}): string {
+  const fwd = socket.handshake.headers?.['x-forwarded-for'];
+  const raw = Array.isArray(fwd) ? fwd[0] : fwd;
+  if (typeof raw === 'string' && raw.trim()) {
+    return raw.split(',')[0]!.trim() || 'unknown';
+  }
   return socket.handshake.address ?? 'unknown';
 }
 

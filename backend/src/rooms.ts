@@ -19,6 +19,9 @@ const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH = 6;
 const ROOM_TTL_MS = 1000 * 60 * 60 * 3;
 const RESUME_TOKEN_RE = /^[a-f0-9]{64}$/;
+/** Match rename/addSeat truncation and Who Am I layout caps. */
+export const MAX_SEAT_NAME_LEN = 20;
+export const MAX_SEATS = 12;
 
 const rooms = new Map<string, Room>();
 
@@ -188,10 +191,13 @@ export function setSeats(room: Room, names: string[]): void {
   if (room.phase !== 'lobby') {
     throw new Error('Cannot edit seats now');
   }
-  room.seats = names
-    .map((n) => n.trim())
-    .filter(Boolean)
-    .map((name) => ({ id: seatId(), name }));
+  const cleaned = names
+    .map((n) => n.trim().slice(0, MAX_SEAT_NAME_LEN))
+    .filter(Boolean);
+  if (cleaned.length > MAX_SEATS) {
+    throw new Error(`At most ${MAX_SEATS} seats`);
+  }
+  room.seats = cleaned.map((name) => ({ id: seatId(), name }));
   room.claims.clear();
   touch(room);
 }
@@ -381,7 +387,13 @@ function assertAllSeatsClaimed(room: Room): void {
 export function addSeat(room: Room, name: string): Seat {
   if (room.game === 'nhie') throw new Error('NHIE has no seats');
   if (room.phase !== 'lobby') throw new Error('Cannot edit seats now');
-  const seat = { id: seatId(), name: name.trim().slice(0, 20) || '·' };
+  if (room.seats.length >= MAX_SEATS) {
+    throw new Error(`At most ${MAX_SEATS} seats`);
+  }
+  const seat = {
+    id: seatId(),
+    name: name.trim().slice(0, MAX_SEAT_NAME_LEN) || '·',
+  };
   room.seats.push(seat);
   touch(room);
   return seat;
@@ -403,7 +415,7 @@ export function renameSeat(room: Room, id: string, name: string): void {
   if (room.phase !== 'lobby') throw new Error('Cannot edit seats now');
   const seat = room.seats.find((s) => s.id === id);
   if (!seat) throw new Error('Unknown seat');
-  seat.name = name.trim().slice(0, 20) || '·';
+  seat.name = name.trim().slice(0, MAX_SEAT_NAME_LEN) || '·';
   touch(room);
 }
 
