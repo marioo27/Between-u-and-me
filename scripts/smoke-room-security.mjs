@@ -92,6 +92,62 @@ async function publicStateHygiene() {
   console.log('SECURITY public/resume OK', code);
 }
 
+async function setSeatsHygiene() {
+  const host = client('secSeatsAAAA1111xx');
+  const guest = client('secSeatsBBBB2222yy');
+  await Promise.all([connect(host), connect(guest)]);
+
+  const created = await host.emit('room:create', {
+    game: 'impostor',
+    deviceId: host.deviceId,
+  });
+  assert(created.ok, 'impostor create ok');
+  const code = created.state.code;
+
+  await guest.emit('room:join', {
+    code,
+    deviceId: guest.deviceId,
+  });
+
+  const denied = await guest.emit('room:setSeats', {
+    code,
+    names: ['A', 'B', 'C'],
+  });
+  assert(denied.ok === false, 'guest setSeats denied');
+  assert(/only host/i.test(denied.error || ''), `host-only got: ${denied.error}`);
+
+  const long = 'X'.repeat(40);
+  const truncated = await host.emit('room:setSeats', {
+    code,
+    names: [long, 'Bob'],
+  });
+  assert(truncated.ok, 'setSeats with long name ok');
+  // Pull fresh state via join with token
+  const host2 = client(host.deviceId);
+  await connect(host2);
+  const rejoin = await host2.emit('room:join', {
+    code,
+    deviceId: host.deviceId,
+    resumeToken: created.resumeToken,
+  });
+  assert(rejoin.ok, 'rejoin after setSeats');
+  const names = (rejoin.state.seats || []).map((s) => s.name);
+  assert(names[0] === 'X'.repeat(20), `name truncated to 20 got ${names[0]?.length}`);
+  assert(names[1] === 'Bob', 'second seat ok');
+
+  const tooMany = await host2.emit('room:setSeats', {
+    code,
+    names: Array.from({ length: 13 }, (_, i) => `P${i}`),
+  });
+  assert(tooMany.ok === false, '13 seats rejected');
+  assert(/at most 12/i.test(tooMany.error || ''), `cap error got: ${tooMany.error}`);
+
+  host.socket.close();
+  guest.socket.close();
+  host2.socket.close();
+  console.log('SECURITY setSeats hygiene OK', code);
+}
+
 async function rateLimitJoin() {
   let hitLimit = false;
   for (let i = 0; i < ROOM_ENTRY_LIMIT + 5; i += 1) {
@@ -112,5 +168,6 @@ async function rateLimitJoin() {
 }
 
 await publicStateHygiene();
+await setSeatsHygiene();
 await rateLimitJoin();
 console.log('SMOKE OK room security');
