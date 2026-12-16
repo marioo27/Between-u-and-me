@@ -18,7 +18,7 @@
   position: relative;
   z-index: 1;
   background: color-mix(in oklab, var(--color-accent) 18%, transparent);
-  box-shadow: 0 0.35rem 0.85rem color-mix(in oklab, #111 12%, transparent);
+  box-shadow: 0 0.35rem 0.85rem color-mix(in oklab, var(--color-ink) 12%, transparent);
 }
 
 .player-list__drag {
@@ -60,8 +60,7 @@
   font: 600 var(--text-md) / 1.2 var(--font-body);
 }
 
-.player-list__name:focus {
-  outline: none;
+.player-list__name:focus-visible {
   border-color: var(--color-ink);
 }
 
@@ -88,9 +87,12 @@
   cursor: pointer;
 }
 
-.player-list__remove:hover,
+.player-list__remove:hover {
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+}
+
 .player-list__remove:focus-visible {
   color: var(--color-ink);
   background: color-mix(in oklab, var(--color-accent) 22%, transparent);
-  outline: none;
 }

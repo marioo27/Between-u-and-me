@@ -10,10 +10,8 @@
   pointer-events: none;
   /* Tint lives on the page host; layer stays transparent so content never gets covered */
   background: transparent;
-}
-
-:host-context(html[data-theme='dark']) .atmosphere__motif {
-  opacity: 0.28;
+  /* Fade the whole motif field as one group (light/dark via token). */
+  opacity: var(--atmosphere-strength, 0.42);
 }
 
 .atmosphere__motif {
@@ -23,7 +21,7 @@
   width: var(--size);
   height: var(--size);
   color: var(--atmosphere-ink, var(--color-muted));
-  opacity: 0.42;
+  opacity: 1;
   translate: -50% -50%;
   rotate: 0deg;
   animation:

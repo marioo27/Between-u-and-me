@@ -24,9 +24,9 @@
 
 .whoami__seen-player {
   width: 100%;
-  font: 700 var(--text-sm) / 1.15 var(--font-outlier);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font: 600 var(--text-sm) / 1.15 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--color-muted);
   text-align: center;
   overflow: hidden;

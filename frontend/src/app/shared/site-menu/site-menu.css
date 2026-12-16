@@ -52,7 +52,8 @@
   top: calc(100% + 0.4rem);
   right: 0;
   z-index: 4;
-  width: min(18.5rem, calc(100vw - 1.5rem));
+  /* Avoid 100vw (sideways scroll); vi tracks the layout viewport. */
+  width: min(18.5rem, calc(100vi - 1.5rem));
   max-height: min(70dvh, 28rem);
   overflow: auto;
   padding: var(--space-md);
@@ -70,9 +71,9 @@
 
 .site-menu__heading {
   margin: 0 0 var(--space-sm);
-  font: 700 var(--text-sm) / 1.2 var(--font-outlier);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .site-menu__row {

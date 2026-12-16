@@ -82,7 +82,19 @@ jobs:
         run: node scripts/smoke-room-reconnect.mjs
       - name: Smoke whoami rooms
         run: node scripts/smoke-whoami-rooms.mjs
-      # Rate-limit burst last — same runner IP shares the in-memory bucket.
+      # Fresh API process so the rate-limit bucket is empty for the burst test.
+      - name: Restart API
+        working-directory: backend
+        run: |
+          pkill -f 'node dist/index.js' || true
+          sleep 1
+          node dist/index.js &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/health; then exit 0; fi
+            sleep 1
+          done
+          echo "API failed to restart" >&2
+          exit 1
       - name: Smoke room security
         env:
           API_URL: http://localhost:3000

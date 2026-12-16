@@ -463,7 +463,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: color-mix(in oklab, #111 35%, transparent);
+  background: color-mix(in oklab, var(--color-ink) 35%, transparent);
   cursor: pointer;
 }
 

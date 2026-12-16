@@ -47,6 +47,7 @@
   margin: 0;
   font-size: var(--text-md);
   letter-spacing: 0.08em;
+  font-variant-numeric: slashed-zero tabular-nums;
 }
 
 .room__panel {
@@ -187,9 +188,10 @@
   flex: 1 1 auto;
   min-width: 0;
   font-size: 1.125rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   text-align: center;
   text-transform: uppercase;
+  font-variant-numeric: slashed-zero tabular-nums;
 }
 
 @media (min-width: 40rem) {
@@ -217,9 +219,9 @@
 
 .room__heading {
   margin: var(--space-md) 0 0;
-  font: 700 var(--text-sm) / 1.2 var(--font-outlier);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .room__actions,
@@ -271,7 +273,7 @@
 
 .room__error {
   margin: 0;
-  color: #b42318;
+  color: var(--color-error);
   font: 600 var(--text-sm) / 1.3 var(--font-body);
 }
 
@@ -435,9 +437,9 @@
 
 .flip-card__hold {
   color: var(--color-muted);
-  font: 600 var(--text-sm) / 1.2 var(--font-outlier);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .flip-card__face--front {
@@ -459,7 +461,7 @@
 }
 
 .flip-card__role--impostor {
-  color: #b42318;
+  color: var(--color-error);
   font: 900 clamp(2rem, 8vw, 3rem) / 1 var(--font-display);
   text-transform: uppercase;
 }
@@ -492,7 +494,7 @@
 .play__impostors-title,
 .play__impostors-name {
   margin: 0;
-  color: #b42318;
+  color: var(--color-error);
   font: 900 clamp(2rem, 9vw, 3.5rem) / 1.05 var(--font-display);
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -520,7 +522,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: color-mix(in oklab, #111 35%, transparent);
+  background: color-mix(in oklab, var(--color-ink) 35%, transparent);
   cursor: pointer;
 }
 
@@ -551,4 +553,11 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room__tile,
+  .flip-card__face {
+    transition: none;
+  }
 }
