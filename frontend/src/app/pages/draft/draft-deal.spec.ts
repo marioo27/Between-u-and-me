@@ -3,6 +3,8 @@ import {
   canRecord,
   createDeal,
   currentItem,
+  itemsNeeded,
+  nextTurnIndex,
   recordPurchase,
   shuffleCopy,
   slotRows,
@@ -12,6 +14,12 @@ const players = [
   { id: 'a', name: 'Ana' },
   { id: 'b', name: 'Bea' },
 ] as const;
+
+const threePlayers = [
+  { id: 'a', name: 'Ana' },
+  { id: 'b', name: 'Bea' },
+  { id: 'c', name: 'Cris' },
+];
 
 const tenItems = [
   'Piscina',
@@ -24,6 +32,15 @@ const tenItems = [
   'Tobogán',
   'Fogata',
   'Invernadero',
+];
+
+const fifteenItems = [
+  ...tenItems,
+  'Terraza',
+  'Bodega',
+  'Gimnasio',
+  'Biblioteca',
+  'Mirador',
 ];
 
 function dealFixed(items = tenItems) {
@@ -42,8 +59,20 @@ describe('shuffleCopy', () => {
   });
 });
 
+describe('itemsNeeded / nextTurnIndex', () => {
+  it('scales queue size with player count', () => {
+    expect(itemsNeeded(5, 2)).toBe(10);
+    expect(itemsNeeded(5, 3)).toBe(15);
+  });
+
+  it('rotates turn around the table', () => {
+    expect(nextTurnIndex(3, 0)).toBe(1);
+    expect(nextTurnIndex(3, 2)).toBe(0);
+  });
+});
+
 describe('createDeal', () => {
-  it('deals slots×2 items and full budgets', () => {
+  it('deals slots×players items and full budgets', () => {
     const deal = dealFixed();
     expect(deal.queue).toHaveLength(10);
     expect(deal.players[0].budget).toBe(20);
@@ -52,9 +81,34 @@ describe('createDeal', () => {
     expect(currentItem(deal)).toBeTruthy();
   });
 
+  it('supports three players', () => {
+    let i = 0;
+    const random = () => {
+      i += 1;
+      return 0;
+    };
+    const deal = createDeal(
+      { players: threePlayers, items: fifteenItems, budget: 20, slots: 5 },
+      random,
+    );
+    expect(deal.players).toHaveLength(3);
+    expect(deal.queue).toHaveLength(15);
+  });
+
   it('throws when not enough items', () => {
     expect(() =>
       createDeal({ players: [...players], items: ['a', 'b'], budget: 20, slots: 5 }),
+    ).toThrow();
+  });
+
+  it('throws with fewer than two named players', () => {
+    expect(() =>
+      createDeal({
+        players: [{ id: 'a', name: 'Ana' }],
+        items: tenItems,
+        budget: 20,
+        slots: 5,
+      }),
     ).toThrow();
   });
 });
@@ -94,7 +148,7 @@ describe('recordPurchase', () => {
           ],
         },
         deal.players[1],
-      ] as typeof deal.players,
+      ],
     };
     expect(canRecord(full, 0, 1)).toBe(false);
   });

@@ -36,21 +36,25 @@
         <h2 class="room__heading">{{ t().roomPlayers }}</h2>
         @if (st.youAreHost) {
           <div class="room__join">
-            <input
-              class="room__input"
-              type="text"
-              maxlength="20"
-              [value]="nameDraft()"
-              [attr.placeholder]="t().impostorNamePlaceholder"
-              (input)="nameDraft.set($any($event.target).value)"
-              (keydown.enter)="$event.preventDefault(); addSeat()"
-            />
+            <label class="setup__field room__field">
+              <span class="setup__field-label">{{ t().playerNameLabel }}</span>
+              <input
+                class="room__input"
+                type="text"
+                maxlength="20"
+                [value]="nameDraft()"
+                [attr.placeholder]="t().impostorNamePlaceholder"
+                (input)="nameDraft.set($any($event.target).value)"
+                (keydown.enter)="$event.preventDefault(); addSeat()"
+              />
+            </label>
             <button type="button" class="die" (click)="addSeat()">{{ t().impostorAdd }}</button>
           </div>
         }
         <app-player-setup-list
           [players]="st.seats"
           [editable]="st.youAreHost"
+          [emptyLabel]="t().playerListEmpty"
           [reorderLabel]="t().impostorReorder"
           [removeLabel]="t().impostorRemove"
           (rename)="renameSeat($event)"
@@ -141,20 +145,36 @@
                 <span><strong>{{ t().impostorDiscreet }}</strong> — {{ t().impostorDiscreetHint }}</span>
               </label>
             </section>
+            @if (st.seats.length < 3) {
+              <p class="room__meta" id="room-need-players">{{ t().impostorNeedPlayers }}</p>
+            } @else if (selectedCategories().length === 0) {
+              <p class="room__meta" id="room-need-categories">{{ t().roomNeedCategories }}</p>
+            }
             <button
               type="button"
               class="die"
               [disabled]="st.seats.length < 3 || selectedCategories().length === 0"
+              [attr.aria-describedby]="
+                st.seats.length < 3
+                  ? 'room-need-players'
+                  : selectedCategories().length === 0
+                    ? 'room-need-categories'
+                    : null
+              "
               (click)="startImpostor()"
             >
               {{ t().roomStart }}
             </button>
           }
           @if (st.game === 'whoami') {
+            @if (st.seats.length < 2) {
+              <p class="room__meta" id="room-need-players-whoami">{{ t().whoamiNeedPlayers }}</p>
+            }
             <button
               type="button"
               class="die"
               [disabled]="st.seats.length < 2"
+              [attr.aria-describedby]="st.seats.length < 2 ? 'room-need-players-whoami' : null"
               (click)="startWhoami()"
             >
               {{ t().roomStart }}
@@ -215,6 +235,13 @@
       @if (st.game === 'impostor' && (st.phase === 'playing' || st.phase === 'claim') && st.impostor; as imp) {
         @if (imp.phase === 'reveal' && st.phase === 'playing') {
           @if (currentRevealSeatId(); as rid) {
+            <p class="room__progress">
+              {{
+                t()
+                  .impostorRevealProgress.replace('{current}', '' + (imp.revealIndex + 1))
+                  .replace('{total}', '' + imp.revealOrder.length)
+              }}
+            </p>
             <p class="room__hint">{{ t().impostorPassTo }}</p>
             <p class="display room__phrase">{{ seatName()(rid) }}</p>
             @if (isYourRevealTurn()) {

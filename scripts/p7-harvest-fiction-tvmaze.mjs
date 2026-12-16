@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { fullManifest } from './whoami-400-manifest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ficcionDir = path.join(root, 'frontend/public/portraits/ficcion');
+const fictionDir = path.join(root, 'frontend/public/portraits/fiction');
 const rawDir = path.join(root, 'frontend/public/portraits/_raw/p7-tvmaze');
 const extrasPath = path.join(root, 'scripts/_p7-fiction-extras.json');
 
@@ -81,7 +81,7 @@ const CURATED_EXTRA = [
     nameEn: 'Catwoman',
     roleEs: 'DC Comics',
     roleEn: 'DC Comics',
-    tags: ['ficcion', 'comics'],
+    tags: ['fiction', 'comics'],
     // keep existing file if present; otherwise skip download
     url: null,
   },
@@ -91,7 +91,7 @@ const CURATED_EXTRA = [
     nameEn: 'Ron Weasley',
     roleEs: 'Harry Potter',
     roleEn: 'Harry Potter',
-    tags: ['ficcion', 'movies'],
+    tags: ['fiction', 'movies'],
     url: 'https://static.tvmaze.com/uploads/images/original_untouched/0/93.jpg',
   },
   {
@@ -100,7 +100,7 @@ const CURATED_EXTRA = [
     nameEn: 'Dumbledore',
     roleEs: 'Harry Potter',
     roleEn: 'Harry Potter',
-    tags: ['ficcion', 'movies'],
+    tags: ['fiction', 'movies'],
     url: 'https://static.tvmaze.com/uploads/images/original_untouched/0/94.jpg',
   },
   {
@@ -195,7 +195,7 @@ async function harvestShow(showId, existing, collected) {
       nameEn: char.name,
       roleEs: showName,
       roleEn: showName,
-      tags: ['ficcion', 'series'],
+      tags: ['fiction', 'series'],
       url: img,
       showId,
     });
@@ -208,12 +208,12 @@ async function main() {
   const limitArg = args.find((a) => a.startsWith('--limit='));
   const limit = limitArg ? Number(limitArg.split('=')[1]) : 120;
 
-  fs.mkdirSync(ficcionDir, { recursive: true });
+  fs.mkdirSync(fictionDir, { recursive: true });
   fs.mkdirSync(rawDir, { recursive: true });
 
   const inBank = bankSlugs();
   const onDisk = new Set(
-    fs.readdirSync(ficcionDir).filter((x) => x.endsWith('.jpg')).map((f) => f.replace(/\.jpg$/i, '')),
+    fs.readdirSync(fictionDir).filter((x) => x.endsWith('.jpg')).map((f) => f.replace(/\.jpg$/i, '')),
   );
 
   const collected = new Map();
@@ -234,7 +234,7 @@ async function main() {
   for (const c of CURATED_EXTRA) {
     if (c.skip) continue;
     if (inBank.has(c.slug) || collected.has(c.slug)) continue;
-    const dest = path.join(ficcionDir, `${c.slug}.jpg`);
+    const dest = path.join(fictionDir, `${c.slug}.jpg`);
     if (c.url || fs.existsSync(dest)) collected.set(c.slug, c);
   }
 
@@ -248,7 +248,7 @@ async function main() {
       nameEn: fromManifest?.nameEn || fromManifest?.name || slug.replace(/-/g, ' '),
       roleEs: fromManifest?.roleEs || 'Ficción',
       roleEn: fromManifest?.roleEn || 'Fiction',
-      tags: fromManifest?.tags || ['ficcion'],
+      tags: fromManifest?.tags || ['fiction'],
       url: null,
     });
   }
@@ -260,12 +260,12 @@ async function main() {
   const failed = [];
 
   for (const c of candidates) {
-    if (nameTaken(c.nameEs, c.nameEn) && !fs.existsSync(path.join(ficcionDir, `${c.slug}.jpg`))) {
+    if (nameTaken(c.nameEs, c.nameEn) && !fs.existsSync(path.join(fictionDir, `${c.slug}.jpg`))) {
       // name collision with different slug — skip
       failed.push({ slug: c.slug, reason: 'name_taken' });
       continue;
     }
-    const dest = path.join(ficcionDir, `${c.slug}.jpg`);
+    const dest = path.join(fictionDir, `${c.slug}.jpg`);
     try {
       if (!fs.existsSync(dest) || fs.statSync(dest).size < 8000) {
         if (!c.url) {
@@ -304,19 +304,19 @@ async function main() {
   }));
   const existingImages = new Set(banks[0].data.map((e) => e.image));
   const toWire = added.filter((c) => {
-    const image = `/portraits/ficcion/${c.slug}.jpg`;
-    return !existingImages.has(image) && fs.existsSync(path.join(ficcionDir, `${c.slug}.jpg`));
+    const image = `/portraits/fiction/${c.slug}.jpg`;
+    return !existingImages.has(image) && fs.existsSync(path.join(fictionDir, `${c.slug}.jpg`));
   });
 
   for (const { rel, data } of banks) {
     const isEn = rel.includes('whoami-en');
     for (const c of toWire) {
-      const image = `/portraits/ficcion/${c.slug}.jpg`;
+      const image = `/portraits/fiction/${c.slug}.jpg`;
       const name = isEn ? c.nameEn : c.nameEs;
       data.push({
         name,
         wiki: name.replace(/\s+/g, '_'),
-        tags: Array.from(new Set([...(c.tags || []), 'ficcion'])),
+        tags: Array.from(new Set([...(c.tags || []), 'fiction'])),
         image,
         role: isEn ? c.roleEn : c.roleEs,
       });
@@ -326,10 +326,10 @@ async function main() {
 
   const extras = toWire.map((c) => ({
     slug: c.slug,
-    bucket: 'ficcion',
+    bucket: 'fiction',
     name: c.nameEs,
     nameEn: c.nameEn,
-    tags: Array.from(new Set([...(c.tags || []), 'ficcion'])),
+    tags: Array.from(new Set([...(c.tags || []), 'fiction'])),
     roleEs: c.roleEs,
     roleEn: c.roleEn,
   }));

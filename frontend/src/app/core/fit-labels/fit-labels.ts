@@ -2,8 +2,22 @@ import { Injectable, inject } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
-const MIN_PX = 10;
-const SELECTOR = 'a.die, button.die, .die';
+/** Floor so gameplay words stay readable on narrow phones (not sub-12px). */
+const MIN_PX = 14;
+/** Buttons + secret words / prompts / reveal names that must stay fully visible. */
+const SELECTOR = [
+  'a.die',
+  'button.die',
+  '.die',
+  '.flip-card__word',
+  '.flip-card__role',
+  '.flip-card__meta',
+  '.prompt-card__text',
+  '.reveal__name',
+  '.play__starts-name',
+  '.room__phrase',
+  '.whoami__big',
+].join(', ');
 
 function overflows(el: HTMLElement): boolean {
   // Horizontal: a word still wider than the box.
@@ -19,7 +33,7 @@ function fitElement(el: HTMLElement): void {
   el.style.overflowWrap = 'normal';
   el.style.wordBreak = 'normal';
   el.style.hyphens = 'none';
-  el.style.textWrap = 'pretty';
+  el.style.textWrap = 'balance';
 
   let size = parseFloat(getComputedStyle(el).fontSize);
   if (!Number.isFinite(size) || size <= 0) return;

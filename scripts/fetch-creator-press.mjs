@@ -188,7 +188,7 @@ async function candidatesFor(entry) {
   return scored;
 }
 
-const targets = fullManifest().filter((e) => ['streamers', 'tiktokers', 'redes'].includes(e.bucket));
+const targets = fullManifest().filter((e) => ['streamers', 'tiktokers', 'social'].includes(e.bucket));
 const jobs = targets.filter((e) => !only || only.has(e.slug));
 
 let ok = 0;

@@ -24,7 +24,7 @@ export interface DraftAwardLog {
 export interface DraftDeal {
   budgetStart: number;
   slots: number;
-  players: [DraftPlayerState, DraftPlayerState];
+  players: DraftPlayerState[];
   /** Remaining items including the one under the hammer. */
   queue: string[];
   phase: DraftPhase;
@@ -32,14 +32,17 @@ export interface DraftDeal {
 }
 
 export interface CreateDraftDealInput {
-  players: [{ id: string; name: string }, { id: string; name: string }];
+  players: { id: string; name: string }[];
   items: string[];
   budget?: number;
   slots?: number;
 }
 
-/** Slot row for the side-by-side board (filled or empty). */
+/** Slot row for a player board (filled or empty). */
 export type DraftSlotRow = { index: number; pick: DraftPick | null };
+
+export const DRAFT_MIN_PLAYERS = 2;
+export const DRAFT_MAX_PLAYERS = 6;
 
 export function clampBudget(value: number): number {
   return Math.min(50, Math.max(5, Math.round(value)));
@@ -47,6 +50,10 @@ export function clampBudget(value: number): number {
 
 export function clampSlots(value: number): number {
   return Math.min(7, Math.max(3, Math.round(value)));
+}
+
+export function itemsNeeded(slots: number, playerCount: number): number {
+  return clampSlots(slots) * Math.max(DRAFT_MIN_PLAYERS, playerCount);
 }
 
 export function shuffleCopy<T>(items: readonly T[], random = Math.random): T[] {
@@ -84,18 +91,27 @@ export function slotRows(player: DraftPlayerState, slots: number): DraftSlotRow[
 export function createDeal(input: CreateDraftDealInput, random = Math.random): DraftDeal {
   const budget = clampBudget(input.budget ?? 20);
   const slots = clampSlots(input.slots ?? 5);
-  const needed = slots * 2;
+  const roster = input.players
+    .map((p) => ({ id: p.id, name: p.name.trim() }))
+    .filter((p) => p.name.length > 0)
+    .slice(0, DRAFT_MAX_PLAYERS);
+  if (roster.length < DRAFT_MIN_PLAYERS) {
+    throw new Error(`Need at least ${DRAFT_MIN_PLAYERS} players`);
+  }
+  const needed = itemsNeeded(slots, roster.length);
   if (input.items.length < needed) {
-    throw new Error(`Need at least ${needed} items for ${slots} slots`);
+    throw new Error(`Need at least ${needed} items for ${slots} slots × ${roster.length} players`);
   }
   const queue = shuffleCopy(input.items, random).slice(0, needed);
   return {
     budgetStart: budget,
     slots,
-    players: [
-      { id: input.players[0].id, name: input.players[0].name, budget, picks: [] },
-      { id: input.players[1].id, name: input.players[1].name, budget, picks: [] },
-    ],
+    players: roster.map((p) => ({
+      id: p.id,
+      name: p.name,
+      budget,
+      picks: [],
+    })),
     queue,
     phase: 'play',
     log: [],
@@ -105,10 +121,7 @@ export function createDeal(input: CreateDraftDealInput, random = Math.random): D
 function cloneDeal(deal: DraftDeal): DraftDeal {
   return {
     ...deal,
-    players: [
-      { ...deal.players[0], picks: [...deal.players[0].picks] },
-      { ...deal.players[1], picks: [...deal.players[1].picks] },
-    ],
+    players: deal.players.map((p) => ({ ...p, picks: [...p.picks] })),
     queue: [...deal.queue],
     log: [...deal.log],
   };
@@ -119,26 +132,21 @@ function canStillBuy(player: DraftPlayerState, slots: number): boolean {
 }
 
 function finishIfComplete(deal: DraftDeal): DraftDeal {
-  const aFull = freeSlots(deal.players[0], deal.slots) <= 0;
-  const bFull = freeSlots(deal.players[1], deal.slots) <= 0;
-  const nobodyCanBuy =
-    !canStillBuy(deal.players[0], deal.slots) && !canStillBuy(deal.players[1], deal.slots);
-  if ((aFull && bFull) || deal.queue.length === 0 || nobodyCanBuy) {
+  const allFull = deal.players.every((p) => freeSlots(p, deal.slots) <= 0);
+  const nobodyCanBuy = deal.players.every((p) => !canStillBuy(p, deal.slots));
+  if (allFull || deal.queue.length === 0 || nobodyCanBuy) {
     return { ...deal, phase: 'done', queue: [] };
   }
   return { ...deal, phase: 'play' };
 }
 
 /** True if this player can receive the current item at this price. */
-export function canRecord(
-  deal: DraftDeal,
-  playerIndex: 0 | 1,
-  price: number,
-): boolean {
+export function canRecord(deal: DraftDeal, playerIndex: number, price: number): boolean {
   if (deal.phase !== 'play') return false;
   if (!currentItem(deal)) return false;
   if (!Number.isFinite(price) || !Number.isInteger(price)) return false;
   const player = deal.players[playerIndex];
+  if (!player) return false;
   if (freeSlots(player, deal.slots) <= 0) return false;
   if (player.budget <= 0) return false;
   // At least 1 € whenever they still have money.
@@ -152,7 +160,7 @@ export function canRecord(
  */
 export function recordPurchase(
   deal: DraftDeal,
-  playerIndex: 0 | 1,
+  playerIndex: number,
   price: number,
 ): DraftDeal {
   const amount = Math.round(price);
@@ -162,6 +170,7 @@ export function recordPurchase(
 
   const next = cloneDeal(deal);
   const player = next.players[playerIndex];
+  if (!player) return deal;
   player.budget -= amount;
   player.picks.push({ item, price: amount });
   next.queue = next.queue.slice(1);
@@ -172,4 +181,10 @@ export function recordPurchase(
     price: amount,
   });
   return finishIfComplete(next);
+}
+
+/** Next starter index after a sale (wraps; skips nobody — UI picks first who can buy). */
+export function nextTurnIndex(playerCount: number, afterBuyer: number): number {
+  if (playerCount <= 0) return 0;
+  return (afterBuyer + 1) % playerCount;
 }

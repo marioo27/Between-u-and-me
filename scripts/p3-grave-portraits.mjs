@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const portraits = path.join(root, 'frontend/public/portraits');
-const malas = path.join(portraits, 'malas');
+const rejectsDir = path.join(portraits, 'rejects');
 const rawRoot = path.join(portraits, '_raw', 'p3');
 const FF =
   process.env.FFMPEG ||
@@ -75,7 +75,7 @@ const JOBS = [
   },
   {
     slug: 'audrey-hepburn',
-    bucket: 'otros',
+    bucket: 'other',
     name: 'Audrey Hepburn',
     oldFiles: ['otros/audrey-hepburn.jpg'],
     queries: [
@@ -86,9 +86,9 @@ const JOBS = [
   },
   {
     slug: 'lionel-messi',
-    bucket: 'deporte',
+    bucket: 'sports',
     name: 'Lionel Messi',
-    oldFiles: ['deporte/lionel-messi.jpg'],
+    oldFiles: ['sports/lionel-messi.jpg'],
     queries: [
       'Lionel Messi portrait press photo face 2024',
       'Leo Messi entrevista foto cara',
@@ -97,9 +97,9 @@ const JOBS = [
   },
   {
     slug: 'bad-bunny',
-    bucket: 'musica',
+    bucket: 'music',
     name: 'Bad Bunny',
-    oldFiles: ['musica/bad-bunny.jpg'],
+    oldFiles: ['music/bad-bunny.jpg'],
     queries: [
       'Bad Bunny Benito portrait press photo face 2024',
       'Bad Bunny cantante foto retrato cara',
@@ -250,12 +250,12 @@ async function urlsFor(job) {
 }
 
 function stashOld(relPaths) {
-  fs.mkdirSync(malas, { recursive: true });
+  fs.mkdirSync(rejectsDir, { recursive: true });
   for (const rel of relPaths) {
     const abs = path.join(portraits, rel);
     if (!fs.existsSync(abs)) continue;
     const base = path.basename(rel);
-    const dest = path.join(malas, `p3-${base}`);
+    const dest = path.join(rejectsDir, `p3-${base}`);
     try {
       fs.renameSync(abs, dest);
       console.log('MALAS', rel);
@@ -319,7 +319,7 @@ for (const r of results) {
   if (!r.ok) continue;
   const job = JOBS.find((j) => j.slug === r.slug);
   for (const rel of job?.oldFiles || []) {
-    const p = path.join(malas, `p3-${path.basename(rel)}`);
+    const p = path.join(rejectsDir, `p3-${path.basename(rel)}`);
     try {
       fs.unlinkSync(p);
     } catch {

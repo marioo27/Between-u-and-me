@@ -73,6 +73,12 @@ export class RoomShell implements OnInit, OnDestroy {
     if (err === ROOM_UNREACHABLE || /unreachable|Not connected/i.test(err)) {
       return this.t().roomConnectFailed;
     }
+    if (err === 'Room not found' || /sala no encontrada|room not found/i.test(err)) {
+      return this.t().roomNotFound;
+    }
+    if (/rate limited/i.test(err)) {
+      return this.t().roomRateLimited;
+    }
     return err;
   });
   protected readonly nameDraft = signal('');

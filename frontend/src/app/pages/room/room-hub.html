@@ -110,18 +110,21 @@
         </span>
         <h2 class="room__heading room__heading--center">{{ t().roomJoin }}</h2>
         <div class="room__join room__join--center">
-          <input
-            class="room__input"
-            type="text"
-            inputmode="text"
-            autocomplete="off"
-            autocapitalize="characters"
-            maxlength="6"
-            [value]="joinCode()"
-            [attr.placeholder]="t().roomCodePlaceholder"
-            (input)="joinCode.set($any($event.target).value.toUpperCase())"
-            (keydown.enter)="$event.preventDefault(); join()"
-          />
+          <label class="setup__field room__field">
+            <span class="setup__field-label">{{ t().roomCodeLabel }}</span>
+            <input
+              class="room__input"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              maxlength="6"
+              [value]="joinCode()"
+              [attr.placeholder]="t().roomCodePlaceholder"
+              (input)="joinCode.set($any($event.target).value.toUpperCase())"
+              (keydown.enter)="$event.preventDefault(); join()"
+            />
+          </label>
           <button type="button" class="die" [disabled]="busy()" (click)="join()">
             {{ t().roomJoinCta }}
           </button>

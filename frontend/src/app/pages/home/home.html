@@ -48,35 +48,52 @@
     </div>
   </section>
 
-  <section class="games" id="juegos" aria-labelledby="games-title">
+  <section class="games" id="games" aria-labelledby="games-title">
     <div class="container">
       <h2 id="games-title" class="display games__title">{{ t().homeGamesTitle }}</h2>
-      <div class="games__grid">
-        <article class="game-block">
-          <h3 class="display game-block__title">{{ t().homeNhieTitle }}</h3>
-          <p class="game-block__blurb">{{ t().homeNhieBlurb }}</p>
-          <a class="die" routerLink="/nhie">{{ t().homeNhiePlay }}</a>
-        </article>
-        <article class="game-block">
-          <h3 class="display game-block__title">{{ t().homeImpostorTitle }}</h3>
-          <p class="game-block__blurb">{{ t().homeImpostorBlurb }}</p>
-          <a class="die" routerLink="/impostor">{{ t().homeImpostorPlay }}</a>
-        </article>
-        <article class="game-block">
-          <h3 class="display game-block__title">{{ t().homeWhoamiTitle }}</h3>
-          <p class="game-block__blurb">{{ t().homeWhoamiBlurb }}</p>
-          <a class="die" routerLink="/whoami">{{ t().homeWhoamiPlay }}</a>
-        </article>
-        <article class="game-block">
-          <h3 class="display game-block__title">{{ t().homeCantanteTitle }}</h3>
-          <p class="game-block__blurb">{{ t().homeCantanteBlurb }}</p>
-          <a class="die" routerLink="/cantante">{{ t().homeCantantePlay }}</a>
-        </article>
-        <article class="game-block">
-          <h3 class="display game-block__title">{{ t().homeDraftTitle }}</h3>
-          <p class="game-block__blurb">{{ t().homeDraftBlurb }}</p>
-          <a class="die" routerLink="/draft">{{ t().homeDraftPlay }}</a>
-        </article>
+      <div
+        class="games-accordion"
+        role="list"
+        [attr.aria-label]="t().homeGamesTitle"
+      >
+        @for (game of accordionGames(); track game.id; let i = $index) {
+          <article
+            class="acc-panel"
+            [class.acc-panel--open]="accordionOpen() === i"
+            [attr.data-accent]="game.accent"
+            [attr.data-game]="game.id"
+            role="listitem"
+            (mouseenter)="openAccordion(i)"
+            (focusin)="openAccordion(i)"
+          >
+            <button
+              type="button"
+              class="acc-panel__hit"
+              [attr.aria-label]="game.title"
+              [attr.aria-expanded]="accordionOpen() === i"
+              [attr.aria-controls]="'acc-body-' + game.id"
+              (click)="toggleAccordion(i)"
+            >
+              <img
+                class="acc-panel__media"
+                [src]="game.image"
+                alt=""
+                width="640"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="acc-panel__scrim" aria-hidden="true"></span>
+              <span class="acc-panel__label display">{{ game.title }}</span>
+            </button>
+            <div class="acc-panel__body" [id]="'acc-body-' + game.id">
+              @if (accordionOpen() === i) {
+                <p class="acc-panel__blurb">{{ game.blurb }}</p>
+                <a class="die acc-panel__cta" [routerLink]="game.route">{{ game.play }}</a>
+              }
+            </div>
+          </article>
+        }
       </div>
     </div>
   </section>

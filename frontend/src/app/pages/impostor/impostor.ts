@@ -145,6 +145,15 @@ export class Impostor {
     return this.revealIndex() >= round.revealOrder.length - 1;
   });
 
+  protected readonly revealProgressLabel = computed(() => {
+    const round = this.round();
+    if (!round?.revealOrder.length) return '';
+    const current = Math.min(this.revealIndex() + 1, round.revealOrder.length);
+    return this.t()
+      .impostorRevealProgress.replace('{current}', String(current))
+      .replace('{total}', String(round.revealOrder.length));
+  });
+
   protected readonly impostorNames = computed(() => {
     const round = this.round();
     if (!round) return [];

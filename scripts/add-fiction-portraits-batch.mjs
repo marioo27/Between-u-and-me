@@ -14,7 +14,7 @@ import { fullManifest } from './whoami-400-manifest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const portraits = path.join(root, 'frontend/public/portraits');
-const ficcionDir = path.join(portraits, 'ficcion');
+const fictionDir = path.join(portraits, 'fiction');
 const rescueDir = path.join(portraits, '_audit_rescue');
 const rawRoot = path.join(portraits, '_raw', 'fiction-batch');
 
@@ -133,13 +133,13 @@ function loadBanks() {
 }
 
 function bankHasSlug(slug) {
-  const image = `/portraits/ficcion/${slug}.jpg`;
+  const image = `/portraits/fiction/${slug}.jpg`;
   const banks = loadBanks();
   return banks[0].data.some((e) => e.image === image);
 }
 
 function probeBars(file) {
-  const raw = path.join(ficcionDir, `_edge_${path.basename(file)}.raw`);
+  const raw = path.join(fictionDir, `_edge_${path.basename(file)}.raw`);
   const r = spawnSync(
     FF,
     ['-y', '-i', file, '-vf', 'scale=64:64,format=gray', '-frames:v', '1', '-f', 'rawvideo', raw],
@@ -217,11 +217,11 @@ function bakeOne(src, dest) {
 }
 
 function rescueBake() {
-  fs.mkdirSync(ficcionDir, { recursive: true });
+  fs.mkdirSync(fictionDir, { recursive: true });
   let ok = 0;
   for (const [file, slug] of Object.entries(RESCUE_MAP)) {
     const src = path.join(rescueDir, file);
-    const dest = path.join(ficcionDir, `${slug}.jpg`);
+    const dest = path.join(fictionDir, `${slug}.jpg`);
     if (!fs.existsSync(src)) {
       console.warn('MISS rescue', file);
       continue;
@@ -240,7 +240,7 @@ function rescueBake() {
   }
   // frodo from rescue if slug matches
   const frodoSrc = path.join(rescueDir, 'frodo.jpg');
-  if (fs.existsSync(frodoSrc) && bakeOne(frodoSrc, path.join(ficcionDir, 'frodo.jpg'))) {
+  if (fs.existsSync(frodoSrc) && bakeOne(frodoSrc, path.join(fictionDir, 'frodo.jpg'))) {
     console.log('RESCUE OK', 'frodo');
     ok += 1;
   }
@@ -362,7 +362,7 @@ async function candidatesFor(entry) {
 async function fetchBatch() {
   const limit = args.limit ? Number(args.limit) : 50;
   const slugs = FETCH_PRIORITY.filter((slug) => {
-    const dest = path.join(ficcionDir, `${slug}.jpg`);
+    const dest = path.join(fictionDir, `${slug}.jpg`);
     if (fs.existsSync(dest) && fs.statSync(dest).size > 8000) return false;
     if (bankHasSlug(slug)) return false;
     return bySlug[slug];
@@ -374,7 +374,7 @@ async function fetchBatch() {
 
   for (const slug of slugs) {
     const e = bySlug[slug];
-    const dest = path.join(ficcionDir, `${slug}.jpg`);
+    const dest = path.join(fictionDir, `${slug}.jpg`);
     const dir = path.join(rawRoot, slug);
     fs.mkdirSync(dir, { recursive: true });
     console.log('SEARCH', e.name, e.roleEs);
@@ -420,9 +420,9 @@ function wireBanks() {
 
   for (const slug of Object.keys(bySlug)) {
     const e = bySlug[slug];
-    if (e.bucket !== 'ficcion') continue;
-    const image = `/portraits/ficcion/${slug}.jpg`;
-    const abs = path.join(ficcionDir, `${slug}.jpg`);
+    if (e.bucket !== 'fiction') continue;
+    const image = `/portraits/fiction/${slug}.jpg`;
+    const abs = path.join(fictionDir, `${slug}.jpg`);
     if (!fs.existsSync(abs) || fs.statSync(abs).size < 8000) continue;
     if (existingImages.has(image)) continue;
     toAdd.push({ e, image });
@@ -430,7 +430,7 @@ function wireBanks() {
 
   // manifest fiction order
   const ficOrder = fullManifest()
-    .filter((x) => x.bucket === 'ficcion')
+    .filter((x) => x.bucket === 'fiction')
     .map((x) => x.slug);
   toAdd.sort((a, b) => ficOrder.indexOf(a.e.slug) - ficOrder.indexOf(b.e.slug));
 

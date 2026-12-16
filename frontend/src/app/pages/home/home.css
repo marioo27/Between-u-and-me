@@ -73,44 +73,230 @@
   font-size: var(--text-title);
 }
 
-.games__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--gap-columns);
-}
-
-.game-block {
+/* Image accordion — horizontal expand on desktop, stack on small screens */
+.games-accordion {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md);
-  padding: var(--space-lg);
+  align-items: stretch;
+  gap: 0.35rem;
+  height: clamp(22rem, 58vh, 32rem);
+  padding: 0.35rem;
   border: 2px solid var(--color-ink);
-  background: color-mix(in oklab, var(--color-paper) 88%, var(--surface-lift));
+  background: var(--color-ink);
   box-shadow: 4px 4px 0 var(--color-ink);
+  overflow: hidden;
 }
 
-.game-block .die {
-  align-self: stretch;
+.acc-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 3.25rem;
+  overflow: hidden;
+  isolation: isolate;
+  transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acc-panel--open {
+  flex: 5.5 1 0;
+  min-width: 12rem;
+}
+
+.acc-panel__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+
+.acc-panel__hit:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.acc-panel__media {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  text-align: center;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.04);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.game-block__title {
-  margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2rem);
+.acc-panel--open .acc-panel__media {
+  transform: scale(1);
 }
 
-.game-block__blurb {
+.acc-panel__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-ink) 15%, transparent) 0%,
+      color-mix(in oklab, var(--color-ink) 55%, transparent) 55%,
+      color-mix(in oklab, var(--color-ink) 88%, transparent) 100%
+    );
+  pointer-events: none;
+}
+
+.acc-panel[data-accent='cool'] .acc-panel__scrim {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-bill-cool) 25%, transparent) 0%,
+      color-mix(in oklab, var(--color-ink) 70%, transparent) 100%
+    );
+}
+
+.acc-panel[data-accent='warm'] .acc-panel__scrim {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-bill-warm) 30%, transparent) 0%,
+      color-mix(in oklab, var(--color-ink) 72%, transparent) 100%
+    );
+}
+
+.acc-panel[data-accent='fresh'] .acc-panel__scrim {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-bill-fresh) 28%, transparent) 0%,
+      color-mix(in oklab, var(--color-ink) 70%, transparent) 100%
+    );
+}
+
+.acc-panel__label {
+  position: absolute;
+  z-index: 2;
+  left: 0.65rem;
+  bottom: 0.75rem;
+  max-width: 100%;
   margin: 0;
-  flex: 1 1 auto;
-  max-width: 32ch;
-  line-height: 1.45;
+  padding: 0.15em 0.2em;
+  font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+  line-height: 1.05;
+  color: var(--color-paper);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-shadow: 0 1px 0 color-mix(in oklab, var(--color-ink) 55%, transparent);
+  transition:
+    writing-mode 0.35s ease,
+    transform 0.35s ease,
+    left 0.35s ease,
+    bottom 0.35s ease,
+    font-size 0.35s ease;
+  pointer-events: none;
+}
+
+.acc-panel--open .acc-panel__label {
+  left: 1rem;
+  bottom: auto;
+  top: 1rem;
+  writing-mode: horizontal-tb;
+  transform: none;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  max-width: 12ch;
+  background: color-mix(in oklab, var(--color-paper) 58%, transparent);
+  color: var(--color-ink);
+  box-shadow:
+    0.12em 0 0 color-mix(in oklab, var(--color-paper) 58%, transparent),
+    -0.12em 0 0 color-mix(in oklab, var(--color-paper) 58%, transparent);
+  text-shadow: none;
+}
+
+.acc-panel[data-game='impostor'] .acc-panel__media {
+  /* Cover + zoom like the other panels; bias to neon + pointing hands */
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.acc-panel[data-game='whoami'] .acc-panel__media {
+  object-position: center 22%;
+}
+
+.acc-panel__body {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  opacity: 0;
+  transform: translateY(0.6rem);
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease 0.08s,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+
+.acc-panel--open .acc-panel__body {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.acc-panel__blurb {
+  margin: 0;
+  max-width: 28ch;
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--color-paper);
+  text-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 60%, transparent);
+}
+
+.acc-panel__cta {
+  justify-self: start;
+  max-width: 100%;
 }
 
 @media (max-width: 40rem) {
-  .games__grid {
-    grid-template-columns: 1fr;
+  .games-accordion {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+  }
+
+  .acc-panel {
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 3.75rem;
+    transition: min-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .acc-panel--open {
+    min-height: 22rem;
+  }
+
+  .acc-panel__label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    left: 0.85rem;
+    bottom: 0.7rem;
+    font-size: var(--text-title);
+  }
+
+  .acc-panel--open .acc-panel__label {
+    top: 0.85rem;
+    bottom: auto;
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-panel,
+  .acc-panel__media,
+  .acc-panel__label,
+  .acc-panel__body {
+    transition: none;
   }
 }
 

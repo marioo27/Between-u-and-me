@@ -11,7 +11,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/daddy-yankee.jpg",
+        "value": "/portraits/music/daddy-yankee.jpg",
         "region": [
           0.62,
           0.18,
@@ -21,10 +21,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/daddy-yankee.jpg"
+        "value": "/portraits/music/daddy-yankee.jpg"
       }
     ],
-    "image": "/portraits/musica/daddy-yankee.jpg"
+    "image": "/portraits/music/daddy-yankee.jpg"
   },
   {
     "realName": "Abel Makkonen Tesfaye",
@@ -39,7 +39,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/the-weeknd.jpg",
+        "value": "/portraits/music/the-weeknd.jpg",
         "region": [
           0.55,
           0.12,
@@ -49,10 +49,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/the-weeknd.jpg"
+        "value": "/portraits/music/the-weeknd.jpg"
       }
     ],
-    "image": "/portraits/musica/the-weeknd.jpg"
+    "image": "/portraits/music/the-weeknd.jpg"
   },
   {
     "realName": "Benito Antonio Martínez Ocasio",
@@ -66,7 +66,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/bad-bunny.jpg",
+        "value": "/portraits/music/bad-bunny.jpg",
         "region": [
           0.58,
           0.15,
@@ -76,10 +76,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/bad-bunny.jpg"
+        "value": "/portraits/music/bad-bunny.jpg"
       }
     ],
-    "image": "/portraits/musica/bad-bunny.jpg"
+    "image": "/portraits/music/bad-bunny.jpg"
   },
   {
     "realName": "Mauro Ezequiel Lombardo",
@@ -93,7 +93,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/duki.jpg",
+        "value": "/portraits/music/duki.jpg",
         "region": [
           0.5,
           0.2,
@@ -103,10 +103,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/duki.jpg"
+        "value": "/portraits/music/duki.jpg"
       }
     ],
-    "image": "/portraits/musica/duki.jpg"
+    "image": "/portraits/music/duki.jpg"
   },
   {
     "realName": "Marshall Bruce Mathers III",
@@ -121,7 +121,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/eminem.jpg",
+        "value": "/portraits/music/eminem.jpg",
         "region": [
           0.48,
           0.12,
@@ -131,10 +131,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/eminem.jpg"
+        "value": "/portraits/music/eminem.jpg"
       }
     ],
-    "image": "/portraits/musica/eminem.jpg"
+    "image": "/portraits/music/eminem.jpg"
   },
   {
     "realName": "Stefani Joanne Angelina Germanotta",
@@ -149,7 +149,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/lady-gaga.jpg",
+        "value": "/portraits/music/lady-gaga.jpg",
         "region": [
           0.55,
           0.1,
@@ -159,10 +159,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/lady-gaga.jpg"
+        "value": "/portraits/music/lady-gaga.jpg"
       }
     ],
-    "image": "/portraits/musica/lady-gaga.jpg"
+    "image": "/portraits/music/lady-gaga.jpg"
   },
   {
     "realName": "Elizabeth Woolridge Grant",
@@ -177,7 +177,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/lana-del-rey.jpg",
+        "value": "/portraits/music/lana-del-rey.jpg",
         "region": [
           0.5,
           0.15,
@@ -187,10 +187,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/lana-del-rey.jpg"
+        "value": "/portraits/music/lana-del-rey.jpg"
       }
     ],
-    "image": "/portraits/musica/lana-del-rey.jpg"
+    "image": "/portraits/music/lana-del-rey.jpg"
   },
   {
     "realName": "Amala Ratna Zandile Dlamini",
@@ -205,7 +205,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/doja-cat.jpg",
+        "value": "/portraits/music/doja-cat.jpg",
         "region": [
           0.52,
           0.14,
@@ -215,10 +215,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/doja-cat.jpg"
+        "value": "/portraits/music/doja-cat.jpg"
       }
     ],
-    "image": "/portraits/musica/doja-cat.jpg"
+    "image": "/portraits/music/doja-cat.jpg"
   },
   {
     "realName": "Belcalis Marlenis Almánzar",
@@ -233,7 +233,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/cardi-b.jpg",
+        "value": "/portraits/music/cardi-b.jpg",
         "region": [
           0.55,
           0.12,
@@ -243,10 +243,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/cardi-b.jpg"
+        "value": "/portraits/music/cardi-b.jpg"
       }
     ],
-    "image": "/portraits/musica/cardi-b.jpg"
+    "image": "/portraits/music/cardi-b.jpg"
   },
   {
     "realName": "Alecia Beth Moore",
@@ -261,7 +261,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/pink.jpg",
+        "value": "/portraits/music/pink.jpg",
         "region": [
           0.5,
           0.1,
@@ -271,10 +271,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/pink.jpg"
+        "value": "/portraits/music/pink.jpg"
       }
     ],
-    "image": "/portraits/musica/pink.jpg"
+    "image": "/portraits/music/pink.jpg"
   },
   {
     "realName": "Katheryn Elizabeth Hudson",
@@ -288,7 +288,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/katy-perry.jpg",
+        "value": "/portraits/music/katy-perry.jpg",
         "region": [
           0.52,
           0.12,
@@ -298,10 +298,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/katy-perry.jpg"
+        "value": "/portraits/music/katy-perry.jpg"
       }
     ],
-    "image": "/portraits/musica/katy-perry.jpg"
+    "image": "/portraits/music/katy-perry.jpg"
   },
   {
     "realName": "Onika Tanya Maraj",
@@ -316,7 +316,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/nicki-minaj.jpg",
+        "value": "/portraits/music/nicki-minaj.jpg",
         "region": [
           0.55,
           0.1,
@@ -326,10 +326,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/nicki-minaj.jpg"
+        "value": "/portraits/music/nicki-minaj.jpg"
       }
     ],
-    "image": "/portraits/musica/nicki-minaj.jpg"
+    "image": "/portraits/music/nicki-minaj.jpg"
   },
   {
     "realName": "Austin Richard Post",
@@ -344,7 +344,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/post-malone.jpg",
+        "value": "/portraits/music/post-malone.jpg",
         "region": [
           0.48,
           0.18,
@@ -354,10 +354,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/post-malone.jpg"
+        "value": "/portraits/music/post-malone.jpg"
       }
     ],
-    "image": "/portraits/musica/post-malone.jpg"
+    "image": "/portraits/music/post-malone.jpg"
   },
   {
     "realName": "Peter Gene Hernandez",
@@ -371,7 +371,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/bruno-mars.jpg",
+        "value": "/portraits/music/bruno-mars.jpg",
         "region": [
           0.5,
           0.12,
@@ -381,10 +381,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/bruno-mars.jpg"
+        "value": "/portraits/music/bruno-mars.jpg"
       }
     ],
-    "image": "/portraits/musica/bruno-mars.jpg"
+    "image": "/portraits/music/bruno-mars.jpg"
   },
   {
     "realName": "Adele Laurie Blue Adkins",
@@ -398,7 +398,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/adele.jpg",
+        "value": "/portraits/music/adele.jpg",
         "region": [
           0.5,
           0.12,
@@ -408,10 +408,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/adele.jpg"
+        "value": "/portraits/music/adele.jpg"
       }
     ],
-    "image": "/portraits/musica/adele.jpg"
+    "image": "/portraits/music/adele.jpg"
   },
   {
     "realName": "Destiny Hope Cyrus",
@@ -426,7 +426,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/miley-cyrus.jpg",
+        "value": "/portraits/music/miley-cyrus.jpg",
         "region": [
           0.52,
           0.14,
@@ -436,10 +436,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/miley-cyrus.jpg"
+        "value": "/portraits/music/miley-cyrus.jpg"
       }
     ],
-    "image": "/portraits/musica/miley-cyrus.jpg"
+    "image": "/portraits/music/miley-cyrus.jpg"
   },
   {
     "realName": "Daniel Heredia Vidal",
@@ -454,7 +454,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/rels-b.jpg",
+        "value": "/portraits/music/rels-b.jpg",
         "region": [
           0.5,
           0.15,
@@ -464,10 +464,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/rels-b.jpg"
+        "value": "/portraits/music/rels-b.jpg"
       }
     ],
-    "image": "/portraits/musica/rels-b.jpg"
+    "image": "/portraits/music/rels-b.jpg"
   },
   {
     "realName": "Antón Álvarez Alfaro",
@@ -483,7 +483,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/c-tangana.jpg",
+        "value": "/portraits/music/c-tangana.jpg",
         "region": [
           0.48,
           0.12,
@@ -493,10 +493,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/c-tangana.jpg"
+        "value": "/portraits/music/c-tangana.jpg"
       }
     ],
-    "image": "/portraits/musica/c-tangana.jpg"
+    "image": "/portraits/music/c-tangana.jpg"
   },
   {
     "realName": "Alba Farelo Solé",
@@ -510,7 +510,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/bad-gyal.jpg",
+        "value": "/portraits/music/bad-gyal.jpg",
         "region": [
           0.55,
           0.12,
@@ -520,10 +520,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/bad-gyal.jpg"
+        "value": "/portraits/music/bad-gyal.jpg"
       }
     ],
-    "image": "/portraits/musica/bad-gyal.jpg"
+    "image": "/portraits/music/bad-gyal.jpg"
   },
   {
     "realName": "Sergio Aimar Castellano",
@@ -537,7 +537,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/la-pantera.jpg",
+        "value": "/portraits/music/la-pantera.jpg",
         "region": [
           0.5,
           0.15,
@@ -547,10 +547,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/la-pantera.jpg"
+        "value": "/portraits/music/la-pantera.jpg"
       }
     ],
-    "image": "/portraits/musica/la-pantera.jpg"
+    "image": "/portraits/music/la-pantera.jpg"
   },
   {
     "realName": "Salomón Villada Hoyos",
@@ -565,7 +565,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/feid.jpg",
+        "value": "/portraits/music/feid.jpg",
         "region": [
           0.52,
           0.14,
@@ -575,10 +575,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/feid.jpg"
+        "value": "/portraits/music/feid.jpg"
       }
     ],
-    "image": "/portraits/musica/feid.jpg"
+    "image": "/portraits/music/feid.jpg"
   },
   {
     "realName": "Emmanuel Gazmey Santiago",
@@ -593,7 +593,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/anuel-aa.jpg",
+        "value": "/portraits/music/anuel-aa.jpg",
         "region": [
           0.5,
           0.12,
@@ -603,10 +603,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/anuel-aa.jpg"
+        "value": "/portraits/music/anuel-aa.jpg"
       }
     ],
-    "image": "/portraits/musica/anuel-aa.jpg"
+    "image": "/portraits/music/anuel-aa.jpg"
   },
   {
     "realName": "Carlos Efrén Reyes Rosado",
@@ -620,7 +620,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/farruko.jpg",
+        "value": "/portraits/music/farruko.jpg",
         "region": [
           0.52,
           0.14,
@@ -630,10 +630,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/farruko.jpg"
+        "value": "/portraits/music/farruko.jpg"
       }
     ],
-    "image": "/portraits/musica/farruko.jpg"
+    "image": "/portraits/music/farruko.jpg"
   },
   {
     "realName": "Nick Rivera Caminero",
@@ -647,7 +647,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/nicky-jam.jpg",
+        "value": "/portraits/music/nicky-jam.jpg",
         "region": [
           0.5,
           0.12,
@@ -657,10 +657,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/nicky-jam.jpg"
+        "value": "/portraits/music/nicky-jam.jpg"
       }
     ],
-    "image": "/portraits/musica/nicky-jam.jpg"
+    "image": "/portraits/music/nicky-jam.jpg"
   },
   {
     "realName": "Raúl Alejandro Ocasio Ruiz",
@@ -675,7 +675,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/rauw-alejandro.jpg",
+        "value": "/portraits/music/rauw-alejandro.jpg",
         "region": [
           0.52,
           0.1,
@@ -685,10 +685,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/rauw-alejandro.jpg"
+        "value": "/portraits/music/rauw-alejandro.jpg"
       }
     ],
-    "image": "/portraits/musica/rauw-alejandro.jpg"
+    "image": "/portraits/music/rauw-alejandro.jpg"
   },
   {
     "realName": "Mateo Palacios Corazzina",
@@ -702,7 +702,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/trueno.jpg",
+        "value": "/portraits/music/trueno.jpg",
         "region": [
           0.5,
           0.15,
@@ -712,10 +712,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/trueno.jpg"
+        "value": "/portraits/music/trueno.jpg"
       }
     ],
-    "image": "/portraits/musica/trueno.jpg"
+    "image": "/portraits/music/trueno.jpg"
   },
   {
     "realName": "Alejo Acosta",
@@ -731,7 +731,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/ysy-a.jpg",
+        "value": "/portraits/music/ysy-a.jpg",
         "region": [
           0.5,
           0.14,
@@ -741,10 +741,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/ysy-a.jpg"
+        "value": "/portraits/music/ysy-a.jpg"
       }
     ],
-    "image": "/portraits/musica/ysy-a.jpg"
+    "image": "/portraits/music/ysy-a.jpg"
   },
   {
     "realName": "Santiago Alvarado",
@@ -759,7 +759,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/neo-pistea.jpg",
+        "value": "/portraits/music/neo-pistea.jpg",
         "region": [
           0.48,
           0.12,
@@ -769,10 +769,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/neo-pistea.jpg"
+        "value": "/portraits/music/neo-pistea.jpg"
       }
     ],
-    "image": "/portraits/musica/neo-pistea.jpg"
+    "image": "/portraits/music/neo-pistea.jpg"
   },
   {
     "realName": "Gonzalo Julián Conde",
@@ -787,7 +787,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/bizarrap.jpg",
+        "value": "/portraits/music/bizarrap.jpg",
         "region": [
           0.5,
           0.18,
@@ -797,10 +797,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/bizarrap.jpg"
+        "value": "/portraits/music/bizarrap.jpg"
       }
     ],
-    "image": "/portraits/musica/bizarrap.jpg"
+    "image": "/portraits/music/bizarrap.jpg"
   },
   {
     "realName": "Carolina Giraldo Navarro",
@@ -816,7 +816,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/karol-g.jpg",
+        "value": "/portraits/music/karol-g.jpg",
         "region": [
           0.52,
           0.12,
@@ -826,10 +826,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/karol-g.jpg"
+        "value": "/portraits/music/karol-g.jpg"
       }
     ],
-    "image": "/portraits/musica/karol-g.jpg"
+    "image": "/portraits/music/karol-g.jpg"
   },
   {
     "realName": "Carlos Vázquez",
@@ -845,7 +845,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/cruz-cafune.jpg",
+        "value": "/portraits/music/cruz-cafune.jpg",
         "region": [
           0.5,
           0.14,
@@ -855,10 +855,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/cruz-cafune.jpg"
+        "value": "/portraits/music/cruz-cafune.jpg"
       }
     ],
-    "image": "/portraits/musica/cruz-cafune.jpg"
+    "image": "/portraits/music/cruz-cafune.jpg"
   },
   {
     "realName": "Elohim Berrocal Fraczek",
@@ -872,7 +872,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/dellafuente.jpg",
+        "value": "/portraits/music/dellafuente.jpg",
         "region": [
           0.5,
           0.12,
@@ -882,10 +882,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/dellafuente.jpg"
+        "value": "/portraits/music/dellafuente.jpg"
       }
     ],
-    "image": "/portraits/musica/dellafuente.jpg"
+    "image": "/portraits/music/dellafuente.jpg"
   },
   {
     "realName": "Cristian García",
@@ -900,7 +900,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/hard-gz.jpg",
+        "value": "/portraits/music/hard-gz.jpg",
         "region": [
           0.5,
           0.14,
@@ -910,10 +910,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/hard-gz.jpg"
+        "value": "/portraits/music/hard-gz.jpg"
       }
     ],
-    "image": "/portraits/musica/hard-gz.jpg"
+    "image": "/portraits/music/hard-gz.jpg"
   },
   {
     "realName": "Mohamed Achraf",
@@ -929,7 +929,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/beny-jr.jpg",
+        "value": "/portraits/music/beny-jr.jpg",
         "region": [
           0.5,
           0.12,
@@ -939,10 +939,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/beny-jr.jpg"
+        "value": "/portraits/music/beny-jr.jpg"
       }
     ],
-    "image": "/portraits/musica/beny-jr.jpg"
+    "image": "/portraits/music/beny-jr.jpg"
   },
   {
     "realName": "José Carlos Reyes",
@@ -957,7 +957,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/jc-reyes.jpg",
+        "value": "/portraits/music/jc-reyes.jpg",
         "region": [
           0.5,
           0.12,
@@ -967,10 +967,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/jc-reyes.jpg"
+        "value": "/portraits/music/jc-reyes.jpg"
       }
     ],
-    "image": "/portraits/musica/jc-reyes.jpg"
+    "image": "/portraits/music/jc-reyes.jpg"
   },
   {
     "realName": "Jorge Escafre",
@@ -985,7 +985,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/recycled-j.jpg",
+        "value": "/portraits/music/recycled-j.jpg",
         "region": [
           0.5,
           0.14,
@@ -995,10 +995,10 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/recycled-j.jpg"
+        "value": "/portraits/music/recycled-j.jpg"
       }
     ],
-    "image": "/portraits/musica/recycled-j.jpg"
+    "image": "/portraits/music/recycled-j.jpg"
   },
   {
     "realName": "José Javier Martínez",
@@ -1012,7 +1012,7 @@
       },
       {
         "type": "crop",
-        "value": "/portraits/musica/saiko.jpg",
+        "value": "/portraits/music/saiko.jpg",
         "region": [
           0.5,
           0.14,
@@ -1022,9 +1022,9 @@
       },
       {
         "type": "silhouette",
-        "value": "/portraits/musica/saiko.jpg"
+        "value": "/portraits/music/saiko.jpg"
       }
     ],
-    "image": "/portraits/musica/saiko.jpg"
+    "image": "/portraits/music/saiko.jpg"
   }
 ]

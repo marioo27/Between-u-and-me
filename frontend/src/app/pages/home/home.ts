@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../../core/i18n/i18n';
 import { PreferencesService } from '../../core/preferences/preferences';
@@ -6,6 +6,40 @@ import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
+
+/** Home game covers. Dedicated art under /brand/games/; portraits as placeholders until covers land. */
+const GAME_ACCORDION = [
+  {
+    id: 'nhie',
+    route: '/nhie',
+    image: '/portraits/fiction/joey-tribbiani.jpg',
+    accent: 'cool',
+  },
+  {
+    id: 'impostor',
+    route: '/impostor',
+    image: '/brand/games/impostor.jpg',
+    accent: 'ink',
+  },
+  {
+    id: 'whoami',
+    route: '/whoami',
+    image: '/brand/games/whoami.jpg',
+    accent: 'warm',
+  },
+  {
+    id: 'cantante',
+    route: '/cantante',
+    image: '/portraits/music/bad-gyal.jpg',
+    accent: 'fresh',
+  },
+  {
+    id: 'draft',
+    route: '/draft',
+    image: '/portraits/sports/kylian-mbappe.jpg',
+    accent: 'cool',
+  },
+] as const;
 
 @Component({
   imports: [RouterLink, SiteMenu, GameAtmosphere],
@@ -20,6 +54,7 @@ import { SiteMenu } from '../../shared/site-menu/site-menu';
 })
 export class Home {
   private readonly prefs = inject(PreferencesService);
+  private readonly i18n = inject(I18nService);
   protected readonly atm = computed(() => {
     const base = GAME_ATMOSPHERE.home;
     return { ...base, ...surfaceForTheme(base.paper, base.ink, this.prefs.prefs().theme) };
@@ -27,5 +62,35 @@ export class Home {
   protected readonly markSrc = computed(() =>
     this.prefs.prefs().theme === 'dark' ? '/brand/mark.png' : '/brand/mark-paper.png',
   );
-  protected readonly t = inject(I18nService).t;
+  protected readonly t = this.i18n.t;
+
+  protected readonly accordionOpen = signal(0);
+
+  protected readonly accordionGames = computed(() => {
+    const t = this.t();
+    const copy: Record<(typeof GAME_ACCORDION)[number]['id'], { title: string; blurb: string; play: string }> = {
+      nhie: { title: t.homeNhieTitle, blurb: t.homeNhieBlurb, play: t.homeNhiePlay },
+      impostor: {
+        title: t.homeImpostorTitle,
+        blurb: t.homeImpostorBlurb,
+        play: t.homeImpostorPlay,
+      },
+      whoami: { title: t.homeWhoamiTitle, blurb: t.homeWhoamiBlurb, play: t.homeWhoamiPlay },
+      cantante: {
+        title: t.homeCantanteTitle,
+        blurb: t.homeCantanteBlurb,
+        play: t.homeCantantePlay,
+      },
+      draft: { title: t.homeDraftTitle, blurb: t.homeDraftBlurb, play: t.homeDraftPlay },
+    };
+    return GAME_ACCORDION.map((g) => ({ ...g, ...copy[g.id] }));
+  });
+
+  protected openAccordion(index: number): void {
+    this.accordionOpen.set(index);
+  }
+
+  protected toggleAccordion(index: number): void {
+    this.accordionOpen.update((cur) => (cur === index ? cur : index));
+  }
 }

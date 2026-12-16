@@ -341,7 +341,7 @@
 .prompt-card__text {
   margin: var(--space-md) 0 0;
   max-width: 18ch;
-  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.25rem, 3.6vw, 2.5rem);
   color: var(--color-ink);
   /* Keep glyphs on teal even over the moss corner */
   box-decoration-break: clone;
@@ -413,7 +413,7 @@
 
   .prompt-card__text {
     max-width: none;
-    font-size: clamp(1.35rem, 6.2vw, 1.85rem);
+    font-size: clamp(1.25rem, 6.2vw, 1.85rem);
   }
 
   .prompt-card__row {

@@ -36,20 +36,25 @@
         <section class="setup__block">
           <h2 class="setup__heading">{{ t().impostorPlayers }}</h2>
           <div class="setup__add">
-            <input
-              class="setup__input"
-              type="text"
-              [value]="nameDraft()"
-              [attr.placeholder]="t().impostorNamePlaceholder"
-              (input)="onNameInput($any($event.target).value)"
-              (keydown.enter)="$event.preventDefault(); addName()"
-            />
+            <label class="setup__field">
+              <span class="setup__field-label">{{ t().playerNameLabel }}</span>
+              <input
+                class="setup__input"
+                type="text"
+                maxlength="20"
+                [value]="nameDraft()"
+                [attr.placeholder]="t().impostorNamePlaceholder"
+                (input)="onNameInput($any($event.target).value)"
+                (keydown.enter)="$event.preventDefault(); addName()"
+              />
+            </label>
             <button type="button" class="die setup__add-btn" (click)="addName()">
               {{ t().impostorAdd }}
             </button>
           </div>
           <app-player-setup-list
             [players]="players()"
+            [emptyLabel]="t().playerListEmpty"
             [reorderLabel]="t().impostorReorder"
             [removeLabel]="t().impostorRemove"
             (rename)="renamePlayer($event)"
@@ -57,7 +62,7 @@
             (reorder)="reorderPlayers($event)"
           />
           @if (players().length < 3) {
-            <p class="setup__note">{{ t().impostorNeedPlayers }}</p>
+            <p class="setup__note" id="impostor-need-players">{{ t().impostorNeedPlayers }}</p>
           }
         </section>
 
@@ -165,7 +170,13 @@
           </label>
         </section>
 
-        <button type="button" class="die setup__start" [disabled]="!canStart()" (click)="startRound()">
+        <button
+          type="button"
+          class="die setup__start"
+          [disabled]="!canStart()"
+          [attr.aria-describedby]="players().length < 3 ? 'impostor-need-players' : null"
+          (click)="startRound()"
+        >
           {{ t().impostorStart }}
         </button>
       </div>
@@ -173,6 +184,7 @@
 
     @if (phase() === 'reveal' && currentPlayer(); as player) {
       <div class="reveal">
+        <p class="reveal__progress">{{ revealProgressLabel() }}</p>
         <p class="reveal__pass">{{ t().impostorPassTo }}</p>
         <p class="display reveal__name">{{ player.name.length ? player.name : '·' }}</p>
 
@@ -216,11 +228,15 @@
           </span>
         </button>
 
+        @if (!hasRevealed()) {
+          <p class="setup__note" id="impostor-hold-hint">{{ t().impostorHoldBeforeNext }}</p>
+        }
         @if (isLastReveal()) {
           <button
             type="button"
             class="die"
             [disabled]="!hasRevealed()"
+            [attr.aria-describedby]="!hasRevealed() ? 'impostor-hold-hint' : null"
             (click)="goStartGame()"
           >
             {{ t().impostorStartGame }}
@@ -230,6 +246,7 @@
             type="button"
             class="die"
             [disabled]="!hasRevealed()"
+            [attr.aria-describedby]="!hasRevealed() ? 'impostor-hold-hint' : null"
             (click)="nextReveal()"
           >
             {{ t().impostorNext }}

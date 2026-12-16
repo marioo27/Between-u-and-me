@@ -35,6 +35,8 @@ export class PlayerSetupList {
   readonly reorderLabel = input.required<string>();
   /** Accessible label for the remove (×) control. */
   readonly removeLabel = input.required<string>();
+  /** Shown when the list has no players yet. */
+  readonly emptyLabel = input('');
   /** When false, rows are read-only (guests in a room lobby). */
   readonly editable = input(true);
 

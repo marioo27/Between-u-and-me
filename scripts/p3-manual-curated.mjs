@@ -22,7 +22,7 @@ const CURATED = [
     ],
   },
   {
-    dest: 'deporte/lionel-messi.jpg',
+    dest: 'sports/lionel-messi.jpg',
     urls: [
       'https://media.diariouno.com.ar/p/ccb2068e69ad51c71009d9b6d3bac2b3/adjuntos/298/imagenes/009/652/0009652882/1200x0/smart/lionel-messi-camiseta-argentina.jpg',
       'https://elintransigente.com/wp-content/uploads/2022/11/Messi-Argentina-1.jpg',
@@ -30,7 +30,7 @@ const CURATED = [
     ],
   },
   {
-    dest: 'musica/bad-bunny.jpg',
+    dest: 'music/bad-bunny.jpg',
     urls: [
       'https://imagenes.20minutos.es/files/image_1920_1080/uploads/imagenes/2023/03/09/bad-bunny.jpeg',
       'https://www.homosensual.com/wp-content/uploads/2022/09/bad-bunny-retrato.jpg',

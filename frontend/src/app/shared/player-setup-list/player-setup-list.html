@@ -1,3 +1,6 @@
+@if (players().length === 0 && emptyLabel()) {
+  <p class="player-list__empty">{{ emptyLabel() }}</p>
+}
 <ul class="player-list" #list>
   @for (player of players(); track player.id) {
     <li
