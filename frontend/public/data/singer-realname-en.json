@@ -1,0 +1,1030 @@
+[
+  {
+    "realName": "Ramón Luis Ayala Rodríguez",
+    "answers": [
+      "Daddy Yankee"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "He started on Puerto Rican underground cassettes long before stadium tours."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/daddy-yankee.jpg",
+        "region": [
+          0.62,
+          0.18,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/daddy-yankee.jpg"
+      }
+    ],
+    "image": "/portraits/musica/daddy-yankee.jpg"
+  },
+  {
+    "realName": "Abel Makkonen Tesfaye",
+    "answers": [
+      "The Weeknd",
+      "Weeknd"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "His alias sounds like a misspelled weekend on purpose."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/the-weeknd.jpg",
+        "region": [
+          0.55,
+          0.12,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/the-weeknd.jpg"
+      }
+    ],
+    "image": "/portraits/musica/the-weeknd.jpg"
+  },
+  {
+    "realName": "Benito Antonio Martínez Ocasio",
+    "answers": [
+      "Bad Bunny"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Before the hits, he bagged groceries in Vega Baja."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/bad-bunny.jpg",
+        "region": [
+          0.58,
+          0.15,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/bad-bunny.jpg"
+      }
+    ],
+    "image": "/portraits/musica/bad-bunny.jpg"
+  },
+  {
+    "realName": "Mauro Ezequiel Lombardo",
+    "answers": [
+      "Duki"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "He started freestyling in a Buenos Aires plaza; the crowd stuck him with the nickname."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/duki.jpg",
+        "region": [
+          0.5,
+          0.2,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/duki.jpg"
+      }
+    ],
+    "image": "/portraits/musica/duki.jpg"
+  },
+  {
+    "realName": "Marshall Bruce Mathers III",
+    "answers": [
+      "Eminem",
+      "Slim Shady"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "He grew up between Detroit and a blond alter ego who insults everyone."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/eminem.jpg",
+        "region": [
+          0.48,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/eminem.jpg"
+      }
+    ],
+    "image": "/portraits/musica/eminem.jpg"
+  },
+  {
+    "realName": "Stefani Joanne Angelina Germanotta",
+    "answers": [
+      "Lady Gaga",
+      "Gaga"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "The stage surname came from a Queen song."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/lady-gaga.jpg",
+        "region": [
+          0.55,
+          0.1,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/lady-gaga.jpg"
+      }
+    ],
+    "image": "/portraits/musica/lady-gaga.jpg"
+  },
+  {
+    "realName": "Elizabeth Woolridge Grant",
+    "answers": [
+      "Lana Del Rey",
+      "Lana del Rey"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Before noir-pop fame, she cut East Coast demos under another name."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/lana-del-rey.jpg",
+        "region": [
+          0.5,
+          0.15,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/lana-del-rey.jpg"
+      }
+    ],
+    "image": "/portraits/musica/lana-del-rey.jpg"
+  },
+  {
+    "realName": "Amala Ratna Zandile Dlamini",
+    "answers": [
+      "Doja Cat",
+      "Doja"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "The nickname comes from a plant and an old internet meme."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/doja-cat.jpg",
+        "region": [
+          0.52,
+          0.14,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/doja-cat.jpg"
+      }
+    ],
+    "image": "/portraits/musica/doja-cat.jpg"
+  },
+  {
+    "realName": "Belcalis Marlenis Almánzar",
+    "answers": [
+      "Cardi B",
+      "Cardi"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "She went from Bronx reality TV and social clips to topping global charts."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/cardi-b.jpg",
+        "region": [
+          0.55,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/cardi-b.jpg"
+      }
+    ],
+    "image": "/portraits/musica/cardi-b.jpg"
+  },
+  {
+    "realName": "Alecia Beth Moore",
+    "answers": [
+      "P!nk",
+      "Pink"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Hair color gave her the alias while she was still playing clubs."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/pink.jpg",
+        "region": [
+          0.5,
+          0.1,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/pink.jpg"
+      }
+    ],
+    "image": "/portraits/musica/pink.jpg"
+  },
+  {
+    "realName": "Katheryn Elizabeth Hudson",
+    "answers": [
+      "Katy Perry"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "She changed surnames so she would not be mixed up with another Christian singer in the family."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/katy-perry.jpg",
+        "region": [
+          0.52,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/katy-perry.jpg"
+      }
+    ],
+    "image": "/portraits/musica/katy-perry.jpg"
+  },
+  {
+    "realName": "Onika Tanya Maraj",
+    "answers": [
+      "Nicki Minaj",
+      "Minaj"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Born in Trinidad and raised in Queens; the stage surname twists the real one."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/nicki-minaj.jpg",
+        "region": [
+          0.55,
+          0.1,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/nicki-minaj.jpg"
+      }
+    ],
+    "image": "/portraits/musica/nicki-minaj.jpg"
+  },
+  {
+    "realName": "Austin Richard Post",
+    "answers": [
+      "Post Malone",
+      "Post"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "His real surname is so short he made it the first half of the alias."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/post-malone.jpg",
+        "region": [
+          0.48,
+          0.18,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/post-malone.jpg"
+      }
+    ],
+    "image": "/portraits/musica/post-malone.jpg"
+  },
+  {
+    "realName": "Peter Gene Hernandez",
+    "answers": [
+      "Bruno Mars"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "At home they called him Bruno; Mars came later, from outer space vibes."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/bruno-mars.jpg",
+        "region": [
+          0.5,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/bruno-mars.jpg"
+      }
+    ],
+    "image": "/portraits/musica/bruno-mars.jpg"
+  },
+  {
+    "realName": "Adele Laurie Blue Adkins",
+    "answers": [
+      "Adele"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "She goes by the first name only; the middle ones almost never make posters."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/adele.jpg",
+        "region": [
+          0.5,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/adele.jpg"
+      }
+    ],
+    "image": "/portraits/musica/adele.jpg"
+  },
+  {
+    "realName": "Destiny Hope Cyrus",
+    "answers": [
+      "Miley Cyrus",
+      "Miley"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "As a kid she smiled so much that home invented another name for her."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/miley-cyrus.jpg",
+        "region": [
+          0.52,
+          0.14,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/miley-cyrus.jpg"
+      }
+    ],
+    "image": "/portraits/musica/miley-cyrus.jpg"
+  },
+  {
+    "realName": "Daniel Heredia Vidal",
+    "answers": [
+      "Rels B",
+      "Rels"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Soft-voiced Mallorcan; the alias looks like a made-up license plate."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/rels-b.jpg",
+        "region": [
+          0.5,
+          0.15,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/rels-b.jpg"
+      }
+    ],
+    "image": "/portraits/musica/rels-b.jpg"
+  },
+  {
+    "realName": "Antón Álvarez Alfaro",
+    "answers": [
+      "C. Tangana",
+      "C Tangana",
+      "Pucho"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Before the current moniker, he tagged tracks with a Madrid barrio nickname."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/c-tangana.jpg",
+        "region": [
+          0.48,
+          0.12,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/c-tangana.jpg"
+      }
+    ],
+    "image": "/portraits/musica/c-tangana.jpg"
+  },
+  {
+    "realName": "Alba Farelo Solé",
+    "answers": [
+      "Bad Gyal"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Catalan artist who mixed dancehall with Catalan; the alias sounds like Caribbean patois."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/bad-gyal.jpg",
+        "region": [
+          0.55,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/bad-gyal.jpg"
+      }
+    ],
+    "image": "/portraits/musica/bad-gyal.jpg"
+  },
+  {
+    "realName": "Sergio Aimar Castellano",
+    "answers": [
+      "La Pantera"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "The nickname is an animal; the given name almost never makes headlines."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/la-pantera.jpg",
+        "region": [
+          0.5,
+          0.15,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/la-pantera.jpg"
+      }
+    ],
+    "image": "/portraits/musica/la-pantera.jpg"
+  },
+  {
+    "realName": "Salomón Villada Hoyos",
+    "answers": [
+      "Feid",
+      "Ferxxo"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Medellín; sometimes he tags a nickname that sounds like a misspelled Fercho."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/feid.jpg",
+        "region": [
+          0.52,
+          0.14,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/feid.jpg"
+      }
+    ],
+    "image": "/portraits/musica/feid.jpg"
+  },
+  {
+    "realName": "Emmanuel Gazmey Santiago",
+    "answers": [
+      "Anuel AA",
+      "Anuel"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "The two letters in the alias are initials; radio almost never says the full name."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/anuel-aa.jpg",
+        "region": [
+          0.5,
+          0.12,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/anuel-aa.jpg"
+      }
+    ],
+    "image": "/portraits/musica/anuel-aa.jpg"
+  },
+  {
+    "realName": "Carlos Efrén Reyes Rosado",
+    "answers": [
+      "Farruko"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Bayamón; the alias does not share a single syllable with Carlos."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/farruko.jpg",
+        "region": [
+          0.52,
+          0.14,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/farruko.jpg"
+      }
+    ],
+    "image": "/portraits/musica/farruko.jpg"
+  },
+  {
+    "realName": "Nick Rivera Caminero",
+    "answers": [
+      "Nicky Jam"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Started as a kid between Boston and Puerto Rico; Jam in the alias is not a surname."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/nicky-jam.jpg",
+        "region": [
+          0.5,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/nicky-jam.jpg"
+      }
+    ],
+    "image": "/portraits/musica/nicky-jam.jpg"
+  },
+  {
+    "realName": "Raúl Alejandro Ocasio Ruiz",
+    "answers": [
+      "Rauw Alejandro",
+      "Rauw"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "He shortens Raúl into an odd monosyllable; Alejandro stays on the poster."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/rauw-alejandro.jpg",
+        "region": [
+          0.52,
+          0.1,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/rauw-alejandro.jpg"
+      }
+    ],
+    "image": "/portraits/musica/rauw-alejandro.jpg"
+  },
+  {
+    "realName": "Mateo Palacios Corazzina",
+    "answers": [
+      "Trueno"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "The alias is a sky phenomenon; the given name is a saint name."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/trueno.jpg",
+        "region": [
+          0.5,
+          0.15,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/trueno.jpg"
+      }
+    ],
+    "image": "/portraits/musica/trueno.jpg"
+  },
+  {
+    "realName": "Alejo Acosta",
+    "answers": [
+      "YSY A",
+      "YSYA",
+      "Ysy A"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Odd uppercase initials; behind them is an Alejo from the Argentine scene."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/ysy-a.jpg",
+        "region": [
+          0.5,
+          0.14,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/ysy-a.jpg"
+      }
+    ],
+    "image": "/portraits/musica/ysy-a.jpg"
+  },
+  {
+    "realName": "Santiago Alvarado",
+    "answers": [
+      "Neo Pistea",
+      "Neo"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Half the alias sounds like new; the other half is not a real surname."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/neo-pistea.jpg",
+        "region": [
+          0.48,
+          0.12,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/neo-pistea.jpg"
+      }
+    ],
+    "image": "/portraits/musica/neo-pistea.jpg"
+  },
+  {
+    "realName": "Gonzalo Julián Conde",
+    "answers": [
+      "Bizarrap",
+      "BZRP"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Producer of numbered sessions; the alias does not look like a first name."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/bizarrap.jpg",
+        "region": [
+          0.5,
+          0.18,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/bizarrap.jpg"
+      }
+    ],
+    "image": "/portraits/musica/bizarrap.jpg"
+  },
+  {
+    "realName": "Carolina Giraldo Navarro",
+    "answers": [
+      "Karol G",
+      "KarolG",
+      "Karol"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "She shortens Carolina and adds a letter; Medellín roots."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/karol-g.jpg",
+        "region": [
+          0.52,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/karol-g.jpg"
+      }
+    ],
+    "image": "/portraits/musica/karol-g.jpg"
+  },
+  {
+    "realName": "Carlos Vázquez",
+    "answers": [
+      "Cruz Cafuné",
+      "Cafuné",
+      "Cruz Cafune"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "From the Canary Islands; the artistic second name is a Portuguese word for hair caress."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/cruz-cafune.jpg",
+        "region": [
+          0.5,
+          0.14,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/cruz-cafune.jpg"
+      }
+    ],
+    "image": "/portraits/musica/cruz-cafune.jpg"
+  },
+  {
+    "realName": "Elohim Berrocal Fraczek",
+    "answers": [
+      "Dellafuente"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "From Granada; the alias sounds like a street address, not like Elohim."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/dellafuente.jpg",
+        "region": [
+          0.5,
+          0.12,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/dellafuente.jpg"
+      }
+    ],
+    "image": "/portraits/musica/dellafuente.jpg"
+  },
+  {
+    "realName": "Cristian García",
+    "answers": [
+      "Hard GZ",
+      "Hardgz"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "Galician; the last two letters of the alias are not his surname."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/hard-gz.jpg",
+        "region": [
+          0.5,
+          0.14,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/hard-gz.jpg"
+      }
+    ],
+    "image": "/portraits/musica/hard-gz.jpg"
+  },
+  {
+    "realName": "Mohamed Achraf",
+    "answers": [
+      "Beny Jr",
+      "Beny Junior",
+      "Beny"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "The alias shares almost no letters with Mohamed; Barcelona scene."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/beny-jr.jpg",
+        "region": [
+          0.5,
+          0.12,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/beny-jr.jpg"
+      }
+    ],
+    "image": "/portraits/musica/beny-jr.jpg"
+  },
+  {
+    "realName": "José Carlos Reyes",
+    "answers": [
+      "JC Reyes",
+      "J.C. Reyes"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "He keeps only initials from the compound given name; the surname stays."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/jc-reyes.jpg",
+        "region": [
+          0.5,
+          0.12,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/jc-reyes.jpg"
+      }
+    ],
+    "image": "/portraits/musica/jc-reyes.jpg"
+  },
+  {
+    "realName": "Jorge Escafre",
+    "answers": [
+      "Recycled J",
+      "RecycledJ"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "The alias is about reusing; behind it is a Jorge from the Spanish scene."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/recycled-j.jpg",
+        "region": [
+          0.5,
+          0.14,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/recycled-j.jpg"
+      }
+    ],
+    "image": "/portraits/musica/recycled-j.jpg"
+  },
+  {
+    "realName": "José Javier Martínez",
+    "answers": [
+      "Saiko"
+    ],
+    "hints": [
+      {
+        "type": "text",
+        "value": "From Murcia; the alias does not look like José or Javier."
+      },
+      {
+        "type": "crop",
+        "value": "/portraits/musica/saiko.jpg",
+        "region": [
+          0.5,
+          0.14,
+          0.22,
+          0.22
+        ]
+      },
+      {
+        "type": "silhouette",
+        "value": "/portraits/musica/saiko.jpg"
+      }
+    ],
+    "image": "/portraits/musica/saiko.jpg"
+  }
+]

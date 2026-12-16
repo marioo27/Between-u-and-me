@@ -1,0 +1,174 @@
+<main class="cantante">
+  <app-game-atmosphere preset="cantante" />
+  <header class="cantante__bar">
+    <div class="container cantante__bar-inner">
+      <a class="cantante__back" routerLink="/">{{ t().cantanteBack }}</a>
+      <h1 class="display cantante__title">{{ t().cantanteTitle }}</h1>
+      <app-site-menu />
+    </div>
+  </header>
+
+  <section class="container cantante__panel">
+    @if (loadState() === 'loading') {
+      <p role="status">{{ t().cantanteLoading }}</p>
+    }
+    @if (loadState() === 'error') {
+      <p class="cantante__error" role="alert">{{ t().cantanteError }}</p>
+    }
+
+    @if (phase() === 'setup' && loadState() === 'ready') {
+      <div class="cantante__tools">
+        <button type="button" class="die die--sm die--cool" (click)="openHowTo()">
+          {{ t().cantanteHowToPlay }}
+        </button>
+      </div>
+      <p class="cantante__blurb">{{ t().cantanteSetupBlurb }}</p>
+      <button type="button" class="die" (click)="start()" [disabled]="bank().length === 0">
+        {{ t().cantanteStart }}
+      </button>
+    }
+
+    @if (phase() === 'play' && current(); as card) {
+      <button type="button" class="cantante__end" (click)="beginLeave()">
+        {{ t().cantanteLeave }}
+      </button>
+
+      <p class="cantante__prompt">{{ t().cantantePrompt }}</p>
+      <p class="display cantante__real">{{ card.realName }}</p>
+
+      <form class="cantante__guess" (submit)="$event.preventDefault(); submitGuess()">
+        <label class="cantante__label" for="cantante-guess">{{ t().cantanteGuessLabel }}</label>
+        <div class="cantante__suggest-wrap">
+          <input
+            id="cantante-guess"
+            class="cantante__input"
+            type="text"
+            role="combobox"
+            autocomplete="off"
+            autocapitalize="words"
+            aria-autocomplete="list"
+            [attr.aria-expanded]="suggestOpen() && filteredSuggestions().length > 0"
+            aria-controls="cantante-suggest-list"
+            [value]="guessDraft()"
+            [attr.placeholder]="t().cantanteGuessPlaceholder"
+            (input)="onGuessInput($any($event.target).value)"
+            (keydown)="onGuessKeydown($event)"
+            (focus)="guessDraft().trim() && suggestOpen.set(true)"
+          />
+          @if (suggestOpen() && filteredSuggestions().length > 0) {
+            <ul id="cantante-suggest-list" class="cantante__suggest" role="listbox">
+              @for (name of filteredSuggestions(); track name; let i = $index) {
+                <li role="option" [attr.aria-selected]="activeSuggest() === i">
+                  <button
+                    type="button"
+                    class="cantante__suggest-item"
+                    [class.cantante__suggest-item--active]="activeSuggest() === i"
+                    (mousedown)="$event.preventDefault(); pickSuggestion(name)"
+                  >
+                    {{ name }}
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+        <p class="cantante__hint-note">{{ t().cantanteMustPick }}</p>
+        <button type="submit" class="die">{{ t().cantanteSubmit }}</button>
+      </form>
+
+      @if (notInList()) {
+        <p class="cantante__wrong" role="status">{{ t().cantanteNotInList }}</p>
+      }
+      @if (wrongFlash()) {
+        <p class="cantante__wrong" role="status">{{ wrongStatus() }}</p>
+      }
+
+      @if (triedGuesses().length) {
+        <div class="cantante__tried">
+          <p class="cantante__tried-label">{{ t().cantanteTried }}</p>
+          <ul class="cantante__tried-list">
+            @for (guess of triedGuesses(); track $index) {
+              <li class="cantante__tried-item">{{ guess }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (openedHints().length) {
+        <ul class="cantante__hints">
+          @for (hint of openedHints(); track $index) {
+            <li class="cantante__hint">
+              @if (hint.type === 'text') {
+                <p class="cantante__hint-text">{{ hint.value }}</p>
+              } @else if (hint.type === 'crop') {
+                <div
+                  class="cantante__crop"
+                  [style.--crop-x]="cropAxis(hint, 0)"
+                  [style.--crop-y]="cropAxis(hint, 1)"
+                  [style.--crop-w]="cropAxis(hint, 2)"
+                  [style.--crop-h]="cropAxis(hint, 3)"
+                  [attr.aria-label]="t().cantanteHintCrop"
+                >
+                  <img [src]="hint.value" alt="" />
+                </div>
+              } @else if (hint.type === 'silhouette') {
+                <div class="cantante__silhouette" [attr.aria-label]="t().cantanteHintSilhouette">
+                  <img [src]="hint.value" alt="" />
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      }
+
+      <div class="cantante__actions">
+        @if (canOfferHint()) {
+          <button type="button" class="die die--cool" (click)="openNextHint()">
+            {{ t().cantanteSeeHint }}
+          </button>
+        }
+        @if (canReveal()) {
+          <button type="button" class="die die--warm" (click)="revealAnswer()">
+            {{ t().cantanteReveal }}
+          </button>
+        }
+      </div>
+    }
+
+    @if (phase() === 'reveal' && current(); as card) {
+      <p class="cantante__reveal-label">
+        {{ revealWon() ? t().cantanteCorrect : t().cantanteRevealed }}
+      </p>
+      <p class="display cantante__stage">{{ stageName() }}</p>
+      <img class="cantante__photo" [src]="card.image" [alt]="stageName()" />
+      <button type="button" class="die" (click)="nextCard()">{{ t().cantanteNext }}</button>
+    }
+  </section>
+
+  @if (confirmLeave()) {
+    <div class="cantante__modal" role="dialog" aria-modal="true" [attr.aria-label]="t().cantanteLeaveConfirmTitle">
+      <div class="cantante__modal-card">
+        <h2 class="cantante__modal-title">{{ t().cantanteLeaveConfirmTitle }}</h2>
+        <p>{{ t().cantanteLeaveConfirmBody }}</p>
+        <div class="cantante__modal-actions">
+          <button type="button" class="die die--cool" (click)="cancelLeave()">
+            {{ t().cantanteLeaveNo }}
+          </button>
+          <button type="button" class="die die--warm" (click)="confirmLeaveYes()">
+            {{ t().cantanteLeaveYes }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showHowTo()) {
+    <div class="cantante__modal" role="dialog" aria-modal="true" [attr.aria-label]="t().cantanteHowToTitle">
+      <div class="cantante__modal-card">
+        <h2 class="cantante__modal-title">{{ t().cantanteHowToTitle }}</h2>
+        <p class="cantante__how-body">{{ t().cantanteHowToBody }}</p>
+        <button type="button" class="die" (click)="closeHowTo()">{{ t().cantanteHowToClose }}</button>
+      </div>
+    </div>
+  }
+</main>

@@ -10,7 +10,7 @@ export type GameAtmosphereIcon =
   | 'search'
   | 'tag';
 
-export type GameAtmospherePreset = 'impostor' | 'whoami' | 'home';
+export type GameAtmospherePreset = 'impostor' | 'whoami' | 'home' | 'cantante' | 'draft';
 
 export interface AtmosphereMotif {
   id: string;
@@ -47,6 +47,19 @@ export const GAME_ATMOSPHERE: Record<GameAtmospherePreset, AtmosphereTheme> = {
     ink: 'oklch(36% 0.09 250)',
     copiesPerIcon: 3,
     icons: ['question', 'face', 'search', 'tag'],
+  },
+  cantante: {
+    paper: 'oklch(92% 0.035 85)',
+    ink: 'oklch(34% 0.08 40)',
+    copiesPerIcon: 3,
+    icons: ['search', 'tag', 'question', 'face'],
+  },
+  draft: {
+    // Same warm paper family as home / --color-paper (no green seam under the page).
+    paper: 'oklch(91.5% 0.014 92)',
+    ink: 'oklch(36% 0.06 55)',
+    copiesPerIcon: 3,
+    icons: ['dice', 'tag', 'secret', 'eye'],
   },
   home: {
     paper: 'oklch(91.5% 0.014 92)',

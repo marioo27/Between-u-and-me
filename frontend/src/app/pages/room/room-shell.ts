@@ -12,6 +12,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
+import { InAppBackService } from '../../core/navigation/in-app-back';
 import { PreferencesService } from '../../core/preferences/preferences';
 import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { ROOM_UNREACHABLE, RoomService } from '../../core/room/room.service';
@@ -41,6 +42,8 @@ const IMPOSTOR_FILES: Record<Locale, string> = {
   en: '/data/impostor-en.json',
 };
 
+const BACK_LEAVE = 'room-leave';
+
 @Component({
   imports: [SiteMenu, WhoamiPortrait, GameAtmosphere, PlayerSetupList],
   selector: 'app-room-shell',
@@ -59,6 +62,7 @@ export class RoomShell implements OnInit, OnDestroy {
   private readonly prefs = inject(PreferencesService);
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly inAppBack = inject(InAppBackService);
   protected readonly t = this.i18n.t;
 
   protected readonly state = this.rooms.state;
@@ -223,6 +227,7 @@ export class RoomShell implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.inAppBack.detach();
     /* keep socket for navigation within room; hub/home can disconnect */
   }
 
@@ -422,6 +427,7 @@ export class RoomShell implements OnInit, OnDestroy {
 
   protected beginLeave(): void {
     this.leaveConfirm.set('one');
+    this.inAppBack.push(BACK_LEAVE, () => this.dismissLeave());
   }
 
   protected confirmLeaveStep(): void {
@@ -431,16 +437,19 @@ export class RoomShell implements OnInit, OnDestroy {
     }
     if (this.leaveConfirm() === 'two') {
       this.leaveConfirm.set('idle');
+      this.inAppBack.release(BACK_LEAVE);
       this.leaveNow();
     }
   }
 
   protected dismissLeave(): void {
     this.leaveConfirm.set('idle');
+    this.inAppBack.release(BACK_LEAVE);
   }
 
   protected leaveNow(): void {
     const game = this.state()?.game;
+    this.inAppBack.detach();
     this.rooms.disconnect();
     if (game === 'nhie') {
       void this.router.navigate(['/nhie']);

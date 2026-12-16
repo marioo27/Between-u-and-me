@@ -1,0 +1,163 @@
+[
+  {
+    "id": "restaurante",
+    "title": "The perfect restaurant",
+    "items": [
+      "Wood-fired pizza oven",
+      "Sushi bar",
+      "Rooftop with a view",
+      "Cocktail bar",
+      "Smash burgers",
+      "Famous chef",
+      "Live DJ",
+      "Giant aquarium",
+      "Karaoke",
+      "Huge portions",
+      "Unlimited refills",
+      "Robot waiters",
+      "Tiny portions",
+      "Plastic chairs",
+      "One toilet for everyone"
+    ]
+  },
+  {
+    "id": "patio",
+    "title": "Dream backyard",
+    "items": [
+      "Pool",
+      "Hot tub",
+      "Outdoor kitchen",
+      "Outdoor cinema",
+      "Cocktail bar",
+      "Treehouse",
+      "Tennis court",
+      "Sauna",
+      "Pizza oven",
+      "Fire pit",
+      "Hammocks",
+      "Water slide",
+      "Empty greenhouse",
+      "Leaky hose"
+    ]
+  },
+  {
+    "id": "playlist",
+    "title": "Tonight's playlist",
+    "items": [
+      "Bad Bunny",
+      "Rosalía",
+      "Quevedo",
+      "Taylor Swift",
+      "The Weeknd",
+      "Drake",
+      "Billie Eilish",
+      "Karol G",
+      "Feid",
+      "Aitana",
+      "Shakira",
+      "Beyoncé",
+      "Elevator music",
+      "A song nobody knows"
+    ]
+  },
+  {
+    "id": "futbol",
+    "title": "Legends squad",
+    "items": [
+      "Lionel Messi",
+      "Cristiano Ronaldo",
+      "Shakira at half-time",
+      "Clinical striker",
+      "Miracle goalkeeper",
+      "Playmaking midfielder",
+      "Attacking full-back",
+      "Iron centre-back",
+      "Lightning winger",
+      "Box poacher",
+      "Motivating captain",
+      "Luxury bench",
+      "Random bench warmer",
+      "Legendary physio"
+    ]
+  },
+  {
+    "id": "fiesta",
+    "title": "Party snacks & drinks",
+    "items": [
+      "Nachos with cheese",
+      "Cold pizza at 3am",
+      "Mixed drink",
+      "Beer bucket",
+      "Wings",
+      "Spicy potato wedges",
+      "Sour candy",
+      "Gin & tonic",
+      "Mojito",
+      "Unlimited soft drinks",
+      "Tub of ice cream",
+      "Olives",
+      "Plain bread",
+      "Lukewarm tap water"
+    ]
+  },
+  {
+    "id": "maraton",
+    "title": "Movie & series marathon",
+    "items": [
+      "Friends",
+      "Stranger Things",
+      "The Godfather",
+      "Money Heist",
+      "Breaking Bad",
+      "The Office",
+      "Harry Potter (saga)",
+      "Marvel Phase 1",
+      "Shonen anime mix",
+      "Trashy reality show",
+      "True-crime docs",
+      "Rom-com",
+      "Late-night horror",
+      "A 15s short on loop"
+    ]
+  },
+  {
+    "id": "casa",
+    "title": "Dream house",
+    "items": [
+      "Rooftop",
+      "Home cinema",
+      "Chef's kitchen",
+      "Walk-in closet",
+      "Bathtub with a view",
+      "Gaming setup",
+      "Arcade room",
+      "Bar with a tap",
+      "Wild bunk beds",
+      "Drinks fridge",
+      "Neon wall",
+      "Indoor hot tub",
+      "Broken IKEA sofa",
+      "A single lightbulb"
+    ]
+  },
+  {
+    "id": "supervivencia",
+    "title": "Zombie / bunker kit",
+    "items": [
+      "Generator",
+      "Water tank",
+      "Can stockpile",
+      "First-aid kit",
+      "Garden plot",
+      "Radio",
+      "Flashlights",
+      "Rope and duct tape",
+      "Map",
+      "Guard dog",
+      "Bicycle",
+      "Multi-tool knife",
+      "Selfie stick",
+      "Expired candy"
+    ]
+  }
+]

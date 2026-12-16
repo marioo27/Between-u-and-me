@@ -4047,5 +4047,365 @@
     ],
     "image": "/portraits/ficcion/catwoman.jpg",
     "role": "DC Comics"
+  },
+  {
+    "name": "Paul the Octopus",
+    "wiki": "Paul_the_Octopus",
+    "tags": [
+      "animals",
+      "famous"
+    ],
+    "image": "/portraits/animales/paul-the-octopus.jpg",
+    "role": "octopus"
+  },
+  {
+    "name": "Laika",
+    "wiki": "Laika_(dog)",
+    "tags": [
+      "animals",
+      "famous"
+    ],
+    "image": "/portraits/animales/laika.jpg",
+    "role": "space dog"
+  },
+  {
+    "name": "Chu-Lin",
+    "wiki": "Chu-Lin",
+    "tags": [
+      "animals",
+      "famous"
+    ],
+    "image": "/portraits/animales/chu-lin.jpg",
+    "role": "giant panda"
+  },
+  {
+    "name": "Punch",
+    "wiki": "Punch_(monkey)",
+    "tags": [
+      "animals",
+      "famous"
+    ],
+    "image": "/portraits/animales/punch.jpg",
+    "role": "monkey"
+  },
+  {
+    "name": "Koko",
+    "wiki": "Koko_(gorilla)",
+    "tags": [
+      "animals",
+      "famous"
+    ],
+    "image": "/portraits/animales/koko.jpg",
+    "role": "gorilla"
+  },
+  {
+    "name": "Rels B",
+    "wiki": "Rels_B",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/rels-b.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Lucho RK",
+    "wiki": "Lucho_RK",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/lucho-rk.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Saiko",
+    "wiki": "Saiko_(singer)",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/saiko.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "La Pantera",
+    "wiki": "La_Pantera_(singer)",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/la-pantera.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Bad Gyal",
+    "wiki": "Bad_Gyal",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/bad-gyal.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "YSY A",
+    "wiki": "YSY_A",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/ysy-a.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Neo Pistea",
+    "wiki": "Neo_Pistea",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/neo-pistea.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Duki",
+    "wiki": "Duki",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/duki.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Trueno",
+    "wiki": "Trueno_(rapper)",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/trueno.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Nicki Nicole",
+    "wiki": "Nicki_Nicole",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/nicki-nicole.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Feid",
+    "wiki": "Feid",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/feid.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Anuel AA",
+    "wiki": "Anuel_AA",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/anuel-aa.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Ozuna",
+    "wiki": "Ozuna",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/ozuna.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Rauw Alejandro",
+    "wiki": "Rauw_Alejandro",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/rauw-alejandro.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Farruko",
+    "wiki": "Farruko",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/farruko.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Nicky Jam",
+    "wiki": "Nicky_Jam",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/nicky-jam.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Katy Perry",
+    "wiki": "Katy_Perry",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/katy-perry.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Nicki Minaj",
+    "wiki": "Nicki_Minaj",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/nicki-minaj.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Cardi B",
+    "wiki": "Cardi_B",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/cardi-b.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Post Malone",
+    "wiki": "Post_Malone",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/post-malone.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "P!nk",
+    "wiki": "Pink_(singer)",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/pink.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Lana Del Rey",
+    "wiki": "Lana_Del_Rey",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/lana-del-rey.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Natos y Waor",
+    "wiki": "Natos_y_Waor",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/natos-y-waor.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Recycled J",
+    "wiki": "Recycled_J",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/recycled-j.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Cruz Cafuné",
+    "wiki": "Cruz_Cafuné",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/cruz-cafune.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Dellafuente",
+    "wiki": "Dellafuente",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/dellafuente.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Hard GZ",
+    "wiki": "Hard_GZ",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/hard-gz.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Morad",
+    "wiki": "Morad_(rapper)",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/morad.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "Beny Jr",
+    "wiki": "Beny_Jr",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/beny-jr.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "JC Reyes",
+    "wiki": "JC_Reyes",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/jc-reyes.jpg",
+    "role": "singer"
+  },
+  {
+    "name": "SFDK",
+    "wiki": "SFDK",
+    "tags": [
+      "people",
+      "music"
+    ],
+    "image": "/portraits/musica/sfdk.jpg",
+    "role": "singer"
   }
 ]

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "restaurante",
+    "title": "El restaurante perfecto",
+    "items": [
+      "Horno de pizza de leña",
+      "Barra de sushi",
+      "Azotea con vistas",
+      "Coctelería",
+      "Hamburguesas smash",
+      "Chef famoso",
+      "DJ en vivo",
+      "Acuario gigante",
+      "Karaoke",
+      "Porciones enormes",
+      "Refills ilimitados",
+      "Robot camareros",
+      "Porciones mini",
+      "Sillas de plástico",
+      "Un solo baño"
+    ]
+  },
+  {
+    "id": "patio",
+    "title": "El patio de ensueño",
+    "items": [
+      "Piscina",
+      "Jacuzzi",
+      "Cocina exterior",
+      "Cine al aire libre",
+      "Bar de cócteles",
+      "Casa del árbol",
+      "Pista de tenis",
+      "Sauna",
+      "Horno de pizza",
+      "Fogata",
+      "Hamacas",
+      "Tobogán al agua",
+      "Invernadero vacío",
+      "Manguera pinchada"
+    ]
+  },
+  {
+    "id": "playlist",
+    "title": "Playlist de la noche",
+    "items": [
+      "Bad Bunny",
+      "Rosalía",
+      "Quevedo",
+      "Taylor Swift",
+      "The Weeknd",
+      "Drake",
+      "Billie Eilish",
+      "Karol G",
+      "Feid",
+      "Aitana",
+      "Shakira",
+      "Beyoncé",
+      "Música de ascensor",
+      "Un tema que nadie conoce"
+    ]
+  },
+  {
+    "id": "futbol",
+    "title": "Equipo de leyendas",
+    "items": [
+      "Lionel Messi",
+      "Cristiano Ronaldo",
+      "Shakira en el descanso",
+      "Delantero goleador",
+      "Portero paradas milagrosas",
+      "Mediocentro director",
+      "Lateral que sube",
+      "Central de hierro",
+      "Extremo endiablado",
+      "9 de área",
+      "Capitán motivador",
+      "Banquillo de lujo",
+      "Suplente random del banquillo",
+      "Masajista legendario"
+    ]
+  },
+  {
+    "id": "fiesta",
+    "title": "Snacks y bebidas de fiesta",
+    "items": [
+      "Nachos con queso",
+      "Pizza fría a las 3am",
+      "Cubata",
+      "Cubo de cerveza",
+      "Alitas",
+      "Patatas bravas",
+      "Chuches ácidas",
+      "Gin tonic",
+      "Mojito",
+      "Refresco ilimitado",
+      "Helado de pote",
+      "Aceitunas",
+      "Pan sin nada",
+      "Agua del grifo tibia"
+    ]
+  },
+  {
+    "id": "maraton",
+    "title": "Maratón de series y pelis",
+    "items": [
+      "Friends",
+      "Stranger Things",
+      "El Padrino",
+      "La Casa de Papel",
+      "Breaking Bad",
+      "The Office",
+      "Harry Potter (saga)",
+      "Marvel Fase 1",
+      "Anime shonen mix",
+      "Reality show basura",
+      "Documentales true crime",
+      "Comedia romántica",
+      "Terror de madrugada",
+      "Un short de 15 s en loop"
+    ]
+  },
+  {
+    "id": "casa",
+    "title": "La casa de ensueño",
+    "items": [
+      "Azotea",
+      "Cine en casa",
+      "Cocina de chef",
+      "Vestidor walk-in",
+      "Bañera con vistas",
+      "Setup gaming",
+      "Sala arcade",
+      "Barra con grifo",
+      "Literas locas",
+      "Nevera de bebidas",
+      "Pared de neón",
+      "Jacuzzi interior",
+      "Sofá roto de Ikea",
+      "Una sola bombilla"
+    ]
+  },
+  {
+    "id": "supervivencia",
+    "title": "Kit zombie / búnker",
+    "items": [
+      "Generador",
+      "Depósito de agua",
+      "Reserva de latas",
+      "Botiquín",
+      "Huerto",
+      "Radio",
+      "Linternas",
+      "Cuerda y cinta americana",
+      "Mapa",
+      "Perro guardián",
+      "Bicicleta",
+      "Navaja multiusos",
+      "Selfie stick",
+      "Chuches caducadas"
+    ]
+  }
+]
