@@ -1,0 +1,63 @@
+<div
+  #stripRoot
+  class="cat-strip"
+  (document:pointerdown)="onOutsidePointer($event, stripRoot)"
+>
+  <button
+    type="button"
+    class="cat-strip__hit"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="panelId"
+    [attr.aria-label]="panelLabel() + '. ' + summary()"
+    (click)="onStripActivate()"
+  >
+    <span class="cat-strip__rail">
+      <span class="cat-strip__track" [class.cat-strip__track--marquee]="shouldMarquee()">
+        @if (selectedLabels().length === 0) {
+          <span class="cat-strip__ticket cat-strip__ticket--empty">{{ summary() }}</span>
+        } @else {
+          @for (label of marqueeLabels(); track $index) {
+            <span class="cat-strip__ticket">{{ label }}</span>
+          }
+        }
+      </span>
+    </span>
+    <span class="cat-strip__hint">{{ editHint() }}</span>
+  </button>
+
+  @if (open()) {
+    <div
+      class="cat-strip__float"
+      [id]="panelId"
+      role="dialog"
+      [attr.aria-label]="panelLabel()"
+    >
+      <div class="cat-strip__float-bar">
+        <p class="cat-strip__float-title">{{ panelLabel() }}</p>
+        <button type="button" class="cat-strip__close" (click)="onClose()">
+          {{ closeLabel() }}
+        </button>
+      </div>
+      <div class="cat-strip__chips" role="group" [attr.aria-label]="panelLabel()">
+        <button
+          type="button"
+          class="cat-strip__chip"
+          [class.cat-strip__chip--active]="allSelected()"
+          (click)="toggleAll.emit()"
+        >
+          {{ allLabel() }}
+        </button>
+        @for (cat of categories(); track cat.id) {
+          <button
+            type="button"
+            class="cat-strip__chip"
+            [class.cat-strip__chip--active]="isSelected(cat.id)"
+            (click)="toggleCategory.emit(cat.id)"
+          >
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

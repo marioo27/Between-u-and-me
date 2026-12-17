@@ -52,9 +52,14 @@
     <div class="container">
       <h2 id="games-title" class="display games__title">{{ t().homeGamesTitle }}</h2>
       <div
+        #accordionRoot
         class="games-accordion"
+        [class.games-accordion--vertical]="accordionVertical()"
         role="list"
         [attr.aria-label]="t().homeGamesTitle"
+        (mouseleave)="closeAccordion(accordionRoot)"
+        (focusout)="onAccordionFocusOut($event)"
+        (document:pointerdown)="onOutsidePointer($event, accordionRoot)"
       >
         @for (game of accordionGames(); track game.id; let i = $index) {
           <article

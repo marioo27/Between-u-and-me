@@ -16,6 +16,7 @@ import { PreferencesService } from '../../core/preferences/preferences';
 import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
+import { CategoryTicketStrip } from '../../shared/category-ticket-strip/category-ticket-strip';
 import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
@@ -54,7 +55,7 @@ const BACK_HOWTO = 'impostor-howto';
 const BACK_END = 'impostor-end';
 
 @Component({
-  imports: [RouterLink, SiteMenu, GameAtmosphere, PlayerSetupList],
+  imports: [RouterLink, SiteMenu, GameAtmosphere, PlayerSetupList, CategoryTicketStrip],
   selector: 'app-impostor',
   styleUrl: './impostor.css',
   templateUrl: './impostor.html',
@@ -124,6 +125,10 @@ export class Impostor {
       String(selected.length),
     );
   });
+
+  protected readonly categoryOptions = computed(() =>
+    this.categories().map((id) => ({ id, label: this.categoryLabel(id) })),
+  );
 
   protected readonly currentPlayer = computed((): DealtPlayer | null => {
     const round = this.round();
@@ -232,6 +237,10 @@ export class Impostor {
     this.categoriesOpen.update((open) => !open);
   }
 
+  protected closeCategories(): void {
+    this.categoriesOpen.set(false);
+  }
+
   protected toggleAllCategories(): void {
     if (this.allCategoriesSelected()) {
       this.selectedCategories.set([]);
@@ -245,10 +254,6 @@ export class Impostor {
     this.selectedCategories.set(
       current.includes(id) ? current.filter((c) => c !== id) : [...current, id],
     );
-  }
-
-  protected isCategorySelected(id: string): boolean {
-    return this.selectedCategories().includes(id);
   }
 
   protected setImpostors(value: number): void {

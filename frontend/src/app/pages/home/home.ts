@@ -62,9 +62,13 @@ export class Home {
   protected readonly markSrc = computed(() =>
     this.prefs.prefs().theme === 'dark' ? '/brand/mark.png' : '/brand/mark-paper.png',
   );
+  protected readonly accordionVertical = computed(
+    () => this.prefs.prefs().accordionLayout === 'vertical',
+  );
   protected readonly t = this.i18n.t;
 
-  protected readonly accordionOpen = signal(0);
+  /** `null` = all panels collapsed (mouse left / tap outside). */
+  protected readonly accordionOpen = signal<number | null>(null);
 
   protected readonly accordionGames = computed(() => {
     const t = this.t();
@@ -90,7 +94,31 @@ export class Home {
     this.accordionOpen.set(index);
   }
 
+  protected closeAccordion(root?: HTMLElement): void {
+    this.accordionOpen.set(null);
+    const active = document.activeElement;
+    if (root && active instanceof HTMLElement && root.contains(active)) {
+      active.blur();
+    }
+  }
+
   protected toggleAccordion(index: number): void {
-    this.accordionOpen.update((cur) => (cur === index ? cur : index));
+    this.accordionOpen.set(index);
+  }
+
+  /** Collapse when focus leaves the accordion (keyboard / screen readers). */
+  protected onAccordionFocusOut(event: FocusEvent): void {
+    const root = event.currentTarget as HTMLElement;
+    const next = event.relatedTarget as Node | null;
+    if (next && root.contains(next)) return;
+    this.closeAccordion();
+  }
+
+  /** Touch / click outside the accordion collapses every panel. */
+  protected onOutsidePointer(event: PointerEvent, root: HTMLElement): void {
+    if (this.accordionOpen() === null) return;
+    const target = event.target as Node | null;
+    if (target && root.contains(target)) return;
+    this.closeAccordion(root);
   }
 }

@@ -151,6 +151,28 @@
       </div>
     </section>
 
+    <section class="prefs__block">
+      <h2 class="prefs__heading">{{ t().prefsAccordion }}</h2>
+      <div class="prefs__row" role="group" [attr.aria-label]="t().prefsAccordion">
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="prefs().accordionLayout === 'horizontal'"
+          (click)="setAccordionLayout('horizontal')"
+        >
+          {{ t().prefsAccordionHorizontal }}
+        </button>
+        <button
+          type="button"
+          class="prefs__chip"
+          [class.prefs__chip--active]="prefs().accordionLayout === 'vertical'"
+          (click)="setAccordionLayout('vertical')"
+        >
+          {{ t().prefsAccordionVertical }}
+        </button>
+      </div>
+    </section>
+
     <p class="prefs__footer">
       <button type="button" class="prefs__back" (click)="goBack()">
         {{ t().prefsBack }}

@@ -22,6 +22,7 @@ import {
   GAME_ATMOSPHERE,
   type GameAtmospherePreset,
 } from '../../shared/game-atmosphere/game-atmosphere.model';
+import { CategoryTicketStrip } from '../../shared/category-ticket-strip/category-ticket-strip';
 import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
@@ -45,7 +46,7 @@ const IMPOSTOR_FILES: Record<Locale, string> = {
 const BACK_LEAVE = 'room-leave';
 
 @Component({
-  imports: [SiteMenu, WhoamiPortrait, GameAtmosphere, PlayerSetupList],
+  imports: [SiteMenu, WhoamiPortrait, GameAtmosphere, PlayerSetupList, CategoryTicketStrip],
   selector: 'app-room-shell',
   styleUrls: ['./room.css', '../../shared/whoami-portrait/whoami-seen-layout.css'],
   templateUrl: './room-shell.html',
@@ -183,6 +184,10 @@ export class RoomShell implements OnInit, OnDestroy {
     return this.t().nhieCategoriesSummaryCount.replace('{count}', String(selected.length));
   });
 
+  protected readonly categoryOptions = computed(() =>
+    this.categories().map((id) => ({ id, label: this.categoryLabel(id) })),
+  );
+
   private lastSyncedClaims = '';
 
   constructor() {
@@ -246,16 +251,16 @@ export class RoomShell implements OnInit, OnDestroy {
     this.categoriesOpen.update((open) => !open);
   }
 
+  protected closeCategories(): void {
+    this.categoriesOpen.set(false);
+  }
+
   protected toggleAllCategories(): void {
     if (this.allCategoriesSelected()) {
       this.selectedCategories.set([]);
     } else {
       this.selectedCategories.set([...this.categories()]);
     }
-  }
-
-  protected isCategorySelected(id: string): boolean {
-    return this.selectedCategories().includes(id);
   }
 
   protected toggleCategory(id: string): void {

@@ -236,17 +236,34 @@
   gap: var(--space-sm);
   padding: var(--space-md);
   opacity: 0;
-  transform: translateY(0.6rem);
   pointer-events: none;
-  transition:
-    opacity 0.28s ease 0.08s,
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
 }
 
 .acc-panel--open .acc-panel__body {
   opacity: 1;
-  transform: none;
   pointer-events: auto;
+}
+
+.acc-panel__blurb,
+.acc-panel__cta {
+  opacity: 0;
+}
+
+.acc-panel--open .acc-panel__blurb {
+  animation: acc-fade-in 0.35s var(--ease-out) forwards;
+}
+
+.acc-panel--open .acc-panel__cta {
+  animation: acc-fade-in 0.35s var(--ease-out) 0.06s forwards;
+}
+
+@keyframes acc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .acc-panel__blurb {
@@ -260,6 +277,38 @@
 .acc-panel__cta {
   justify-self: start;
   max-width: 100%;
+}
+
+/* Pref: vertical accordion (desktop); narrow screens always stack */
+.games-accordion--vertical {
+  flex-direction: column;
+  height: auto;
+  max-height: none;
+}
+
+.games-accordion--vertical .acc-panel {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 3.75rem;
+  transition: min-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.games-accordion--vertical .acc-panel--open {
+  min-height: 22rem;
+}
+
+.games-accordion--vertical .acc-panel__label {
+  writing-mode: horizontal-tb;
+  transform: none;
+  left: 0.85rem;
+  bottom: 0.7rem;
+  font-size: var(--text-title);
+}
+
+.games-accordion--vertical .acc-panel--open .acc-panel__label {
+  top: 0.85rem;
+  bottom: auto;
+  font-size: clamp(1.6rem, 8vw, 2.2rem);
 }
 
 @media (max-width: 40rem) {
@@ -301,6 +350,14 @@
   .acc-panel__label,
   .acc-panel__body {
     transition: none;
+  }
+
+  .acc-panel__blurb,
+  .acc-panel__cta,
+  .acc-panel--open .acc-panel__blurb,
+  .acc-panel--open .acc-panel__cta {
+    animation: none;
+    opacity: 1;
   }
 }
 

@@ -48,4 +48,8 @@ export class Personalization {
   protected setReducedMotion(on: boolean): void {
     this.prefsSvc.setReducedMotion(on);
   }
+
+  protected setAccordionLayout(layout: 'horizontal' | 'vertical'): void {
+    this.prefsSvc.setAccordionLayout(layout);
+  }
 }

@@ -65,38 +65,21 @@
           @if (st.game === 'impostor') {
             <section class="room__setup">
               <h2 class="room__heading">{{ t().impostorCategories }}</h2>
-              <div class="room__dropdown">
-                <button
-                  type="button"
-                  class="room__dropdown-toggle"
-                  [attr.aria-expanded]="categoriesOpen()"
-                  (click)="toggleCategoriesOpen()"
-                >
-                  <span>{{ categoriesSummary() }}</span>
-                </button>
-                @if (categoriesOpen()) {
-                  <div class="room__chips" role="group" [attr.aria-label]="t().impostorCategories">
-                    <button
-                      type="button"
-                      class="chip"
-                      [class.chip--active]="allCategoriesSelected()"
-                      (click)="toggleAllCategories()"
-                    >
-                      {{ t().impostorAllCategories }}
-                    </button>
-                    @for (cat of categories(); track cat) {
-                      <button
-                        type="button"
-                        class="chip"
-                        [class.chip--active]="isCategorySelected(cat)"
-                        (click)="toggleCategory(cat)"
-                      >
-                        {{ categoryLabel(cat) }}
-                      </button>
-                    }
-                  </div>
-                }
-              </div>
+              <app-category-ticket-strip
+                [categories]="categoryOptions()"
+                [selectedIds]="selectedCategories()"
+                [open]="categoriesOpen()"
+                [summary]="categoriesSummary()"
+                [allLabel]="t().impostorAllCategories"
+                [panelLabel]="t().impostorCategories"
+                [closeLabel]="t().menuClose"
+                [editHint]="t().impostorCategoriesEditHint"
+                [allSelected]="allCategoriesSelected()"
+                (openToggle)="toggleCategoriesOpen()"
+                (close)="closeCategories()"
+                (toggleAll)="toggleAllCategories()"
+                (toggleCategory)="toggleCategory($event)"
+              />
 
               <h2 class="room__heading">{{ t().impostorImpostors }}</h2>
               <p class="room__hint">

@@ -5,6 +5,7 @@ const STORAGE_KEY = 'bum-prefs';
 export type ThemeMode = 'light' | 'dark';
 export type ShadowMode = 'full' | 'soft' | 'off';
 export type FontPreset = 'small' | 'normal' | 'large' | 'custom';
+export type AccordionLayout = 'horizontal' | 'vertical';
 
 export interface UserPrefs {
   theme: ThemeMode;
@@ -12,6 +13,8 @@ export interface UserPrefs {
   fontScale: number;
   shadow: ShadowMode;
   reducedMotion: boolean;
+  /** Home games accordion orientation (narrow viewports always stack). */
+  accordionLayout: AccordionLayout;
 }
 
 const DEFAULTS: UserPrefs = {
@@ -19,6 +22,7 @@ const DEFAULTS: UserPrefs = {
   fontScale: 100,
   shadow: 'full',
   reducedMotion: false,
+  accordionLayout: 'horizontal',
 };
 
 const PRESET_SCALES: Record<'small' | 'normal' | 'large', number> = {
@@ -44,6 +48,7 @@ function readStored(): UserPrefs {
           ? parsed.shadow
           : 'full',
       reducedMotion: !!parsed.reducedMotion,
+      accordionLayout: parsed.accordionLayout === 'vertical' ? 'vertical' : 'horizontal',
     };
   } catch {
     return { ...DEFAULTS };
@@ -84,6 +89,10 @@ export class PreferencesService {
 
   setReducedMotion(reducedMotion: boolean): void {
     this.patch({ reducedMotion });
+  }
+
+  setAccordionLayout(accordionLayout: AccordionLayout): void {
+    this.patch({ accordionLayout });
   }
 
   private patch(partial: Partial<UserPrefs>): void {
