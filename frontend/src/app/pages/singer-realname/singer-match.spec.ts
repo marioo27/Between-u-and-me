@@ -33,6 +33,11 @@ describe('matchesSingerAnswer', () => {
     expect(matchesSingerAnswer('pink', ['P!nk', 'Pink'])).toBe(true);
     expect(matchesSingerAnswer('P!nk', ['P!nk', 'Pink'])).toBe(true);
   });
+
+  it('matches Pink when answers only list P!nk', () => {
+    expect(matchesSingerAnswer('Pink', ['P!nk'])).toBe(true);
+    expect(matchesSingerAnswer('P!nk', ['Pink'])).toBe(true);
+  });
 });
 
 describe('findSuggestedArtist', () => {

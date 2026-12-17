@@ -9,18 +9,35 @@ export function normalizeSingerGuess(raw: string): string {
     .trim();
 }
 
+/** Letters+digits only after normalize. */
+function compactSingerGuess(raw: string): string {
+  return normalizeSingerGuess(raw).replace(/[^a-z0-9]+/g, '');
+}
+
+/** Fold stage-name quirks (P!nk → pnk → pink) for equality checks. */
+function foldStageCompact(compact: string): string {
+  return compact === 'pnk' ? 'pink' : compact;
+}
+
 /**
  * True if the guess matches any accepted stage name / alias.
- * Exact match after normalize, or guess equals answer with punctuation stripped.
+ * Exact match after normalize, or folded compact form (handles P!nk / Pink).
  */
 export function matchesSingerAnswer(guess: string, answers: readonly string[]): boolean {
   const g = normalizeSingerGuess(guess);
   if (!g) {
     return false;
   }
+  const gFold = foldStageCompact(compactSingerGuess(guess));
   return answers.some((answer) => {
     const a = normalizeSingerGuess(answer);
-    return a.length > 0 && g === a;
+    if (!a) {
+      return false;
+    }
+    if (g === a) {
+      return true;
+    }
+    return gFold.length >= 3 && gFold === foldStageCompact(compactSingerGuess(answer));
   });
 }
 

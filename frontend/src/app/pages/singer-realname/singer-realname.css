@@ -90,6 +90,13 @@
   line-height: 1.15;
 }
 
+.cantante__real--again {
+  margin-top: var(--space-xs);
+  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
 .cantante__guess {
   display: grid;
   gap: var(--space-sm);
