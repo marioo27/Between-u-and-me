@@ -222,6 +222,10 @@
   object-position: center 22%;
 }
 
+.acc-panel[data-game='draft'] .acc-panel__media {
+  object-position: center center;
+}
+
 .acc-panel__body {
   position: absolute;
   z-index: 2;

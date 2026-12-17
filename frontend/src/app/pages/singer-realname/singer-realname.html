@@ -140,6 +140,7 @@
         {{ revealWon() ? t().cantanteCorrect : t().cantanteRevealed }}
       </p>
       <p class="display cantante__stage">{{ stageName() }}</p>
+      <p class="cantante__real cantante__real--again">{{ card.realName }}</p>
       <img class="cantante__photo" [src]="card.image" [alt]="stageName()" />
       <button type="button" class="die" (click)="nextCard()">{{ t().cantanteNext }}</button>
     }

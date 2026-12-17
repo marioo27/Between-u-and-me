@@ -192,6 +192,7 @@ export class SingerRealname {
     this.suggestOpen.set(false);
     this.notInList.set(false);
     this.activeSuggest.set(0);
+    this.submitGuess();
   }
 
   protected onGuessKeydown(event: KeyboardEvent): void {
@@ -246,6 +247,16 @@ export class SingerRealname {
     }
     this.suggestOpen.set(false);
 
+    // Correct stage name / alias always wins — even if suggest list is still loading.
+    if (matchesSingerAnswer(draft, card.answers)) {
+      this.notInList.set(false);
+      this.revealWon.set(true);
+      this.phase.set('reveal');
+      this.guessDraft.set('');
+      this.wrongFlash.set(false);
+      return;
+    }
+
     const fromList = findSuggestedArtist(draft, this.suggestions());
     if (!fromList) {
       this.notInList.set(true);
@@ -254,13 +265,7 @@ export class SingerRealname {
     }
 
     this.notInList.set(false);
-    if (matchesSingerAnswer(fromList, card.answers)) {
-      this.revealWon.set(true);
-      this.phase.set('reveal');
-      this.guessDraft.set('');
-      this.wrongFlash.set(false);
-      return;
-    }
+    // Wrong artist from the roster: unlock a hint.
     const key = normalizeSingerGuess(fromList);
     const already = this.triedGuesses().some((g) => normalizeSingerGuess(g) === key);
     if (!already) {

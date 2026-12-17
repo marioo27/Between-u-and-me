@@ -12,7 +12,7 @@ const GAME_ACCORDION = [
   {
     id: 'nhie',
     route: '/nhie',
-    image: '/portraits/fiction/joey-tribbiani.jpg',
+    image: '/brand/games/nhie.jpg',
     accent: 'cool',
   },
   {
@@ -36,7 +36,7 @@ const GAME_ACCORDION = [
   {
     id: 'draft',
     route: '/draft',
-    image: '/portraits/sports/kylian-mbappe.jpg',
+    image: '/brand/games/draft.jpg',
     accent: 'cool',
   },
 ] as const;
