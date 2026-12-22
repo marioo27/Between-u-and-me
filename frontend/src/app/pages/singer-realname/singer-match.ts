@@ -58,7 +58,54 @@ export function findSuggestedArtist(
   return null;
 }
 
-/** Typeahead filter: names that start with or contain the query. */
+/** Short typo budget: 0 under 4 letters, then 1, then 2 from 8 letters. */
+function typoBudget(length: number): number {
+  if (length < 4) return 0;
+  if (length < 8) return 1;
+  return 2;
+}
+
+/** Levenshtein distance, capped so long names stay cheap. */
+function editDistance(a: string, b: string, cap: number): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  if (Math.abs(a.length - b.length) > cap) return cap + 1;
+  const prev = new Array<number>(b.length + 1);
+  const curr = new Array<number>(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(curr[j - 1]! + 1, prev[j]! + 1, prev[j - 1]! + cost);
+      if (curr[j]! < rowMin) rowMin = curr[j]!;
+    }
+    if (rowMin > cap) return cap + 1;
+    for (let j = 0; j <= b.length; j++) prev[j] = curr[j]!;
+  }
+  return prev[b.length]!;
+}
+
+/** True when query is within a short typo of the name, its prefix, or a word. */
+function nearArtistName(query: string, name: string): boolean {
+  const allowed = typoBudget(query.length);
+  if (!allowed) return false;
+  if (editDistance(query, name, allowed) <= allowed) return true;
+  if (name.length > query.length) {
+    const prefix = name.slice(0, query.length);
+    if (editDistance(query, prefix, allowed) <= allowed) return true;
+  }
+  for (const token of name.split(' ')) {
+    if (token.length >= 4 && editDistance(query, token, allowed) <= allowed) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Typeahead filter: prefix, contains, then a short typo. Submit still needs an exact pick. */
 export function filterArtistSuggestions(
   query: string,
   suggestions: readonly string[],
@@ -70,6 +117,7 @@ export function filterArtistSuggestions(
   }
   const starts: string[] = [];
   const contains: string[] = [];
+  const near: string[] = [];
   for (const name of suggestions) {
     const n = normalizeSingerGuess(name);
     if (!n) continue;
@@ -77,10 +125,12 @@ export function filterArtistSuggestions(
       starts.push(name);
     } else if (n.includes(q)) {
       contains.push(name);
+    } else if (nearArtistName(q, n)) {
+      near.push(name);
     }
     if (starts.length >= limit) {
       return starts.slice(0, limit);
     }
   }
-  return [...starts, ...contains].slice(0, limit);
+  return [...starts, ...contains, ...near].slice(0, limit);
 }

@@ -100,10 +100,18 @@ export class Draft {
     { id: nextId('p'), name: 'Jugador 2' },
   ]);
   protected readonly nameDraft = signal('');
+  protected readonly nameTouched = signal(false);
+  protected readonly nameNeedError = computed(
+    () => this.nameTouched() && !this.nameDraft().trim(),
+  );
+  protected readonly itemTouched = signal(false);
+  protected readonly itemNeedError = computed(
+    () => this.itemTouched() && !this.customDraft().trim(),
+  );
   protected readonly themeMode = signal<ThemeMode>('pack');
   protected readonly selectedThemeId = signal<string | null>(null);
-  protected readonly customItems = signal<SetupListPlayer[]>([]);
   protected readonly customDraft = signal('');
+  protected readonly customItems = signal<SetupListPlayer[]>([]);
   protected readonly budget = signal(20);
   protected readonly slots = signal(5);
 
@@ -155,6 +163,39 @@ export class Draft {
     const buyer = this.buyerIndex();
     if (!d || buyer === null) return false;
     return canRecord(d, buyer, this.priceDraft());
+  });
+
+  protected readonly minusDisabled = computed(
+    () => this.priceDraft() <= 1 || this.maxPrice() < 1,
+  );
+  protected readonly plusDisabled = computed(
+    () => this.buyerIndex() === null || this.priceDraft() >= this.maxPrice(),
+  );
+
+  protected readonly saleHint = computed(() => {
+    const m = this.t();
+    if (this.buyerIndex() === null) return m.draftNeedBuyer;
+    if (this.maxPrice() < 1) return m.draftBuyerBlocked;
+    if (this.priceDraft() < 1) return m.draftPriceMin;
+    if (this.priceDraft() > this.maxPrice()) {
+      return m.draftPriceMax.replace('{max}', '' + this.maxPrice());
+    }
+    if (!this.canConfirm()) return m.draftBuyerBlocked;
+    return null;
+  });
+
+  protected readonly minusHint = computed(() => {
+    if (!this.minusDisabled()) return null;
+    if (this.buyerIndex() === null) return this.t().draftNeedBuyer;
+    if (this.maxPrice() < 1) return this.t().draftBuyerBlocked;
+    return this.t().draftPriceMin;
+  });
+
+  protected readonly plusHint = computed(() => {
+    if (!this.plusDisabled()) return null;
+    if (this.buyerIndex() === null) return this.t().draftNeedBuyer;
+    if (this.maxPrice() < 1) return this.t().draftBuyerBlocked;
+    return this.t().draftPriceMax.replace('{max}', '' + this.maxPrice());
   });
 
   protected readonly selectedTheme = computed(() => {
@@ -247,13 +288,23 @@ export class Draft {
 
   protected onNameInput(value: string): void {
     this.nameDraft.set(value.slice(0, 20));
+    if (value.trim()) this.nameTouched.set(false);
+  }
+
+  protected onNameBlur(): void {
+    this.nameTouched.set(true);
   }
 
   protected addPlayer(): void {
     const name = this.nameDraft().trim().slice(0, 20);
-    if (!name || this.players().length >= DRAFT_MAX_PLAYERS) return;
+    if (!name) {
+      this.nameTouched.set(true);
+      return;
+    }
+    if (this.players().length >= DRAFT_MAX_PLAYERS) return;
     this.players.update((list) => [...list, { id: nextId('p'), name }]);
     this.nameDraft.set('');
+    this.nameTouched.set(false);
   }
 
   protected renamePlayer(event: { id: string; name: string }): void {
@@ -293,13 +344,22 @@ export class Draft {
 
   protected onCustomDraft(value: string): void {
     this.customDraft.set(value.slice(0, 40));
+    if (value.trim()) this.itemTouched.set(false);
+  }
+
+  protected onCustomBlur(): void {
+    this.itemTouched.set(true);
   }
 
   protected addCustomItem(): void {
     const name = this.customDraft().trim().slice(0, 40);
-    if (!name) return;
+    if (!name) {
+      this.itemTouched.set(true);
+      return;
+    }
     this.customItems.update((list) => [...list, { id: nextId('i'), name }]);
     this.customDraft.set('');
+    this.itemTouched.set(false);
   }
 
   protected renameCustom(event: { id: string; name: string }): void {

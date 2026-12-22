@@ -70,6 +70,10 @@ export class WhoAmI {
   protected readonly bank = signal<WhoamiCharacter[]>([]);
   protected readonly players = signal<SetupPlayer[]>([]);
   protected readonly nameDraft = signal('');
+  protected readonly nameTouched = signal(false);
+  protected readonly nameNeedError = computed(
+    () => this.nameTouched() && !this.nameDraft().trim(),
+  );
   protected readonly phase = signal<Phase>('setup');
   protected readonly characters = signal<Record<string, WhoamiCharacter>>({});
   protected readonly memorizeIndex = signal(0);
@@ -143,10 +147,24 @@ export class WhoAmI {
     this.destroyRef.onDestroy(() => this.inAppBack.detach());
   }
 
+  protected onNameInput(value: string): void {
+    this.nameDraft.set(value);
+    if (value.trim()) this.nameTouched.set(false);
+  }
+
+  protected onNameBlur(): void {
+    this.nameTouched.set(true);
+  }
+
   protected addName(): void {
     const value = this.nameDraft().trim().slice(0, 20);
-    this.players.update((list) => [...list, { id: nextId(), name: value || '·' }]);
+    if (!value) {
+      this.nameTouched.set(true);
+      return;
+    }
+    this.players.update((list) => [...list, { id: nextId(), name: value }]);
     this.nameDraft.set('');
+    this.nameTouched.set(false);
   }
 
   protected renamePlayer(event: { id: string; name: string }): void {

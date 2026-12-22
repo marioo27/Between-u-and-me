@@ -23,13 +23,16 @@
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
         </button>
-        <input
-          class="player-list__name"
-          type="text"
-          [attr.maxlength]="nameMax"
-          [value]="player.name"
-          (input)="onNameInput(player.id, $any($event.target).value)"
-        />
+        <label class="player-list__name-field">
+          <span class="sr-only">{{ nameLabel() }} {{ $index + 1 }}</span>
+          <input
+            class="player-list__name"
+            type="text"
+            [attr.maxlength]="nameMax"
+            [value]="player.name"
+            (input)="onNameInput(player.id, $any($event.target).value)"
+          />
+        </label>
         <button
           type="button"
           class="player-list__remove"

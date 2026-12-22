@@ -1,0 +1,36 @@
+<main class="not-found">
+  <header class="not-found__bar">
+    <div class="container not-found__bar-inner">
+      <h1 class="display not-found__title">{{ t().notFoundTitle }}</h1>
+      <app-site-menu />
+    </div>
+  </header>
+
+  <section class="container not-found__panel">
+    <p class="not-found__lead">{{ t().notFoundLead }}</p>
+    <a class="die" routerLink="/">{{ t().notFoundHome }}</a>
+
+    <nav class="not-found__games" [attr.aria-label]="t().notFoundGames">
+      <h2 class="not-found__heading">{{ t().notFoundGames }}</h2>
+      <ul class="not-found__list">
+        @for (game of games; track game.route) {
+          <li>
+            <a class="not-found__link" [routerLink]="game.route">{{ t()[game.titleKey] }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <nav class="not-found__games" [attr.aria-label]="t().notFoundOthers">
+      <h2 class="not-found__heading">{{ t().notFoundOthers }}</h2>
+      <ul class="not-found__list">
+        <li>
+          <a class="not-found__link" routerLink="/aleatorio">{{ t().homeRngTitle }}</a>
+        </li>
+        <li>
+          <a class="not-found__link" routerLink="/nombres">{{ t().homeNamesTitle }}</a>
+        </li>
+      </ul>
+    </nav>
+  </section>
+</main>

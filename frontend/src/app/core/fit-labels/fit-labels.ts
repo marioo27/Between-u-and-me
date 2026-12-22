@@ -19,31 +19,67 @@ const SELECTOR = [
   '.whoami__big',
 ].join(', ');
 
+function overflowsX(el: HTMLElement): boolean {
+  return el.scrollWidth > el.clientWidth + 1;
+}
+
 function overflows(el: HTMLElement): boolean {
   // Horizontal: a word still wider than the box.
   // Vertical safety: rare, but catch clipped multi-line paint.
-  return el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 2;
+  return overflowsX(el) || el.scrollHeight > el.clientHeight + 2;
 }
 
-function fitElement(el: HTMLElement): void {
-  // Reset stylesheet size. Center + wrap at spaces; shrink only if still overflowing.
+function resetFit(el: HTMLElement): void {
   el.style.fontSize = '';
-  el.style.whiteSpace = 'normal';
   el.style.textAlign = 'center';
   el.style.overflowWrap = 'normal';
   el.style.wordBreak = 'normal';
   el.style.hyphens = 'none';
   el.style.textWrap = 'balance';
+}
 
+function shrinkWhile(el: HTMLElement, overflowsFn: (node: HTMLElement) => boolean): void {
   let size = parseFloat(getComputedStyle(el).fontSize);
   if (!Number.isFinite(size) || size <= 0) return;
 
   // Expanded display fonts can paint wider than layout metrics — leave a little slack.
   let guard = 60;
-  while (guard-- > 0 && size > MIN_PX && overflows(el)) {
+  while (guard-- > 0 && size > MIN_PX && overflowsFn(el)) {
     size -= 0.5;
     el.style.fontSize = `${size}px`;
   }
+}
+
+function fitGameplay(el: HTMLElement): void {
+  resetFit(el);
+  el.style.whiteSpace = 'normal';
+  shrinkWhile(el, overflows);
+}
+
+function fitDie(el: HTMLElement): void {
+  resetFit(el);
+
+  // Yo Nunca stays on the previous wrap-then-shrink recipe.
+  if (el.closest('app-nhie')) {
+    el.style.whiteSpace = 'normal';
+    shrinkWhile(el, overflows);
+    return;
+  }
+
+  el.style.whiteSpace = 'nowrap';
+  shrinkWhile(el, overflowsX);
+
+  // Last resort: wrap at spaces if 14px still cannot fit the full label.
+  if (overflowsX(el)) {
+    el.style.whiteSpace = 'normal';
+    el.style.fontSize = '';
+    shrinkWhile(el, overflows);
+  }
+}
+
+function fitElement(el: HTMLElement): void {
+  if (el.classList.contains('die')) fitDie(el);
+  else fitGameplay(el);
 }
 
 function fitAll(root: ParentNode = document): void {
@@ -51,8 +87,8 @@ function fitAll(root: ParentNode = document): void {
 }
 
 /**
- * Fits `.die` labels: wrap on spaces (never mid-word), then shrink font if needed.
- * Text stays centered.
+ * Fits `.die` labels: keep one line when possible, shrink toward 14px, wrap at spaces only if needed.
+ * Gameplay words still wrap at spaces (never mid-word). Text stays centered.
  */
 @Injectable({ providedIn: 'root' })
 export class FitLabelsService {

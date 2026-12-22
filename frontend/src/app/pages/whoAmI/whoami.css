@@ -21,6 +21,13 @@
   z-index: 40;
 }
 
+/* Same child rule would otherwise drop the how-to / confirm overlay into the page flow. */
+.whoami > .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+}
+
 .whoami__bar {
   position: relative;
   height: 3.5rem;
@@ -121,6 +128,8 @@
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.5rem;
   padding: 0.5rem 0.85rem;
   border: 2px solid var(--color-ink);
@@ -134,7 +143,13 @@
   background: var(--color-accent);
   color: var(--color-accent-ink);
   border-color: var(--color-ink);
-  box-shadow: inset 0 0 0 1px var(--color-ink);
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+}
+
+.chip--active::before {
+  content: '✓';
+  margin-inline-end: 0.35em;
+  font-weight: 800;
 }
 
 .whoami__field {
@@ -257,9 +272,11 @@
   position: relative;
   z-index: 1;
   width: min(100%, 24rem);
+  max-height: min(100dvh - 2rem, 40rem);
+  overflow: auto;
   padding: var(--space-lg);
   border: 2px solid var(--color-ink);
-  background: var(--color-paper);
+  background-color: var(--color-paper);
   box-shadow: 5px 5px 0 var(--color-ink);
 }
 

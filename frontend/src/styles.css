@@ -102,7 +102,8 @@ html[data-theme='dark'] {
   --color-accent-2-ink: oklch(18% 0.02 260);
   --color-focus: oklch(78% 0.1 220);
   --color-error: oklch(72% 0.16 25);
-  --sticker-fill: oklch(62% 0.14 352);
+  /* 52% keeps sticker ink and ticket labels at ≥4.5:1 on the pink fill. */
+  --sticker-fill: oklch(52% 0.14 352);
   --sticker-ink: oklch(96% 0.01 95);
   --sticker-edge: oklch(30% 0.02 260);
   --sticker-shadow: oklch(8% 0.02 260);
@@ -182,6 +183,24 @@ a {
   text-decoration: none;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.field-error {
+  margin: 0;
+  color: var(--color-error);
+  font: 600 var(--text-sm) / 1.35 var(--font-body);
+}
+
 button {
   font: inherit;
 }
@@ -236,8 +255,8 @@ button {
   text-transform: uppercase;
   text-decoration: none;
   text-align: center;
-  /* Wrap at spaces first; FitLabelsService shrinks only if a word still overflows. */
-  white-space: normal;
+  /* Prefer one line; FitLabelsService shrinks, then wraps only if 14px still overflows. */
+  white-space: nowrap;
   overflow-wrap: normal;
   word-break: normal;
   hyphens: none;
@@ -308,6 +327,41 @@ button {
 .die--warm {
   background: var(--color-accent-2);
   color: var(--color-accent-2-ink);
+}
+
+/* Yo Nunca keeps wrapping labels; the rest of the app prefers one line. */
+app-nhie .die {
+  white-space: normal;
+}
+
+/* Narrow phones: keep primary labels on one line without dropping below 14px. */
+@media (max-width: 40rem) {
+  :root:not(:has(app-nhie)) .die {
+    font-stretch: 118%;
+    padding-inline: var(--space-sm);
+  }
+}
+
+/* Edge fade when a panel has more content than the visible box. */
+.scroll-fade {
+  background-color: var(--scroll-fade, var(--color-paper));
+  background-image:
+    linear-gradient(var(--scroll-fade, var(--color-paper)), transparent),
+    linear-gradient(transparent, var(--scroll-fade, var(--color-paper))),
+    linear-gradient(color-mix(in oklab, var(--color-ink) 22%, transparent), transparent),
+    linear-gradient(transparent, color-mix(in oklab, var(--color-ink) 22%, transparent));
+  background-repeat: no-repeat;
+  background-size:
+    100% 1.35rem,
+    100% 1.35rem,
+    100% 0.55rem,
+    100% 0.55rem;
+  background-attachment: local, local, scroll, scroll;
+  background-position:
+    top,
+    bottom,
+    top,
+    bottom;
 }
 
 .setup__field {

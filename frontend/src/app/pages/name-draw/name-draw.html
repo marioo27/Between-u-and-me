@@ -1,0 +1,187 @@
+<main class="names">
+  <header class="names__bar">
+    <div class="container names__bar-inner">
+      <h1 class="display names__title">{{ t().namesTitle }}</h1>
+      <app-site-menu />
+    </div>
+  </header>
+
+  <section class="container names__panel">
+    <p class="names__lead">{{ t().namesLead }}</p>
+
+    <section class="names__block">
+      <h2 class="names__heading">{{ t().namesList }}</h2>
+      <div class="names__add">
+        <label class="names__field">
+          <span>{{ t().playerNameLabel }}</span>
+          <input
+            type="text"
+            data-names="draft"
+            [attr.maxlength]="nameMax"
+            [value]="nameDraft()"
+            [attr.placeholder]="t().namesPlaceholder"
+            [attr.aria-invalid]="nameNeedError() ? true : null"
+            (input)="onNameInput($any($event.target).value)"
+            (keydown.enter)="$event.preventDefault(); addName()"
+          />
+        </label>
+        <button
+          type="button"
+          class="die"
+          data-names="add"
+          [disabled]="listFull()"
+          (click)="addName()"
+        >
+          {{ t().namesAdd }}
+        </button>
+      </div>
+      @if (nameNeedError()) {
+        <p class="names__error" role="alert">{{ t().playerNameNeeded }}</p>
+      }
+      @if (listFull()) {
+        <p class="names__hint">{{ t().namesFull }}</p>
+      }
+      <app-player-setup-list
+        [players]="people()"
+        [emptyLabel]="t().playerListEmpty"
+        [reorderLabel]="t().namesReorder"
+        [removeLabel]="t().namesRemove"
+        [nameLabel]="t().playerNameLabel"
+        (rename)="renamePerson($event)"
+        (remove)="removePerson($event)"
+        (reorder)="reorderPeople($event)"
+      />
+      @if (!canAct()) {
+        <p class="names__hint">{{ t().namesNeed }}</p>
+      }
+    </section>
+
+    <section class="names__block">
+      <h2 class="names__heading">{{ t().namesPickTitle }}</h2>
+      <button
+        type="button"
+        class="names__chip"
+        data-names="norepeat"
+        [class.names__chip--active]="noRepeat()"
+        [attr.aria-pressed]="noRepeat()"
+        (click)="toggleNoRepeat()"
+      >
+        {{ t().namesNoRepeat }}
+      </button>
+      <p class="names__hint">{{ t().namesNoRepeatHint }}</p>
+      <button
+        type="button"
+        class="die"
+        data-names="pick"
+        [disabled]="!canAct()"
+        (click)="drawName()"
+      >
+        {{ picked() ? t().namesAgain : t().namesPick }}
+      </button>
+      @if (picked(); as name) {
+        <p class="display names__winner" data-names="winner">{{ name }}</p>
+      } @else {
+        <p class="names__hint">{{ t().namesPickEmpty }}</p>
+      }
+      @if (reshuffled()) {
+        <p class="names__hint">{{ t().namesReshuffled }}</p>
+      }
+      @if (history().length > 0) {
+        <p class="names__history" data-names="history">
+          @for (name of history(); track $index) {
+            <span>{{ name }}</span>
+          }
+        </p>
+        <button type="button" class="names__text-btn" (click)="clearPick()">
+          {{ t().namesClear }}
+        </button>
+      }
+    </section>
+
+    <section class="names__block">
+      <h2 class="names__heading">{{ t().namesGroupsTitle }}</h2>
+      @if (canAct()) {
+        <p class="names__hint" data-names="recommend">{{ recommendationText() }}</p>
+        <div class="names__controls">
+          <div class="names__field">
+            <span>{{ t().namesGroupCount }}</span>
+            <span class="names__stepper">
+              <button
+                type="button"
+                class="names__step"
+                data-names="groups-minus"
+                [attr.aria-label]="t().namesFewerGroups"
+                [disabled]="activeGroupCount() <= 2"
+                (click)="bumpGroupCount(-1)"
+              >
+                −
+              </button>
+              <input
+                type="number"
+                inputmode="numeric"
+                data-names="group-count"
+                min="2"
+                [attr.max]="readyNames().length"
+                [attr.aria-label]="t().namesGroupCount"
+                [value]="activeGroupCount()"
+                (change)="setGroupCount($any($event.target).value)"
+              />
+              <button
+                type="button"
+                class="names__step"
+                data-names="groups-plus"
+                [attr.aria-label]="t().namesMoreGroups"
+                [disabled]="activeGroupCount() >= readyNames().length"
+                (click)="bumpGroupCount(1)"
+              >
+                +
+              </button>
+            </span>
+          </div>
+          <label class="names__field">
+            <span>{{ t().namesGroupSize }}</span>
+            <input
+              type="number"
+              inputmode="numeric"
+              data-names="group-size"
+              min="1"
+              [attr.max]="readyNames().length"
+              [value]="targetSize()"
+              (change)="setGroupSize($any($event.target).value)"
+            />
+          </label>
+        </div>
+        <p class="names__split" data-names="split">{{ currentSplitText() }}</p>
+        @if (groupCountTouched()) {
+          <button type="button" class="names__text-btn" data-names="use-recommend" (click)="useRecommendedGroups()">
+            {{ t().namesUseRecommend }}
+          </button>
+        }
+        <button type="button" class="die" data-names="split-go" (click)="makeGroups()">
+          {{ groups().length ? t().namesAgainGroups : t().namesMakeGroups }}
+        </button>
+      } @else {
+        <p class="names__hint">{{ t().namesNeed }}</p>
+      }
+
+      @if (groups().length > 0) {
+        <div class="names__groups" data-names="groups">
+          @for (group of groups(); track $index) {
+            <article class="names__group" data-names="group">
+              <h3 class="names__group-title">{{ groupTitle($index, group.length) }}</h3>
+              <ul>
+                @for (person of group; track person.id) {
+                  <li>{{ person.name }}</li>
+                }
+              </ul>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <p class="names__footer">
+      <a class="names__back" routerLink="/">{{ t().namesBack }}</a>
+    </p>
+  </section>
+</main>

@@ -27,7 +27,7 @@
 
   @if (open()) {
     <div
-      class="cat-strip__float"
+      class="cat-strip__float scroll-fade"
       [id]="panelId"
       role="dialog"
       [attr.aria-label]="panelLabel()"
@@ -43,6 +43,7 @@
           type="button"
           class="cat-strip__chip"
           [class.cat-strip__chip--active]="allSelected()"
+          [attr.aria-pressed]="allSelected()"
           (click)="toggleAll.emit()"
         >
           {{ allLabel() }}
@@ -52,6 +53,7 @@
             type="button"
             class="cat-strip__chip"
             [class.cat-strip__chip--active]="isSelected(cat.id)"
+            [attr.aria-pressed]="isSelected(cat.id)"
             (click)="toggleCategory.emit(cat.id)"
           >
             {{ cat.label }}

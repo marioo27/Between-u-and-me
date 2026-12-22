@@ -63,4 +63,13 @@ describe('filterArtistSuggestions', () => {
   it('returns empty for blank query', () => {
     expect(filterArtistSuggestions('  ', roster)).toEqual([]);
   });
+
+  it('forgives a short typo in the suggestion list', () => {
+    expect(filterArtistSuggestions('dukj', ['Duki', 'Drake'])).toContain('Duki');
+    expect(filterArtistSuggestions('bad buny', roster)).toContain('Bad Bunny');
+  });
+
+  it('does not treat a typo as an exact roster pick', () => {
+    expect(findSuggestedArtist('dukj', ['Duki', 'Drake'])).toBeNull();
+  });
 });

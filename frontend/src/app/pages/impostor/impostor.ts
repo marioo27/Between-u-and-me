@@ -85,6 +85,10 @@ export class Impostor {
   protected readonly selectedCategories = signal<string[]>([]);
   protected readonly players = signal<SetupPlayer[]>([]);
   protected readonly nameDraft = signal('');
+  protected readonly nameTouched = signal(false);
+  protected readonly nameNeedError = computed(
+    () => this.nameTouched() && !this.nameDraft().trim(),
+  );
   protected readonly selectedImpostors = signal(1);
   protected readonly categoriesOpen = signal(false);
   protected readonly chaos = signal(false);
@@ -200,16 +204,26 @@ export class Impostor {
 
   protected onNameInput(value: string): void {
     this.nameDraft.set(clipGraphemes(value, PLAYER_NAME_MAX));
+    if (value.trim()) this.nameTouched.set(false);
+  }
+
+  protected onNameBlur(): void {
+    this.nameTouched.set(true);
   }
 
   protected addName(): void {
-    const value = this.nameDraft();
+    const value = this.nameDraft().trim();
+    if (!value) {
+      this.nameTouched.set(true);
+      return;
+    }
     if (graphemeLength(value) > PLAYER_NAME_MAX) return;
     this.players.update((list) => [
       ...list,
       { id: nextSetupPlayerId(), name: value },
     ]);
     this.nameDraft.set('');
+    this.nameTouched.set(false);
     this.syncImpostorSelection();
   }
 

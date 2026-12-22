@@ -41,17 +41,24 @@
             maxlength="20"
             [value]="nameDraft()"
             [attr.placeholder]="t().impostorNamePlaceholder"
-            (input)="nameDraft.set($any($event.target).value)"
+            [attr.aria-invalid]="nameNeedError() ? true : null"
+            [attr.aria-describedby]="nameNeedError() ? 'whoami-name-need' : null"
+            (input)="onNameInput($any($event.target).value)"
+            (blur)="onNameBlur()"
             (keydown.enter)="$event.preventDefault(); addName()"
           />
         </label>
         <button type="button" class="die" (click)="addName()">{{ t().impostorAdd }}</button>
       </div>
+      @if (nameNeedError()) {
+        <p id="whoami-name-need" class="field-error" role="alert">{{ t().playerNameNeeded }}</p>
+      }
       <app-player-setup-list
         [players]="players()"
         [emptyLabel]="t().playerListEmpty"
         [reorderLabel]="t().impostorReorder"
         [removeLabel]="t().impostorRemove"
+        [nameLabel]="t().playerNameLabel"
         (rename)="renamePlayer($event)"
         (remove)="removePlayerById($event)"
         (reorder)="reorderPlayers($event)"
@@ -113,6 +120,7 @@
               type="button"
               class="chip"
               [class.chip--active]="rerollTargetId() === p.id"
+              [attr.aria-pressed]="rerollTargetId() === p.id"
               [disabled]="!canReroll(p.id)"
               (click)="selectRerollTarget(p.id)"
             >
@@ -154,6 +162,7 @@
               type="button"
               class="chip"
               [class.chip--active]="rerollTargetId() === p.id"
+              [attr.aria-pressed]="rerollTargetId() === p.id"
               [disabled]="!canReroll(p.id)"
               (click)="selectRerollTarget(p.id)"
             >
@@ -179,7 +188,7 @@
 
   @if (showHowTo()) {
     <div class="modal" role="dialog" [attr.aria-label]="t().whoamiHowToTitle">
-      <div class="modal__card">
+      <div class="modal__card scroll-fade">
         <h2 class="display">{{ t().whoamiHowToTitle }}</h2>
         <pre class="modal__body">{{ t().whoamiHowToBody }}</pre>
         <button type="button" class="die" (click)="closeHowTo()">OK</button>
@@ -190,7 +199,7 @@
 
   @if (cancelConfirm() !== 'idle') {
     <div class="modal" role="dialog" [attr.aria-label]="t().whoamiCancel">
-      <div class="modal__card">
+      <div class="modal__card scroll-fade">
         <h2 class="display">
           {{ cancelConfirm() === 'one' ? t().whoamiCancelConfirm1 : t().whoamiCancelConfirm2 }}
         </h2>

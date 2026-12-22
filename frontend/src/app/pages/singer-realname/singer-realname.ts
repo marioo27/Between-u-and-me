@@ -32,11 +32,14 @@ export type SingerHint = {
   region?: number[];
 };
 
+export type SingerGender = 'm' | 'f';
+
 export type SingerCard = {
   realName: string;
   answers: string[];
   hints: SingerHint[];
   image: string;
+  gender: SingerGender;
 };
 
 type Phase = 'setup' | 'play' | 'reveal';
@@ -140,6 +143,29 @@ export class SingerRealname {
   });
 
   protected readonly stageName = computed(() => this.current()?.answers[0] ?? '');
+
+  protected readonly genderSymbol = computed(() => {
+    const gender = this.current()?.gender;
+    if (gender === 'f') {
+      return '♀';
+    }
+    if (gender === 'm') {
+      return '♂';
+    }
+    return '';
+  });
+
+  protected readonly genderLabel = computed(() => {
+    const gender = this.current()?.gender;
+    const msg = this.t();
+    if (gender === 'f') {
+      return msg.cantanteGenderWoman;
+    }
+    if (gender === 'm') {
+      return msg.cantanteGenderMan;
+    }
+    return '';
+  });
 
   protected readonly filteredSuggestions = computed(() =>
     filterArtistSuggestions(this.guessDraft(), this.suggestions(), 8),

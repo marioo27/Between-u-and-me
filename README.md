@@ -29,11 +29,16 @@ Between U & Me is a small game stash for your friend group. Games today:
 - **Impostor** — pass-the-phone or room mode with seat claims per device.
 - **Who Am I** — characters to guess with yes/no questions; portraits when available; local or room. Host can **reroll** an impossible character once per seat during play.
 - **Real name** (`/cantante`) — local only: see the civil name, type the stage name; optional hard hints (text → crop → silhouette); full photo only on reveal.
-- **Draft** (`/draft`) — local only: two players, editable starting budget (default €20) and slots; table bids out loud, phone logs who bought what (min €1); side-by-side rosters at the end.
+- **Draft** (`/draft`) — local only: 2–6 players, editable starting budget (default €20) and slots; table bids out loud, phone logs who bought what (min €1); side-by-side rosters at the end.
+
+**Other** tools, separate from the games:
+
+- **Random numbers** (`/aleatorio`) — draw one or more numbers from a range split into bands, with one or more steps in each band. More than one number uses hold-to-reveal cards.
+- **Names and groups** (`/nombres`) — add names, draw one at random, or split them into groups. The app suggests roughly equal groups (12 names → 3 groups of 4) and you can change the group count or the people per group. If the names do not divide evenly, some groups get one more person.
 
 Language (ES ↔ EN) lives in the **settings menu (☰)** in the header, plus a **Personalization** page (`/personalizacion`: theme, font size, button shadow, reduce motion). **Credits** (`/creditos`) list the author and Who Am I image sources. Each game has **Room · multi-device** (create / join). Leaving a room asks for double confirmation.
 
-**Player setup list** (Impostor, Who Am I, Draft, room lobbies): edit names inline, **drag handle on the left** to reorder, **× on the right** to remove. In rooms, only the host can edit; changes sync to every device.
+**Player setup list** (Impostor, Who Am I, Draft, names, room lobbies): edit names inline, **drag handle on the left** to reorder, **× on the right** to remove. In rooms, only the host can edit; changes sync to every device.
 
 **i18n for contributors:** product source language is Spanish (`es`). Any new/changed/removed UI string in `frontend/src/app/core/i18n/i18n.ts` (and paired content banks `*-es.json` / `*-en.json`) must update **`es` and `en` in the same change**.
 
@@ -94,15 +99,16 @@ Settings menu (☰) is shown once in the [Español](#capturas-ejemplos) screensh
 - Home: brand toast, three color cards, then pick a game
 - Floating print-style atmospheres (per game / NHIE by category)
 - Per-game multi-device rooms (create or join with a code)
-- Header settings menu: language, Personalization, Credits, game shortcuts
+- Header settings menu: language, Personalization, Credits, game shortcuts, and Other tools
 - Personalization page: theme, type scale, button shadow, reduce motion
 - Credits page: app author + portrait attribution (TVmaze / press & promo stills)
-- Shared player setup list (edit / drag-reorder / remove) for Impostor, Who Am I, and room lobbies
+- Shared player setup list (edit / drag-reorder / remove) for Impostor, Who Am I, Draft, names, and room lobbies
 - NHIE: JSON prompt banks; room syncs the same phrase
 - Impostor: players, categories, chaos, discreet cards, hold-to-flip reveal (local + room setup)
-- Who Am I: ~405 characters (~60% fiction) with local portraits; in rooms the **host** can change a character (**1 reroll per seat** in play)
+- Who Am I: 441 characters with local portraits; in rooms the **host** can change a character (**1 reroll per seat** in play)
 - Real name (`/cantante`): local quiz — civil name → stage name; optional hints; portraits reused from Who Am I
-- Draft (`/draft`): local duel — editable budget/slots, theme packs + custom, phone as scoreboard (who/price, min €1)
+- Draft (`/draft`): local, 2–6 players — editable budget/slots, theme packs + custom, phone as scoreboard (who/price, min €1)
+- Other: random numbers (`/aleatorio`) and names/groups (`/nombres`)
 - Static UI on Netlify + rooms API on Render (Docker)
 
 ### Content banks (counts)
@@ -113,9 +119,9 @@ Mirrored under `frontend/public/data/` and `backend/data/` (ES + EN where the ga
 |------|------|---------|
 | **Never Have I Ever** | **630** prompts · **10** categories | *Never have I ever done it without really wanting to.* |
 | **Impostor** | **16** categories · **320** words (20 each) | Category *animales* → word **Cat** (hint: couch) |
-| **Who Am I** | **405** characters (~60% fiction) | **Iron Man** |
-| **Real name** | **37** playable · **~1360** autocomplete names (front only) | **Mauro Ezequiel Lombardo** → **Duki** |
-| **Draft** | **8** theme packs · **~14–16** items each (front only) + custom | Patio: pool, hot tub, empty greenhouse… |
+| **Who Am I** | **441** characters | **Iron Man** |
+| **Real name** | **37** playable · **1364** autocomplete names (front only) | **Mauro Ezequiel Lombardo** → **Duki** |
+| **Draft** | **8** theme packs · **50** items each (front only) + custom | Patio: pool, hot tub, empty greenhouse… |
 
 Who Am I entries are real characters only (fiction or public figures / ad mascots treated as characters). Animals or objects only when they are named characters (e.g. Toothless, BMO). Portraits live under `frontend/public/portraits/<bucket>/`. Helper scripts under `scripts/`.
 
@@ -174,7 +180,10 @@ npm test       # typecheck (tsc --noEmit)
 node scripts/bake-missing-whoami-portraits.mjs --limit=80
 node scripts/smoke-rooms-multi.mjs
 node scripts/smoke-whoami-rooms.mjs
+node scripts/rng-bands-qa.mjs
 ```
+
+`rng-bands-qa.mjs` needs the UI on `:4200`. It runs the frontend unit tests and a local browser check of the random-number bands.
 
 More detail: [frontend/README.md](frontend/README.md)
 
@@ -195,7 +204,7 @@ Between-u-and-me/
 │   ├── public/portraits/    # Who Am I face crops
 │   └── src/app/
 │         ├── core/i18n/ room/ whoami/
-│         ├── pages/ home/ neverHaveIEver/ impostor/ whoAmI/ room/ personalization/ credits/
+│         ├── pages/ home/ neverHaveIEver/ impostor/ whoAmI/ singer-realname/ draft/ random-number/ name-draw/ room/ personalization/ credits/
 │         └── shared/ site-menu/ game-atmosphere/ whoami-portrait/ player-setup-list/
 ├── scripts/                 # bank expand / portrait bake helpers
 ├── LICENSE
@@ -251,11 +260,16 @@ Between U & Me es un almacén pequeño de juegos. Ahora mismo:
 - **Impostor** — pasar el móvil o sala con claim de asientos por dispositivo.
 - **Quién soy** — personajes; ves ajenos y adivinas el tuyo; fotos cuando hay; local o sala. El **anfitrión** puede **cambiar** un personaje imposible (**1 vez por asiento** en partida).
 - **Nombre real** (`/cantante`) — solo local: ves el nombre civil, escribes el artístico; pistas opcionales (texto → recorte → silueta); foto completa solo al revelar.
-- **Draft** (`/draft`) — solo local: dos jugadores, presupuesto editable (default 20 €) y huecos; pujáis en alto, el móvil apunta quién compra (mín. 1 €); plantillas lado a lado al final.
+- **Draft** (`/draft`) — solo local: de 2 a 6 jugadores, presupuesto editable (default 20 €) y huecos; pujáis en alto, el móvil apunta quién compra (mín. 1 €); plantillas lado a lado al final.
+
+Herramientas de **Otros**, aparte de los juegos:
+
+- **Números aleatorios** (`/aleatorio`) — saca uno o varios números de un rango partido en franjas, con uno o varios pasos en cada franja. Si salen varios, se ven en cartas que hay que mantener pulsadas.
+- **Nombres y grupos** (`/nombres`) — metes nombres, sacas uno al azar o los repartes en grupos. La app propone grupos más o menos iguales (12 nombres → 3 grupos de 4) y puedes cambiar cuántos grupos o cuántas personas por grupo. Si no salen justos, algún grupo tiene uno más.
 
 El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**, y hay una página de **Personalización** (`/personalizacion`: tema, tamaño de letra, sombra de botones, reducir movimiento). **Créditos** (`/creditos`) indican el autor y de dónde salen las fotos de Quién soy. En cada juego hay **Sala · varios dispositivos** (crear o unirse). Salir de una sala pide doble confirmación.
 
-**Lista de jugadores** (Impostor, Quién soy, Draft, lobbies de sala): editar nombres, **arrastrar a la izquierda** para reordenar, **× a la derecha** para quitar. En salas solo el host edita; se sincroniza en todos los dispositivos.
+**Lista de jugadores** (Impostor, Quién soy, Draft, nombres, lobbies de sala): editar nombres, **arrastrar a la izquierda** para reordenar, **× a la derecha** para quitar. En salas solo el host edita; se sincroniza en todos los dispositivos.
 
 **i18n para contribuidores:** el idioma fuente del producto es español (`es`). Cualquier string nueva/cambiada/eliminada en `frontend/src/app/core/i18n/i18n.ts` (y bancos `*-es.json` / `*-en.json`) debe actualizar **`es` y `en` en el mismo cambio**.
 
@@ -318,14 +332,15 @@ El idioma (ES ↔ EN) se cambia en el **menú de ajustes (☰)**, y hay una pág
 - Portada con brindis, cajitas de color y catálogo de juegos
 - Atmósferas con iconos flotantes (por juego / por categoría en Yo Nunca)
 - Salas por juego (crear / unirse con código) vía Socket.IO
-- Menú ☰: idioma, Personalización, Créditos, juegos
+- Menú ☰: idioma, Personalización, Créditos, juegos y Otros
 - Página de personalización: tema, tipografía, sombra, reducir movimiento
 - Página de créditos: autor + atribución de retratos (TVmaze / stills y prensa)
-- Lista compartida de jugadores (editar / reordenar / quitar) en Impostor, Quién soy y salas
+- Lista compartida de jugadores (editar / reordenar / quitar) en Impostor, Quién soy, Draft, nombres y salas
 - Impostor en sala con el mismo tipo de ajustes que en local
-- Quién soy: ~405 personajes (~60% ficción) con retratos locales; en sala el host puede **Cambiar** / **Cambiar el mío**
+- Quién soy: 441 personajes con retratos locales; en sala el host puede **Cambiar** / **Cambiar el mío**
 - Nombre real (`/cantante`): quiz local — nombre civil → artístico; pistas opcionales; fotos de Quién soy
-- Draft (`/draft`): duelo local — presupuesto/huecos editables, packs + custom, móvil como marcador (quién/precio, mín. 1 €)
+- Draft (`/draft`): local, de 2 a 6 jugadores — presupuesto/huecos editables, packs + custom, móvil como marcador (quién/precio, mín. 1 €)
+- Otros: números aleatorios (`/aleatorio`) y nombres/grupos (`/nombres`)
 - Modo local pass-the-phone sigue disponible
 
 ### Bancos de contenido (números)
@@ -336,9 +351,9 @@ Misma data en `frontend/public/data/` y `backend/data/` (ES + EN cuando el juego
 |-------|----------|---------|
 | **Yo Nunca** | **630** frases · **10** categorías | *Yo nunca lo he hecho sin haber querido.* |
 | **Impostor** | **16** categorías · **320** palabras (20 por categoría) | Categoría *animales* → palabra **Gato** (pista: sofá) |
-| **Quién soy** | **405** personajes (~60% ficción) | **Iron Man** |
-| **Nombre real** | **37** jugables · **~1360** nombres en autocompletado (solo front) | **Mauro Ezequiel Lombardo** → **Duki** |
-| **Draft** | **8** packs · **~14–16** ítems cada uno (solo front) + custom | Patio: piscina, jacuzzi, invernadero vacío… |
+| **Quién soy** | **441** personajes | **Iron Man** |
+| **Nombre real** | **37** jugables · **1364** nombres en autocompletado (solo front) | **Mauro Ezequiel Lombardo** → **Duki** |
+| **Draft** | **8** packs · **50** ítems cada uno (solo front) + custom | Patio: piscina, jacuzzi, invernadero vacío… |
 
 Quién soy: solo personajes de verdad (ficción o famosos / mascotas de anuncio que cuenten como personaje). Animales/objetos solo si tienen nombre propio (p. ej. Desdentado, BMO). Fotos en `frontend/public/portraits/<bucket>/`. Scripts en `scripts/`.
 

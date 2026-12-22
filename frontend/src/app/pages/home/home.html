@@ -20,7 +20,7 @@
         muted
         playsinline
         loop
-        poster="/brand/logo-full.png"
+        poster="/brand/logo-full.webp"
         width="1280"
         height="720"
       >
@@ -30,6 +30,7 @@
     <div class="container hero__grid">
       <div class="hero__copy">
         <h1 id="home-title" class="display hero__title">Between U &amp; Me</h1>
+        <a class="die home__cta" href="#games">{{ t().homePickGameCta }}</a>
       </div>
       <ul class="bills" [attr.aria-label]="t().homeMomentsTitle">
         <li class="bill bill--blue">
@@ -99,6 +100,25 @@
             </div>
           </article>
         }
+      </div>
+    </div>
+  </section>
+
+  <section class="others" id="otros" aria-labelledby="others-title">
+    <div class="container">
+      <h2 id="others-title" class="display others__title">{{ t().homeOthersTitle }}</h2>
+      <p class="others__lead">{{ t().homeOthersLead }}</p>
+      <div class="others__list">
+        <article class="others__card">
+          <h3 class="display others__name">{{ t().homeRngTitle }}</h3>
+          <p class="others__blurb">{{ t().homeRngBlurb }}</p>
+          <a class="die others__cta" routerLink="/aleatorio">{{ t().homeRngOpen }}</a>
+        </article>
+        <article class="others__card">
+          <h3 class="display others__name">{{ t().homeNamesTitle }}</h3>
+          <p class="others__blurb">{{ t().homeNamesBlurb }}</p>
+          <a class="die others__cta" routerLink="/nombres">{{ t().homeRngOpen }}</a>
+        </article>
       </div>
     </div>
   </section>

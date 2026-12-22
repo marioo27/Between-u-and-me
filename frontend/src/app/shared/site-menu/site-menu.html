@@ -15,7 +15,7 @@
   </button>
 
   @if (open()) {
-    <div class="site-menu__panel" role="menu" [attr.aria-label]="t().menuTitle">
+    <div class="site-menu__panel scroll-fade" role="menu" [attr.aria-label]="t().menuTitle">
       <section class="site-menu__section">
         <h2 class="site-menu__heading">{{ langHeading() }}</h2>
         <div class="site-menu__row" role="group" [attr.aria-label]="langHeading()">
@@ -64,6 +64,16 @@
         </a>
         <a class="site-menu__link site-menu__link--nested" role="menuitem" routerLink="/draft" (click)="close()">
           {{ t().menuDraft }}
+        </a>
+      </section>
+
+      <section class="site-menu__section">
+        <h2 class="site-menu__heading">{{ t().menuOthers }}</h2>
+        <a class="site-menu__link site-menu__link--nested" role="menuitem" routerLink="/aleatorio" (click)="close()">
+          {{ t().menuRng }}
+        </a>
+        <a class="site-menu__link site-menu__link--nested" role="menuitem" routerLink="/nombres" (click)="close()">
+          {{ t().menuNames }}
         </a>
       </section>
 

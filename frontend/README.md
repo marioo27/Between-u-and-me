@@ -21,7 +21,8 @@ npm test       # Vitest unit tests
 
 ## Notes
 
-- Games: `/` home catalog, `/nhie` Never Have I Ever, `/impostor` Impostor, `/whoami` Who Am I.
+- Games: `/` home catalog, `/nhie` Never Have I Ever, `/impostor` Impostor, `/whoami` Who Am I, `/cantante` Guess the artist, `/draft` Draft.
+- Other: `/aleatorio` random numbers, `/nombres` names and groups.
 - Settings: `/personalizacion` (theme, type, shadow, motion) · `/creditos` (author + portrait sources).
 - Language + navigation live in the header **settings menu** (`shared/site-menu`).
 - Content banks in `public/data/` (NHIE, Impostor, Who Am I ES/EN). Who Am I portraits in `public/portraits/<bucket>/`.

@@ -7,7 +7,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Empezó en casetes del underground boricua mucho antes de llenar estadios."
+        "value": "Puertorriqueño del reguetón de estadio; el nombre civil casi nunca sale en radio."
       },
       {
         "type": "crop",
@@ -24,7 +24,8 @@
         "value": "/portraits/music/daddy-yankee.jpg"
       }
     ],
-    "image": "/portraits/music/daddy-yankee.jpg"
+    "image": "/portraits/music/daddy-yankee.jpg",
+    "gender": "m"
   },
   {
     "realName": "Abel Makkonen Tesfaye",
@@ -35,7 +36,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Su alias suena a un final de semana mal escrito a propósito."
+        "value": "Canadiense de R&B nocturno; al principio subía temas sin enseñar la cara."
       },
       {
         "type": "crop",
@@ -52,7 +53,8 @@
         "value": "/portraits/music/the-weeknd.jpg"
       }
     ],
-    "image": "/portraits/music/the-weeknd.jpg"
+    "image": "/portraits/music/the-weeknd.jpg",
+    "gender": "m"
   },
   {
     "realName": "Benito Antonio Martínez Ocasio",
@@ -62,7 +64,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Antes de los hits, repartía cajas en un supermercado de Vega Baja."
+        "value": "Puertorriqueño de trap latino; antes de petarlo curraba de cara al público."
       },
       {
         "type": "crop",
@@ -79,7 +81,8 @@
         "value": "/portraits/music/bad-bunny.jpg"
       }
     ],
-    "image": "/portraits/music/bad-bunny.jpg"
+    "image": "/portraits/music/bad-bunny.jpg",
+    "gender": "m"
   },
   {
     "realName": "Mauro Ezequiel Lombardo",
@@ -89,7 +92,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Empezó soltando freestyles en una plaza de Buenos Aires; el apodo se lo quedó la gente."
+        "value": "Argentino del trap; se hizo nombre en plazas de freestyle de Buenos Aires."
       },
       {
         "type": "crop",
@@ -106,7 +109,8 @@
         "value": "/portraits/music/duki.jpg"
       }
     ],
-    "image": "/portraits/music/duki.jpg"
+    "image": "/portraits/music/duki.jpg",
+    "gender": "m"
   },
   {
     "realName": "Marshall Bruce Mathers III",
@@ -117,7 +121,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Creció entre Detroit y un alter ego rubio que insulta a todo el mundo."
+        "value": "Rapero de Detroit; tiene un alter ego más gamberro que él mismo."
       },
       {
         "type": "crop",
@@ -134,7 +138,8 @@
         "value": "/portraits/music/eminem.jpg"
       }
     ],
-    "image": "/portraits/music/eminem.jpg"
+    "image": "/portraits/music/eminem.jpg",
+    "gender": "m"
   },
   {
     "realName": "Stefani Joanne Angelina Germanotta",
@@ -145,7 +150,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "El apellido artístico lo tomó de una canción de Queen."
+        "value": "Estadounidense de pop teatral; empezó tocando en clubs de Nueva York."
       },
       {
         "type": "crop",
@@ -162,7 +167,8 @@
         "value": "/portraits/music/lady-gaga.jpg"
       }
     ],
-    "image": "/portraits/music/lady-gaga.jpg"
+    "image": "/portraits/music/lady-gaga.jpg",
+    "gender": "f"
   },
   {
     "realName": "Elizabeth Woolridge Grant",
@@ -173,7 +179,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Antes del cine noir pop, firmaba demos con otro nombre en la costa este."
+        "value": "Estadounidense de pop melancólico, con estética de cine antiguo."
       },
       {
         "type": "crop",
@@ -190,7 +196,8 @@
         "value": "/portraits/music/lana-del-rey.jpg"
       }
     ],
-    "image": "/portraits/music/lana-del-rey.jpg"
+    "image": "/portraits/music/lana-del-rey.jpg",
+    "gender": "f"
   },
   {
     "realName": "Amala Ratna Zandile Dlamini",
@@ -201,7 +208,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "El mote viene de una planta y de un meme de internet de hace años."
+        "value": "Estadounidense que mezcla rap, pop y R&B; el mote no usa su nombre de pila."
       },
       {
         "type": "crop",
@@ -218,7 +225,8 @@
         "value": "/portraits/music/doja-cat.jpg"
       }
     ],
-    "image": "/portraits/music/doja-cat.jpg"
+    "image": "/portraits/music/doja-cat.jpg",
+    "gender": "f"
   },
   {
     "realName": "Belcalis Marlenis Almánzar",
@@ -229,7 +237,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Pasó de reality y redes en el Bronx a coronar listas globales."
+        "value": "Del Bronx; saltó de las redes y un reality a las listas."
       },
       {
         "type": "crop",
@@ -246,7 +254,8 @@
         "value": "/portraits/music/cardi-b.jpg"
       }
     ],
-    "image": "/portraits/music/cardi-b.jpg"
+    "image": "/portraits/music/cardi-b.jpg",
+    "gender": "f"
   },
   {
     "realName": "Alecia Beth Moore",
@@ -257,7 +266,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "El color del pelo le dio el alias cuando aún cantaba en clubes."
+        "value": "Estadounidense de pop-rock; directos acrobáticos y mucha energía."
       },
       {
         "type": "crop",
@@ -274,7 +283,8 @@
         "value": "/portraits/music/pink.jpg"
       }
     ],
-    "image": "/portraits/music/pink.jpg"
+    "image": "/portraits/music/pink.jpg",
+    "gender": "f"
   },
   {
     "realName": "Katheryn Elizabeth Hudson",
@@ -284,7 +294,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Cambió el apellido para no mezclarse con otra cantante cristiana de su familia."
+        "value": "Estadounidense de pop de estadio; el apellido artístico no es el civil."
       },
       {
         "type": "crop",
@@ -301,7 +311,8 @@
         "value": "/portraits/music/katy-perry.jpg"
       }
     ],
-    "image": "/portraits/music/katy-perry.jpg"
+    "image": "/portraits/music/katy-perry.jpg",
+    "gender": "f"
   },
   {
     "realName": "Onika Tanya Maraj",
@@ -312,7 +323,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Nació en Trinidad y se crió en Queens; el apellido artístico es un giro del real."
+        "value": "Nacida en Trinidad y criada en Queens; figura del rap comercial."
       },
       {
         "type": "crop",
@@ -329,7 +340,8 @@
         "value": "/portraits/music/nicki-minaj.jpg"
       }
     ],
-    "image": "/portraits/music/nicki-minaj.jpg"
+    "image": "/portraits/music/nicki-minaj.jpg",
+    "gender": "f"
   },
   {
     "realName": "Austin Richard Post",
@@ -340,7 +352,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "El apellido real es tan corto que lo convirtió en la primera mitad del alias."
+        "value": "Estadounidense que mezcla rap, rock y pop; empezó a sonar fuerte en internet."
       },
       {
         "type": "crop",
@@ -357,7 +369,8 @@
         "value": "/portraits/music/post-malone.jpg"
       }
     ],
-    "image": "/portraits/music/post-malone.jpg"
+    "image": "/portraits/music/post-malone.jpg",
+    "gender": "m"
   },
   {
     "realName": "Peter Gene Hernandez",
@@ -367,7 +380,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "En casa le decían Bruno; lo de Mars llegó después, por el espacio."
+        "value": "Hawaiano de funk y pop; los directos van con banda, no solo DJ."
       },
       {
         "type": "crop",
@@ -384,7 +397,8 @@
         "value": "/portraits/music/bruno-mars.jpg"
       }
     ],
-    "image": "/portraits/music/bruno-mars.jpg"
+    "image": "/portraits/music/bruno-mars.jpg",
+    "gender": "m"
   },
   {
     "realName": "Adele Laurie Blue Adkins",
@@ -394,7 +408,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Solo usa el primer nombre; los otros dos casi nunca salen en carteles."
+        "value": "Británica de voz soul; baladas de desamor pensadas para estadios."
       },
       {
         "type": "crop",
@@ -411,7 +425,8 @@
         "value": "/portraits/music/adele.jpg"
       }
     ],
-    "image": "/portraits/music/adele.jpg"
+    "image": "/portraits/music/adele.jpg",
+    "gender": "f"
   },
   {
     "realName": "Destiny Hope Cyrus",
@@ -422,7 +437,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "De pequeña sonreía tanto que en casa le inventaron otro nombre."
+        "value": "Estadounidense de pop; de niña ya era famosa en la tele."
       },
       {
         "type": "crop",
@@ -439,7 +454,8 @@
         "value": "/portraits/music/miley-cyrus.jpg"
       }
     ],
-    "image": "/portraits/music/miley-cyrus.jpg"
+    "image": "/portraits/music/miley-cyrus.jpg",
+    "gender": "f"
   },
   {
     "realName": "Daniel Heredia Vidal",
@@ -450,7 +466,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Mallorquín de voz suave; el alias parece una matrícula inventada."
+        "value": "Mallorquín de R&B y urbano suave; empezó como productor."
       },
       {
         "type": "crop",
@@ -467,7 +483,8 @@
         "value": "/portraits/music/rels-b.jpg"
       }
     ],
-    "image": "/portraits/music/rels-b.jpg"
+    "image": "/portraits/music/rels-b.jpg",
+    "gender": "m"
   },
   {
     "realName": "Antón Álvarez Alfaro",
@@ -479,7 +496,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Antes del moniker actual, firmaba temas con un apodo de barrio madrileño."
+        "value": "Madrileño; pasó del rap de barrio a un pop más de autor."
       },
       {
         "type": "crop",
@@ -496,7 +513,8 @@
         "value": "/portraits/music/c-tangana.jpg"
       }
     ],
-    "image": "/portraits/music/c-tangana.jpg"
+    "image": "/portraits/music/c-tangana.jpg",
+    "gender": "m"
   },
   {
     "realName": "Alba Farelo Solé",
@@ -506,7 +524,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Catalana que mezcló dancehall con catalán; el alias suena a patois caribeño."
+        "value": "Catalana de dancehall y urbano; canta mucho en catalán."
       },
       {
         "type": "crop",
@@ -523,17 +541,18 @@
         "value": "/portraits/music/bad-gyal.jpg"
       }
     ],
-    "image": "/portraits/music/bad-gyal.jpg"
+    "image": "/portraits/music/bad-gyal.jpg",
+    "gender": "f"
   },
   {
-    "realName": "Sergio Aimar Castellano",
+    "realName": "Sergio Aimar Castellano Almeida",
     "answers": [
       "La Pantera"
     ],
     "hints": [
       {
         "type": "text",
-        "value": "El mote es animal; el nombre de pila casi nunca sale en los titulares."
+        "value": "Canario de trap y reguetón; el mote es de animal."
       },
       {
         "type": "crop",
@@ -550,7 +569,8 @@
         "value": "/portraits/music/la-pantera.jpg"
       }
     ],
-    "image": "/portraits/music/la-pantera.jpg"
+    "image": "/portraits/music/la-pantera.jpg",
+    "gender": "m"
   },
   {
     "realName": "Salomón Villada Hoyos",
@@ -561,7 +581,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Medellín; a veces firma con un apodo que suena a fercho mal escrito."
+        "value": "De Medellín; reguetón colombiano de la nueva ola."
       },
       {
         "type": "crop",
@@ -578,7 +598,8 @@
         "value": "/portraits/music/feid.jpg"
       }
     ],
-    "image": "/portraits/music/feid.jpg"
+    "image": "/portraits/music/feid.jpg",
+    "gender": "m"
   },
   {
     "realName": "Emmanuel Gazmey Santiago",
@@ -589,7 +610,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Las dos letras del alias son iniciales; el nombre completo casi no se usa en radio."
+        "value": "Puertorriqueño de trap latino; figura fuerte de finales de los 2010."
       },
       {
         "type": "crop",
@@ -606,7 +627,8 @@
         "value": "/portraits/music/anuel-aa.jpg"
       }
     ],
-    "image": "/portraits/music/anuel-aa.jpg"
+    "image": "/portraits/music/anuel-aa.jpg",
+    "gender": "m"
   },
   {
     "realName": "Carlos Efrén Reyes Rosado",
@@ -616,7 +638,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Bayamón; el alias no comparte ni una sílaba con Carlos."
+        "value": "Puertorriqueño de reguetón; el alias no suena a su nombre de pila."
       },
       {
         "type": "crop",
@@ -633,7 +655,8 @@
         "value": "/portraits/music/farruko.jpg"
       }
     ],
-    "image": "/portraits/music/farruko.jpg"
+    "image": "/portraits/music/farruko.jpg",
+    "gender": "m"
   },
   {
     "realName": "Nick Rivera Caminero",
@@ -643,7 +666,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Empezó de niño en Boston/Puerto Rico; el Jam del alias no es apellido."
+        "value": "Creció entre Boston y Puerto Rico; pionero del reguetón comercial."
       },
       {
         "type": "crop",
@@ -660,7 +683,8 @@
         "value": "/portraits/music/nicky-jam.jpg"
       }
     ],
-    "image": "/portraits/music/nicky-jam.jpg"
+    "image": "/portraits/music/nicky-jam.jpg",
+    "gender": "m"
   },
   {
     "realName": "Raúl Alejandro Ocasio Ruiz",
@@ -671,7 +695,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Acorta Raúl a un monosílabo raro; Alejandro se queda entero en el cartel."
+        "value": "Puertorriqueño de pop urbano; empezó de corista antes de ir en solitario."
       },
       {
         "type": "crop",
@@ -688,7 +712,8 @@
         "value": "/portraits/music/rauw-alejandro.jpg"
       }
     ],
-    "image": "/portraits/music/rauw-alejandro.jpg"
+    "image": "/portraits/music/rauw-alejandro.jpg",
+    "gender": "m"
   },
   {
     "realName": "Mateo Palacios Corazzina",
@@ -698,7 +723,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "El alias es un fenómeno del cielo; el nombre de pila es de santo."
+        "value": "Argentino de rap; ganó batallas de freestyle siendo muy joven."
       },
       {
         "type": "crop",
@@ -715,10 +740,11 @@
         "value": "/portraits/music/trueno.jpg"
       }
     ],
-    "image": "/portraits/music/trueno.jpg"
+    "image": "/portraits/music/trueno.jpg",
+    "gender": "m"
   },
   {
-    "realName": "Alejo Acosta",
+    "realName": "Alejo Nahuel Acosta",
     "answers": [
       "YSY A",
       "YSYA",
@@ -727,7 +753,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Iniciales raras en mayúsculas; detrás hay un Alejo de la escena argentina."
+        "value": "Argentino del trap; de adolescente movió un torneo de rap en Buenos Aires."
       },
       {
         "type": "crop",
@@ -744,10 +770,11 @@
         "value": "/portraits/music/ysy-a.jpg"
       }
     ],
-    "image": "/portraits/music/ysy-a.jpg"
+    "image": "/portraits/music/ysy-a.jpg",
+    "gender": "m"
   },
   {
-    "realName": "Santiago Álvarado",
+    "realName": "Sebastián Ezequiel Chinellato",
     "answers": [
       "Neo Pistea",
       "Neo"
@@ -755,7 +782,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Mitad del alias suena a nuevo; la otra mitad no es un apellido real."
+        "value": "Argentino; de los primeros nombres del trap en Buenos Aires."
       },
       {
         "type": "crop",
@@ -772,7 +799,8 @@
         "value": "/portraits/music/neo-pistea.jpg"
       }
     ],
-    "image": "/portraits/music/neo-pistea.jpg"
+    "image": "/portraits/music/neo-pistea.jpg",
+    "gender": "m"
   },
   {
     "realName": "Gonzalo Julián Conde",
@@ -783,7 +811,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Productor de sesiones numeradas; el alias no parece un nombre de pila."
+        "value": "Productor argentino; casi nunca canta, pone la base."
       },
       {
         "type": "crop",
@@ -800,7 +828,8 @@
         "value": "/portraits/music/bizarrap.jpg"
       }
     ],
-    "image": "/portraits/music/bizarrap.jpg"
+    "image": "/portraits/music/bizarrap.jpg",
+    "gender": "m"
   },
   {
     "realName": "Carolina Giraldo Navarro",
@@ -812,7 +841,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Acorta Carolina y añade una letra; Medellín de origen."
+        "value": "Colombiana de reguetón; de las voces más grandes del género."
       },
       {
         "type": "crop",
@@ -829,10 +858,11 @@
         "value": "/portraits/music/karol-g.jpg"
       }
     ],
-    "image": "/portraits/music/karol-g.jpg"
+    "image": "/portraits/music/karol-g.jpg",
+    "gender": "f"
   },
   {
-    "realName": "Carlos Vázquez",
+    "realName": "Carlos Bruñas Zamorín",
     "answers": [
       "Cruz Cafuné",
       "Cafuné",
@@ -841,7 +871,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Canario; el segundo apellido artístico es una palabra portuguesa de caricias en el pelo."
+        "value": "Canario de rap melodioso; escena urbana de las islas."
       },
       {
         "type": "crop",
@@ -858,17 +888,18 @@
         "value": "/portraits/music/cruz-cafune.jpg"
       }
     ],
-    "image": "/portraits/music/cruz-cafune.jpg"
+    "image": "/portraits/music/cruz-cafune.jpg",
+    "gender": "m"
   },
   {
-    "realName": "Elohim Berrocal Fraczek",
+    "realName": "Pablo Enoc Bayo Ruiz",
     "answers": [
       "Dellafuente"
     ],
     "hints": [
       {
         "type": "text",
-        "value": "Granadino; el alias suena a una dirección, no a Elohim."
+        "value": "Granadino que mezcla trap, flamenco y pop."
       },
       {
         "type": "crop",
@@ -885,10 +916,11 @@
         "value": "/portraits/music/dellafuente.jpg"
       }
     ],
-    "image": "/portraits/music/dellafuente.jpg"
+    "image": "/portraits/music/dellafuente.jpg",
+    "gender": "m"
   },
   {
-    "realName": "Cristian García",
+    "realName": "Pedro Ruibal Iglesias",
     "answers": [
       "Hard GZ",
       "Hardgz"
@@ -896,7 +928,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Gallego; las dos letras finales del alias no son su apellido."
+        "value": "Gallego de rap de la vieja escuela; también tiene un alter ego más trap."
       },
       {
         "type": "crop",
@@ -913,10 +945,11 @@
         "value": "/portraits/music/hard-gz.jpg"
       }
     ],
-    "image": "/portraits/music/hard-gz.jpg"
+    "image": "/portraits/music/hard-gz.jpg",
+    "gender": "m"
   },
   {
-    "realName": "Mohamed Achraf",
+    "realName": "Mohamed El Rifi Ben Yechou",
     "answers": [
       "Beny Jr",
       "Beny Junior",
@@ -925,7 +958,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "El alias no comparte letras con Mohamed; escena de Barcelona."
+        "value": "Criado en el área de Barcelona; trap y drill."
       },
       {
         "type": "crop",
@@ -942,10 +975,11 @@
         "value": "/portraits/music/beny-jr.jpg"
       }
     ],
-    "image": "/portraits/music/beny-jr.jpg"
+    "image": "/portraits/music/beny-jr.jpg",
+    "gender": "m"
   },
   {
-    "realName": "José Carlos Reyes",
+    "realName": "Juan Manuel Cortés Reyes",
     "answers": [
       "JC Reyes",
       "J.C. Reyes"
@@ -953,7 +987,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "Solo deja las iniciales del nombre compuesto; el apellido sí se queda."
+        "value": "Sevillano de urbano; temas de calle y estribillos muy de fiesta."
       },
       {
         "type": "crop",
@@ -970,10 +1004,11 @@
         "value": "/portraits/music/jc-reyes.jpg"
       }
     ],
-    "image": "/portraits/music/jc-reyes.jpg"
+    "image": "/portraits/music/jc-reyes.jpg",
+    "gender": "m"
   },
   {
-    "realName": "Jorge Escafre",
+    "realName": "Jorge Escorial Moreno",
     "answers": [
       "Recycled J",
       "RecycledJ"
@@ -981,7 +1016,7 @@
     "hints": [
       {
         "type": "text",
-        "value": "El alias habla de reutilizar; detrás hay un Jorge de la escena española."
+        "value": "Madrileño de Carabanchel; mezcla rap, pop y sonidos de club."
       },
       {
         "type": "crop",
@@ -998,17 +1033,18 @@
         "value": "/portraits/music/recycled-j.jpg"
       }
     ],
-    "image": "/portraits/music/recycled-j.jpg"
+    "image": "/portraits/music/recycled-j.jpg",
+    "gender": "m"
   },
   {
-    "realName": "José Javier Martínez",
+    "realName": "Miguel Cantos Gómez",
     "answers": [
       "Saiko"
     ],
     "hints": [
       {
         "type": "text",
-        "value": "Murciano; el alias no parece un Jose ni un Javier."
+        "value": "Granadino de reguetón y trap; el apodo viene de las batallas."
       },
       {
         "type": "crop",
@@ -1025,6 +1061,7 @@
         "value": "/portraits/music/saiko.jpg"
       }
     ],
-    "image": "/portraits/music/saiko.jpg"
+    "image": "/portraits/music/saiko.jpg",
+    "gender": "m"
   }
 ]

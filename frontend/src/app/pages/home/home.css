@@ -64,6 +64,17 @@
   font: 600 var(--text-sm) / 1.2 var(--font-outlier);
 }
 
+.hero__copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+}
+
+.home__cta {
+  width: fit-content;
+  max-width: 100%;
+}
+
 .games {
   padding-block: var(--space-xl) var(--space-2xl);
 }
@@ -516,6 +527,52 @@
   margin-top: var(--space-xs);
 }
 
+.others {
+  padding-block: 0 var(--space-2xl);
+}
+
+.others__title {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-title);
+}
+
+.others__lead {
+  margin: 0 0 var(--space-lg);
+  max-width: 42ch;
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+}
+
+.others__list {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.others__card {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  max-width: 36rem;
+  padding: var(--space-lg);
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-2);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.others__name {
+  margin: 0;
+  font-size: clamp(1.45rem, 4vw, 2.1rem);
+}
+
+.others__blurb {
+  margin: 0;
+  max-width: 36ch;
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+}
+
+.others__cta {
+  justify-self: start;
+}
+
 .close {
   padding-block: var(--space-3xl);
   background: var(--color-inverse);
@@ -603,8 +660,7 @@
 
   .die {
     max-width: 100%;
-    padding: var(--space-sm) var(--space-lg);
-    font-size: var(--text-md);
+    padding: var(--space-sm) var(--space-md);
   }
 
   .close {

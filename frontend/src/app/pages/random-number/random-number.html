@@ -1,0 +1,293 @@
+<main class="rng">
+  <header class="rng__bar">
+    <div class="container rng__bar-inner">
+      <h1 class="display rng__title">{{ t().rngTitle }}</h1>
+      <app-site-menu />
+    </div>
+  </header>
+
+  <section class="container rng__panel">
+    @if (!flashcardActive()) {
+    <p class="rng__lead">{{ t().rngLead }}</p>
+
+    <div class="rng__range">
+      <label class="rng__field">
+        <span>{{ t().rngMin }}</span>
+        <input
+          type="number"
+          inputmode="decimal"
+          data-rng="min"
+          [value]="minDraft()"
+          (input)="setMin($any($event.target).value)"
+        />
+      </label>
+      <label class="rng__field">
+        <span>{{ t().rngMax }}</span>
+        <input
+          type="number"
+          inputmode="decimal"
+          data-rng="max"
+          [value]="maxDraft()"
+          (input)="setMax($any($event.target).value)"
+        />
+      </label>
+    </div>
+
+    <section class="rng__block">
+      <div class="rng__bands-head">
+        <h2 class="rng__heading">{{ t().rngBands }}</h2>
+        <button type="button" class="rng__text-btn" data-rng="fill" (click)="fillBands()">
+          {{ t().rngFillBands }}
+        </button>
+      </div>
+      <p class="rng__hint">{{ t().rngBandHint }}</p>
+
+      @for (band of bands(); track band.id; let i = $index) {
+        <article class="rng__band" data-rng="band">
+          <div class="rng__band-top">
+            <p class="rng__band-from">
+              <span>{{ t().rngBandFrom }}</span>
+              <strong data-rng="band-from">{{ bandFrom(i) }}</strong>
+            </p>
+            <label class="rng__field">
+              <span>{{ t().rngBandCeiling }}</span>
+              <input
+                type="number"
+                inputmode="decimal"
+                data-rng="band-ceiling"
+                [value]="band.ceiling"
+                (input)="setBandCeiling(band.id, $any($event.target).value)"
+                (change)="commitBandCeiling(band.id)"
+              />
+            </label>
+            @if (bands().length > 1) {
+              <button
+                type="button"
+                class="rng__remove"
+                [attr.aria-label]="t().rngRemoveBand"
+                (click)="removeBand(band.id)"
+              >
+                ×
+              </button>
+            }
+          </div>
+          <p class="rng__band-label">{{ t().rngBandSteps }}</p>
+          <div
+            class="rng__dropdown"
+            [class.rng__dropdown--open]="openStepsId() === band.id"
+            (pointerdown)="$event.stopPropagation()"
+          >
+            <button
+              type="button"
+              class="rng__dropdown-btn"
+              data-rng="steps-toggle"
+              [attr.aria-expanded]="openStepsId() === band.id"
+              [attr.aria-label]="t().rngBandSteps"
+              (click)="toggleStepsMenu(band.id, $event)"
+            >
+              @if (band.steps.length === 0) {
+                <span class="rng__dropdown-placeholder">{{ t().rngStepsPick }}</span>
+              } @else {
+                <span class="rng__picked-list">
+                  @for (step of sortedSteps(band); track step) {
+                    <span class="rng__picked" data-rng="band-step-selected" [attr.data-step]="step">
+                      <span>{{ stepLabel(step) }}</span>
+                      @if (stepExample(i, step); as example) {
+                        <span class="rng__picked-example" data-rng="band-step-selected-example">{{
+                          example
+                        }}</span>
+                      }
+                    </span>
+                  }
+                </span>
+              }
+              <span class="rng__dropdown-caret" aria-hidden="true"></span>
+            </button>
+            @if (openStepsId() === band.id) {
+              <div class="rng__dropdown-menu" role="listbox" aria-multiselectable="true">
+                @for (option of stepOptions(band); track option) {
+                  <button
+                    type="button"
+                    class="rng__dropdown-option"
+                    data-rng="band-step"
+                    role="option"
+                    [attr.data-step]="option"
+                    [class.rng__dropdown-option--on]="band.steps.includes(option)"
+                    [attr.aria-pressed]="band.steps.includes(option)"
+                    [attr.aria-selected]="band.steps.includes(option)"
+                    (click)="toggleBandStep(band.id, option, $event)"
+                  >
+                    <span class="rng__dropdown-check" aria-hidden="true">{{
+                      band.steps.includes(option) ? '✓' : ''
+                    }}</span>
+                    <span class="rng__dropdown-copy">
+                      <strong>{{ stepLabel(option) }}</strong>
+                      @if (stepExample(i, option); as example) {
+                        <span class="rng__step-example" data-rng="band-step-example">{{ example }}</span>
+                      }
+                    </span>
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </section>
+
+    <section class="rng__block">
+      <h2 class="rng__heading">{{ t().rngCount }}</h2>
+      <div class="rng__row" role="group" [attr.aria-label]="t().rngCount">
+        @for (option of countOptions(); track option) {
+          <button
+            type="button"
+            class="rng__chip"
+            data-rng="count"
+            [attr.data-count]="option"
+            [class.rng__chip--active]="count() === option"
+            [attr.aria-pressed]="count() === option"
+            (click)="chooseCount(option)"
+          >
+            {{ option }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="rng__block">
+      <button
+        type="button"
+        class="rng__chip"
+        [class.rng__chip--active]="noRepeat()"
+        [attr.aria-pressed]="noRepeat()"
+        (click)="toggleNoRepeat()"
+      >
+        {{ t().rngNoRepeat }}
+      </button>
+      <p class="rng__hint">{{ t().rngNoRepeatHint }}</p>
+    </section>
+
+    <div class="rng__actions">
+      <button type="button" class="die" data-rng="draw" [disabled]="!canDraw()" (click)="draw()">
+        {{ result().length ? t().rngAgain : t().rngDraw }}
+      </button>
+      <button
+        type="button"
+        class="rng__chip"
+        data-rng="pool-toggle"
+        [disabled]="!canDraw()"
+        [attr.aria-expanded]="showPool()"
+        (click)="togglePool()"
+      >
+        {{ showPool() ? t().rngHidePool : t().rngShowPool }}
+      </button>
+      @if (!canDraw()) {
+        <p class="rng__error" role="alert">{{ errorText() }}</p>
+      }
+    </div>
+
+    @if (showPool() && canDraw()) {
+      <section class="rng__pool" data-rng="pool" aria-live="polite">
+        <h2 class="rng__heading">{{ t().rngPoolTitle }}</h2>
+        <p class="rng__hint">{{ poolCountLabel() }}</p>
+        @for (group of allowedBandGroups(); track group.from) {
+          <div class="rng__pool-band" data-rng="pool-band">
+            <p class="rng__pool-band-title">{{ poolBandTitle(group.from, group.to) }}</p>
+            <p class="rng__pool-list">
+              @for (value of group.head; track value) {
+                <span>{{ format(value) }}</span>
+              }
+              @if (group.truncated) {
+                <span aria-hidden="true">…</span>
+              }
+              @for (value of group.tail; track value) {
+                <span>{{ format(value) }}</span>
+              }
+            </p>
+            <p class="rng__hint">{{ poolBandCount(group.count) }}</p>
+          </div>
+        }
+      </section>
+    }
+    }
+
+    @if (flashcardActive()) {
+      <section class="rng__flash" aria-live="polite" data-rng="flash">
+        <p class="rng__flash-pass">{{ t().rngFlashPass }}</p>
+        <p class="display rng__flash-label" data-rng="flash-label">{{ flashLabel() }}</p>
+        <button
+          type="button"
+          class="flip-card"
+          data-rng="flash-card"
+          [class.flip-card--open]="flash().holding"
+          [attr.aria-label]="flash().holding ? null : flashLabel() + '. ' + t().rngFlashHold"
+          (pointerdown)="holdStart($event)"
+          (pointerup)="holdEnd()"
+          (pointercancel)="holdEnd()"
+        >
+          <span class="flip-card__face flip-card__face--back" [attr.aria-hidden]="flash().holding ? true : null">
+            <span class="flip-card__name">{{ flashLabel() }}</span>
+            <span class="flip-card__hold">{{ t().rngFlashHold }}</span>
+          </span>
+          <span class="flip-card__face flip-card__face--front" [attr.aria-hidden]="flash().holding ? null : true">
+            @if (flashValue(); as shown) {
+              <span class="flip-card__word" data-rng="flash-value">{{ format(shown) }}</span>
+            }
+          </span>
+        </button>
+        @if (!flash().seen) {
+          <p class="rng__hint" id="rng-hold-hint">{{ t().rngFlashHoldBeforeNext }}</p>
+        }
+        <button
+          type="button"
+          class="die"
+          data-rng="flash-next"
+          [disabled]="!flash().seen"
+          [attr.aria-describedby]="!flash().seen ? 'rng-hold-hint' : null"
+          (click)="nextFlashcard()"
+        >
+          {{ flash().index >= result().length - 1 ? t().rngFlashDone : t().rngFlashNext }}
+        </button>
+        <button type="button" class="rng__text-btn" data-rng="flash-back" (click)="leaveFlashcards()">
+          {{ t().rngFlashBack }}
+        </button>
+      </section>
+    } @else {
+      <section class="rng__result" aria-live="polite">
+        <h2 class="rng__heading">{{ t().rngResult }}</h2>
+        @if (result().length === 0) {
+          <p class="rng__hint">{{ t().rngEmptyResult }}</p>
+        } @else if (flashcardComplete()) {
+          <p class="rng__hint" data-rng="flash-complete">{{ t().rngFlashComplete }}</p>
+        } @else {
+          <p class="display rng__number" data-rng="result">
+            @for (value of result(); track $index) {
+              <span>{{ format(value) }}</span>
+            }
+          </p>
+        }
+        @if (reshuffled()) {
+          <p class="rng__hint">{{ t().rngReshuffled }}</p>
+        }
+      </section>
+    }
+
+    @if (history().length > 0 && !flashcardActive()) {
+      <section class="rng__block">
+        <h2 class="rng__heading">{{ t().rngHistory }}</h2>
+        <p class="rng__history">
+          @for (value of history(); track $index) {
+            <span>{{ format(value) }}</span>
+          }
+        </p>
+        <button type="button" class="rng__clear" (click)="clearHistory()">
+          {{ t().rngClear }}
+        </button>
+      </section>
+    }
+
+    <p class="rng__footer">
+      <a class="rng__back" routerLink="/">{{ t().rngBack }}</a>
+    </p>
+  </section>
+</main>

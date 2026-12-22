@@ -73,5 +73,15 @@
   .atmosphere__motif {
     animation: none;
     translate: -50% -50%;
+    will-change: auto;
+  }
+}
+
+/* Phones: keep the motifs, stop the drift so it does not compete with focus or first paint. */
+@media (max-width: 40rem) {
+  .atmosphere__motif {
+    animation: none;
+    translate: -50% -50%;
+    will-change: auto;
   }
 }

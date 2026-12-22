@@ -121,14 +121,26 @@
               maxlength="6"
               [value]="joinCode()"
               [attr.placeholder]="t().roomCodePlaceholder"
-              (input)="joinCode.set($any($event.target).value.toUpperCase())"
+              [attr.aria-invalid]="codeTouched() && !codeReady() ? true : null"
+              [attr.aria-describedby]="joinHint() ? 'room-join-hint' : null"
+              (input)="onCodeInput($any($event.target).value)"
+              (blur)="onCodeBlur()"
               (keydown.enter)="$event.preventDefault(); join()"
             />
           </label>
-          <button type="button" class="die" [disabled]="busy()" (click)="join()">
+          <button
+            type="button"
+            class="die"
+            [disabled]="busy() || !codeReady()"
+            [attr.aria-describedby]="joinHint() ? 'room-join-hint' : null"
+            (click)="join()"
+          >
             {{ t().roomJoinCta }}
           </button>
         </div>
+        @if (joinHint(); as hint) {
+          <p id="room-join-hint" class="field-error" role="status">{{ hint }}</p>
+        }
       </div>
     }
   </section>

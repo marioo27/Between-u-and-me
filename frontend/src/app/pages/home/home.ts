@@ -12,31 +12,31 @@ const GAME_ACCORDION = [
   {
     id: 'nhie',
     route: '/nhie',
-    image: '/brand/games/nhie.jpg',
+    image: '/brand/games/nhie.webp',
     accent: 'cool',
   },
   {
     id: 'impostor',
     route: '/impostor',
-    image: '/brand/games/impostor.jpg',
+    image: '/brand/games/impostor.webp',
     accent: 'ink',
   },
   {
     id: 'whoami',
     route: '/whoami',
-    image: '/brand/games/whoami.jpg',
+    image: '/brand/games/whoami.webp',
     accent: 'warm',
   },
   {
     id: 'cantante',
     route: '/cantante',
-    image: '/portraits/music/bad-gyal.jpg',
+    image: '/brand/games/cantante.webp',
     accent: 'fresh',
   },
   {
     id: 'draft',
     route: '/draft',
-    image: '/brand/games/draft.jpg',
+    image: '/brand/games/draft.webp',
     accent: 'cool',
   },
 ] as const;
@@ -60,7 +60,7 @@ export class Home {
     return { ...base, ...surfaceForTheme(base.paper, base.ink, this.prefs.prefs().theme) };
   });
   protected readonly markSrc = computed(() =>
-    this.prefs.prefs().theme === 'dark' ? '/brand/mark.png' : '/brand/mark-paper.png',
+    this.prefs.prefs().theme === 'dark' ? '/brand/mark.webp' : '/brand/mark-paper.webp',
   );
   protected readonly accordionVertical = computed(
     () => this.prefs.prefs().accordionLayout === 'vertical',

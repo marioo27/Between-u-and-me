@@ -20,6 +20,13 @@
   z-index: 40;
 }
 
+/* Same child rule would otherwise drop the how-to / confirm overlay into the page flow. */
+.cantante > .cantante__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
 .cantante__bar {
   position: relative;
   height: 3.5rem;
@@ -92,9 +99,9 @@
 
 .cantante__real--again {
   margin-top: var(--space-xs);
-  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
-  font-weight: 600;
-  color: var(--color-muted);
+  font-size: clamp(1.35rem, 3.4vw, 1.9rem);
+  line-height: 1.15;
+  color: var(--color-ink);
 }
 
 .cantante__guess {
@@ -131,9 +138,10 @@
   list-style: none;
   max-height: 14rem;
   overflow: auto;
+  --scroll-fade: var(--color-paper);
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-sm, 0.35rem);
-  background: var(--color-paper);
+  background-color: var(--color-paper);
   box-shadow: 4px 4px 0 var(--color-ink);
 }
 
@@ -219,6 +227,29 @@
   border: 2px dashed color-mix(in oklab, var(--color-ink) 35%, transparent);
   border-radius: var(--radius-sm, 0.35rem);
   max-width: 36rem;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.cantante__hint-copy {
+  margin: 0;
+}
+
+.cantante__gender {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  padding: 0.28rem 0.7rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  font: 700 var(--text-sm) / 1.2 var(--font-outlier);
+}
+
+.cantante__gender-symbol {
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
 .cantante__crop {
@@ -305,12 +336,14 @@
 
 .cantante__modal-card {
   width: min(26rem, 100%);
+  max-height: min(100dvh - 2rem, 40rem);
+  overflow: auto;
   display: grid;
   gap: var(--space-md);
   padding: var(--space-lg);
   border: 3px solid var(--color-ink);
   border-radius: 0.5rem;
-  background: var(--color-paper);
+  background-color: var(--color-paper);
   color: var(--color-ink);
 }
 

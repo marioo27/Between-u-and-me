@@ -56,7 +56,7 @@
             (focus)="guessDraft().trim() && suggestOpen.set(true)"
           />
           @if (suggestOpen() && filteredSuggestions().length > 0) {
-            <ul id="cantante-suggest-list" class="cantante__suggest" role="listbox">
+            <ul id="cantante-suggest-list" class="cantante__suggest scroll-fade" role="listbox">
               @for (name of filteredSuggestions(); track name; let i = $index) {
                 <li role="option" [attr.aria-selected]="activeSuggest() === i">
                   <button
@@ -99,7 +99,15 @@
           @for (hint of openedHints(); track $index) {
             <li class="cantante__hint">
               @if (hint.type === 'text') {
-                <p class="cantante__hint-text">{{ hint.value }}</p>
+                <div class="cantante__hint-text">
+                  @if ($first && genderLabel()) {
+                    <p class="cantante__gender">
+                      <span class="cantante__gender-symbol" aria-hidden="true">{{ genderSymbol() }}</span>
+                      <span>{{ genderLabel() }}</span>
+                    </p>
+                  }
+                  <p class="cantante__hint-copy">{{ hint.value }}</p>
+                </div>
               } @else if (hint.type === 'crop') {
                 <div
                   class="cantante__crop"
@@ -140,7 +148,7 @@
         {{ revealWon() ? t().cantanteCorrect : t().cantanteRevealed }}
       </p>
       <p class="display cantante__stage">{{ stageName() }}</p>
-      <p class="cantante__real cantante__real--again">{{ card.realName }}</p>
+      <p class="display cantante__real cantante__real--again">{{ card.realName }}</p>
       <img class="cantante__photo" [src]="card.image" [alt]="stageName()" />
       <button type="button" class="die" (click)="nextCard()">{{ t().cantanteNext }}</button>
     }
@@ -148,7 +156,7 @@
 
   @if (confirmLeave()) {
     <div class="cantante__modal" role="dialog" aria-modal="true" [attr.aria-label]="t().cantanteLeaveConfirmTitle">
-      <div class="cantante__modal-card">
+      <div class="cantante__modal-card scroll-fade">
         <h2 class="cantante__modal-title">{{ t().cantanteLeaveConfirmTitle }}</h2>
         <p>{{ t().cantanteLeaveConfirmBody }}</p>
         <div class="cantante__modal-actions">
@@ -165,7 +173,7 @@
 
   @if (showHowTo()) {
     <div class="cantante__modal" role="dialog" aria-modal="true" [attr.aria-label]="t().cantanteHowToTitle">
-      <div class="cantante__modal-card">
+      <div class="cantante__modal-card scroll-fade">
         <h2 class="cantante__modal-title">{{ t().cantanteHowToTitle }}</h2>
         <p class="cantante__how-body">{{ t().cantanteHowToBody }}</p>
         <button type="button" class="die" (click)="closeHowTo()">{{ t().cantanteHowToClose }}</button>

@@ -83,6 +83,10 @@ export class RoomShell implements OnInit, OnDestroy {
     return err;
   });
   protected readonly nameDraft = signal('');
+  protected readonly nameTouched = signal(false);
+  protected readonly nameNeedError = computed(
+    () => this.nameTouched() && !this.nameDraft().trim(),
+  );
   protected readonly draftClaim = signal<string[]>([]);
   protected readonly holding = signal(false);
   protected readonly hasRevealed = signal(false);
@@ -239,7 +243,9 @@ export class RoomShell implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.inAppBack.detach();
-    /* keep socket for navigation within room; hub/home can disconnect */
+    // Leaving /room/:code (Inicio, another game, refresh) must drop presence.
+    // Resume tokens stay so a refresh can rejoin the same seat.
+    this.rooms.disconnect();
   }
 
   protected categoryLabel(id: string): string {
@@ -283,11 +289,24 @@ export class RoomShell implements OnInit, OnDestroy {
     this.orderMode.set(mode);
   }
 
+  protected onNameInput(value: string): void {
+    this.nameDraft.set(value);
+    if (value.trim()) this.nameTouched.set(false);
+  }
+
+  protected onNameBlur(): void {
+    this.nameTouched.set(true);
+  }
+
   protected async addSeat(): Promise<void> {
     const name = this.nameDraft().trim();
-    if (!name) return;
+    if (!name) {
+      this.nameTouched.set(true);
+      return;
+    }
     await this.rooms.addSeat(name);
     this.nameDraft.set('');
+    this.nameTouched.set(false);
   }
 
   protected async removeSeat(id: string): Promise<void> {
@@ -448,7 +467,8 @@ export class RoomShell implements OnInit, OnDestroy {
     }
     if (this.leaveConfirm() === 'two') {
       this.leaveConfirm.set('idle');
-      this.inAppBack.release(BACK_LEAVE);
+      // Do not history.go() here: that pop races the route change and
+      // puts the player back on /room/:code after a successful leave.
       this.leaveNow();
     }
   }
@@ -462,14 +482,16 @@ export class RoomShell implements OnInit, OnDestroy {
     const game = this.state()?.game;
     this.inAppBack.detach();
     this.rooms.disconnect();
-    if (game === 'nhie') {
-      void this.router.navigate(['/nhie']);
-    } else if (game === 'impostor') {
-      void this.router.navigate(['/impostor']);
-    } else if (game === 'whoami') {
-      void this.router.navigate(['/whoami']);
-    } else {
-      void this.router.navigate(['/']);
-    }
+    // Keep the resume token: this device still owns that seat if the same
+    // tab types the code again. Clearing it would get "Invalid resume token".
+    const dest =
+      game === 'nhie'
+        ? '/nhie'
+        : game === 'impostor'
+          ? '/impostor'
+          : game === 'whoami'
+            ? '/whoami'
+            : '/';
+    void this.router.navigate([dest], { replaceUrl: true });
   }
 }

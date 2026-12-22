@@ -64,6 +64,9 @@
 }
 
 .prefs__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 3px solid var(--color-ink);
   background: transparent;
   color: var(--color-ink);
@@ -74,10 +77,16 @@
   cursor: pointer;
 }
 
-/* Selected = ink fill (white in dark mode, dark in light) so it always reads clearly. */
 .prefs__chip--active {
   background: var(--color-ink);
   color: var(--color-paper);
+  box-shadow: inset 0 0 0 2px var(--color-paper);
+}
+
+.prefs__chip--active::before {
+  content: '✓';
+  margin-inline-end: 0.35em;
+  font-weight: 800;
 }
 
 .prefs__hint {

@@ -44,7 +44,10 @@
                 maxlength="20"
                 [value]="nameDraft()"
                 [attr.placeholder]="t().impostorNamePlaceholder"
+                [attr.aria-invalid]="nameNeedError() ? true : null"
+                [attr.aria-describedby]="nameNeedError() ? 'impostor-name-need' : null"
                 (input)="onNameInput($any($event.target).value)"
+                (blur)="onNameBlur()"
                 (keydown.enter)="$event.preventDefault(); addName()"
               />
             </label>
@@ -52,11 +55,15 @@
               {{ t().impostorAdd }}
             </button>
           </div>
+          @if (nameNeedError()) {
+            <p id="impostor-name-need" class="field-error" role="alert">{{ t().playerNameNeeded }}</p>
+          }
           <app-player-setup-list
             [players]="players()"
             [emptyLabel]="t().playerListEmpty"
             [reorderLabel]="t().impostorReorder"
             [removeLabel]="t().impostorRemove"
+            [nameLabel]="t().playerNameLabel"
             (rename)="renamePlayer($event)"
             (remove)="removePlayerById($event)"
             (reorder)="reorderPlayers($event)"
@@ -112,13 +119,13 @@
         <section class="setup__block">
           <h2 class="setup__heading">{{ t().impostorHintMode }}</h2>
           <div class="setup__chips">
-            <button type="button" class="chip" [class.chip--active]="hintMode() === 'none'" (click)="setHintMode('none')">
+            <button type="button" class="chip" [class.chip--active]="hintMode() === 'none'" [attr.aria-pressed]="hintMode() === 'none'" (click)="setHintMode('none')">
               {{ t().impostorHintNone }}
             </button>
-            <button type="button" class="chip" [class.chip--active]="hintMode() === 'hint'" (click)="setHintMode('hint')">
+            <button type="button" class="chip" [class.chip--active]="hintMode() === 'hint'" [attr.aria-pressed]="hintMode() === 'hint'" (click)="setHintMode('hint')">
               {{ t().impostorHintWord }}
             </button>
-            <button type="button" class="chip" [class.chip--active]="hintMode() === 'category'" (click)="setHintMode('category')">
+            <button type="button" class="chip" [class.chip--active]="hintMode() === 'category'" [attr.aria-pressed]="hintMode() === 'category'" (click)="setHintMode('category')">
               {{ t().impostorHintCategory }}
             </button>
           </div>
@@ -127,10 +134,10 @@
         <section class="setup__block">
           <h2 class="setup__heading">{{ t().impostorOrder }}</h2>
           <div class="setup__chips">
-            <button type="button" class="chip" [class.chip--active]="orderMode() === 'list'" (click)="setOrderMode('list')">
+            <button type="button" class="chip" [class.chip--active]="orderMode() === 'list'" [attr.aria-pressed]="orderMode() === 'list'" (click)="setOrderMode('list')">
               {{ t().impostorOrderList }}
             </button>
-            <button type="button" class="chip" [class.chip--active]="orderMode() === 'random'" (click)="setOrderMode('random')">
+            <button type="button" class="chip" [class.chip--active]="orderMode() === 'random'" [attr.aria-pressed]="orderMode() === 'random'" (click)="setOrderMode('random')">
               {{ t().impostorOrderRandom }}
             </button>
           </div>
@@ -262,7 +269,7 @@
 
   @if (showHowTo()) {
     <div class="modal" role="dialog" [attr.aria-label]="t().impostorHowToTitle">
-      <div class="modal__card">
+      <div class="modal__card scroll-fade">
         <h2 class="display">{{ t().impostorHowToTitle }}</h2>
         <pre class="modal__body">{{ t().impostorHowToBody }}</pre>
         <button type="button" class="die" (click)="closeHowTo()">OK</button>
@@ -273,7 +280,7 @@
 
   @if (endConfirm() !== 'idle') {
     <div class="modal" role="dialog">
-      <div class="modal__card">
+      <div class="modal__card scroll-fade">
         <h2 class="display">
           {{ endConfirm() === 'one' ? t().impostorEndConfirm1 : t().impostorEndConfirm2 }}
         </h2>

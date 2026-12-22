@@ -61,7 +61,13 @@ export class RoomHub {
 
   protected readonly mode = signal<'choose' | 'join'>('choose');
   protected readonly joinCode = signal('');
+  protected readonly codeTouched = signal(false);
   protected readonly busy = signal(false);
+  protected readonly codeReady = computed(() => this.joinCode().trim().length === 6);
+  protected readonly joinHint = computed(() => {
+    if (this.codeReady()) return null;
+    return this.codeTouched() ? this.t().roomCodeNeedSix : this.t().roomJoinNeedCode;
+  });
   protected readonly error = this.rooms.error;
   protected readonly waking = this.rooms.waking;
   protected readonly wakingSlow = this.rooms.wakingSlow;
@@ -114,13 +120,23 @@ export class RoomHub {
 
   protected showJoin(): void {
     this.mode.set('join');
+    this.codeTouched.set(false);
     this.rooms.error.set(null);
   }
 
   protected showChoose(): void {
     this.mode.set('choose');
     this.joinCode.set('');
+    this.codeTouched.set(false);
     this.rooms.error.set(null);
+  }
+
+  protected onCodeInput(value: string): void {
+    this.joinCode.set(value.toUpperCase());
+  }
+
+  protected onCodeBlur(): void {
+    this.codeTouched.set(true);
   }
 
   protected async onCreate(): Promise<void> {
@@ -143,7 +159,10 @@ export class RoomHub {
 
   protected async join(): Promise<void> {
     const code = this.joinCode().trim();
-    if (!code) return;
+    if (code.length !== 6) {
+      this.codeTouched.set(true);
+      return;
+    }
     this.lastAction = 'join';
     this.busy.set(true);
     try {

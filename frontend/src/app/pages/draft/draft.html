@@ -43,7 +43,10 @@
                   maxlength="20"
                   [value]="nameDraft()"
                   [attr.placeholder]="t().draftNamePlaceholder"
+                  [attr.aria-invalid]="nameNeedError() ? true : null"
+                  [attr.aria-describedby]="nameNeedError() ? 'draft-name-need' : null"
                   (input)="onNameInput($any($event.target).value)"
+                  (blur)="onNameBlur()"
                   (keydown.enter)="$event.preventDefault(); addPlayer()"
                 />
               </label>
@@ -51,12 +54,16 @@
                 {{ t().draftAddPlayer }}
               </button>
             </div>
+            @if (nameNeedError()) {
+              <p id="draft-name-need" class="field-error" role="alert">{{ t().playerNameNeeded }}</p>
+            }
           }
           <app-player-setup-list
             [players]="players()"
             [emptyLabel]="t().playerListEmpty"
             [reorderLabel]="t().draftReorder"
             [removeLabel]="t().draftRemove"
+            [nameLabel]="t().playerNameLabel"
             (rename)="renamePlayer($event)"
             (remove)="removePlayer($event)"
             (reorder)="reorderPlayers($event)"
@@ -102,13 +109,16 @@
             <select
               id="draft-theme"
               class="setup__select"
-              [value]="themeSelectValue()"
               (change)="onThemeSelect($any($event.target).value)"
             >
               @for (theme of themes(); track theme.id) {
-                <option [value]="theme.id">{{ theme.title }}</option>
+                <option [value]="theme.id" [selected]="themeSelectValue() === theme.id">
+                  {{ theme.title }}
+                </option>
               }
-              <option value="__custom__">{{ t().draftThemeCustom }}</option>
+              <option value="__custom__" [selected]="themeSelectValue() === '__custom__'">
+                {{ t().draftThemeCustom }}
+              </option>
             </select>
           </label>
 
@@ -122,22 +132,32 @@
           @if (themeMode() === 'custom') {
             <p class="setup__note">{{ t().draftCustomShuffleHint }}</p>
             <div class="setup__add">
-              <input
-                class="setup__input"
-                type="text"
-                [value]="customDraft()"
-                [attr.placeholder]="t().draftCustomPlaceholder"
-                (input)="onCustomDraft($any($event.target).value)"
-                (keydown.enter)="$event.preventDefault(); addCustomItem()"
-              />
+              <label class="setup__field">
+                <span class="setup__field-label">{{ t().draftItemLabel }}</span>
+                <input
+                  class="setup__input"
+                  type="text"
+                  [value]="customDraft()"
+                  [attr.placeholder]="t().draftCustomPlaceholder"
+                  [attr.aria-invalid]="itemNeedError() ? true : null"
+                  [attr.aria-describedby]="itemNeedError() ? 'draft-item-need' : null"
+                  (input)="onCustomDraft($any($event.target).value)"
+                  (blur)="onCustomBlur()"
+                  (keydown.enter)="$event.preventDefault(); addCustomItem()"
+                />
+              </label>
               <button type="button" class="die setup__add-btn" (click)="addCustomItem()">
                 {{ t().draftAddItem }}
               </button>
             </div>
+            @if (itemNeedError()) {
+              <p id="draft-item-need" class="field-error" role="alert">{{ t().draftItemNeeded }}</p>
+            }
             <app-player-setup-list
               [players]="customItems()"
               [reorderLabel]="t().draftReorder"
               [removeLabel]="t().draftRemove"
+              [nameLabel]="t().draftItemLabel"
               (rename)="renameCustom($event)"
               (remove)="removeCustom($event)"
               (reorder)="reorderCustom($event)"
@@ -193,7 +213,8 @@
                 type="button"
                 class="die die--sm die--cool"
                 (click)="bumpPrice(-1)"
-                [disabled]="priceDraft() <= 1 || maxPrice() < 1"
+                [disabled]="minusDisabled()"
+                [attr.aria-describedby]="minusHint() || plusHint() ? 'draft-price-need' : null"
               >
                 −1
               </button>
@@ -211,11 +232,15 @@
                 type="button"
                 class="die die--sm die--cool"
                 (click)="bumpPrice(1)"
-                [disabled]="buyerIndex() === null || priceDraft() >= maxPrice()"
+                [disabled]="plusDisabled()"
+                [attr.aria-describedby]="minusHint() || plusHint() ? 'draft-price-need' : null"
               >
                 +1
               </button>
             </div>
+            @if (minusHint() || plusHint(); as hint) {
+              <p id="draft-price-need" class="setup__note">{{ hint }}</p>
+            }
             <p class="setup__note">
               {{ t().draftPriceHint.replace('{max}', '' + maxPrice()) }}
             </p>
@@ -224,10 +249,14 @@
               type="button"
               class="die"
               [disabled]="!canConfirm()"
+              [attr.aria-describedby]="saleHint() ? 'draft-sale-need' : null"
               (click)="confirmSale()"
             >
               {{ t().draftConfirmSale }}
             </button>
+            @if (saleHint(); as hint) {
+              <p id="draft-sale-need" class="setup__note">{{ hint }}</p>
+            }
           </div>
         }
 
@@ -301,7 +330,7 @@
 
   @if (leaveConfirm()) {
     <div class="game__modal" role="dialog" aria-modal="true" [attr.aria-label]="t().draftLeaveConfirmTitle">
-      <div class="game__modal-card">
+      <div class="game__modal-card scroll-fade">
         <h2 class="game__modal-title">{{ t().draftLeaveConfirmTitle }}</h2>
         <p>{{ t().draftLeaveConfirmBody }}</p>
         <div class="game__modal-actions">
@@ -318,7 +347,7 @@
 
   @if (showHowTo()) {
     <div class="game__modal" role="dialog" aria-modal="true" [attr.aria-label]="t().draftHowToTitle">
-      <div class="game__modal-card">
+      <div class="game__modal-card scroll-fade">
         <h2 class="game__modal-title">{{ t().draftHowToTitle }}</h2>
         <p class="game__how-body">{{ t().draftHowToBody }}</p>
         <button type="button" class="die" (click)="closeHowTo()">{{ t().draftHowToClose }}</button>

@@ -58,7 +58,8 @@
   overflow: auto;
   padding: var(--space-md);
   border: 2px solid var(--color-ink);
-  background: var(--color-paper);
+  --scroll-fade: var(--color-paper);
+  background-color: var(--color-paper);
   box-shadow: 4px 4px 0 var(--color-ink);
   color: var(--color-ink);
 }
@@ -82,6 +83,9 @@
 }
 
 .site-menu__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 3rem;
   padding: 0.4rem 0.65rem;
   border: 2px solid var(--color-ink);
@@ -97,6 +101,13 @@
 .site-menu__chip--active {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+}
+
+.site-menu__chip--active::before {
+  content: '✓';
+  margin-inline-end: 0.3em;
+  font-weight: 800;
 }
 
 .site-menu__link {
