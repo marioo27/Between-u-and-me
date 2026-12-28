@@ -1,0 +1,213 @@
+.share-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+}
+
+.share-pop__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: color-mix(in oklab, #000 45%, transparent);
+  cursor: pointer;
+}
+
+.share-pop__card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  width: min(100%, 28rem);
+  max-height: min(100dvh - 2rem, 44rem);
+  overflow: auto;
+  padding: 1.1rem 1.15rem 1.25rem;
+  background: #fff;
+  color: #0f0f0f;
+  box-sizing: border-box;
+}
+
+.share-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.share-pop__title {
+  margin: 0;
+  font: 500 1.15rem / 1.2 var(--font-body);
+}
+
+.share-pop__close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #606060;
+  cursor: pointer;
+}
+
+.share-pop__close svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.share-pop__qr {
+  display: block;
+  width: min(100%, 13.5rem);
+  height: auto;
+  background: #fff;
+  border: 0;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+.share-pop__download {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #065fd4;
+  font: 600 0.85rem / 1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.share-pop__rail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.share-pop__nudge {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: #606060;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.share-pop__channels {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0.15rem 0.1rem 0.35rem;
+  scrollbar-width: none;
+}
+
+.share-pop__channels::-webkit-scrollbar {
+  display: none;
+}
+
+.share-pop__channel {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  width: 4.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0f0f0f;
+  font: 500 0.72rem / 1.2 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-pop__icon {
+  display: grid;
+  place-items: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.share-pop__icon svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.share-pop__icon--whatsapp {
+  background: #25d366;
+}
+
+.share-pop__icon--gmail {
+  background: #ea4335;
+}
+
+.share-pop__icon--telegram {
+  background: #2aabee;
+}
+
+.share-pop__icon--facebook {
+  background: #1877f2;
+}
+
+.share-pop__icon--x {
+  background: #0f0f0f;
+}
+
+.share-pop__icon--email {
+  background: #5f6368;
+}
+
+.share-pop__icon--more {
+  background: #606060;
+}
+
+.share-pop__linkbar {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.share-pop__url {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.7rem 0.75rem;
+  overflow: hidden;
+  color: #0f0f0f;
+  font: 400 0.82rem / 1.3 var(--font-body);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-pop__copy {
+  flex: 0 0 auto;
+  padding: 0 0.9rem;
+  border: 0;
+  border-left: 1px solid #ccc;
+  background: transparent;
+  color: #065fd4;
+  font: 700 0.78rem / 1 var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.share-pop__status {
+  margin: 0;
+  min-height: 1.2em;
+  width: 100%;
+  text-align: center;
+  font: 500 0.8rem / 1.3 var(--font-body);
+  color: #606060;
+}
