@@ -76,13 +76,16 @@ export class WhoAmI {
   );
   protected readonly phase = signal<Phase>('setup');
   protected readonly characters = signal<Record<string, WhoamiCharacter>>({});
-  protected readonly memorizeIndex = signal(0);
+  protected readonly selectedMemorizeId = signal<string | null>(null);
+  protected readonly seenMemorizeIds = signal<ReadonlySet<string>>(new Set());
   protected readonly holding = signal(false);
   protected readonly hasRevealed = signal(false);
   protected readonly showHowTo = signal(false);
   protected readonly cancelConfirm = signal<CancelConfirm>('idle');
   /** Seat ids that already used their play-phase character reroll. */
   protected readonly rerollsUsed = signal<Set<string>>(new Set());
+  /** Characters a previous viewer already saw. Later viewers cannot change them. */
+  protected readonly lockedSeenIds = signal<ReadonlySet<string>>(new Set());
   /** Player selected for «Cambiar» (outside the hold card). */
   protected readonly rerollTargetId = signal<string | null>(null);
 
@@ -92,8 +95,8 @@ export class WhoAmI {
 
   protected readonly currentMemorize = computed(() => {
     const list = this.players();
-    const idx = this.memorizeIndex();
-    const viewer = list[idx];
+    const selected = this.selectedMemorizeId();
+    const viewer = list.find((p) => p.id === selected);
     if (!viewer) return null;
     const others = list
       .filter((p) => p.id !== viewer.id)
@@ -111,14 +114,21 @@ export class WhoAmI {
     return { viewer: viewer.name, others };
   });
 
-  protected readonly memorizeProgressLabel = computed(() => {
-    const total = this.players().length;
-    if (total < 1) return '';
-    const current = Math.min(this.memorizeIndex() + 1, total);
-    return this.t()
-      .whoamiMemorizeProgress.replace('{current}', String(current))
-      .replace('{total}', String(total));
+  protected readonly isLastMemorize = computed(() => {
+    const selected = this.selectedMemorizeId();
+    if (!selected) return false;
+    const seen = this.seenMemorizeIds();
+    const remaining = this.players().filter((p) => !seen.has(p.id));
+    return remaining.length === 1 && remaining[0]?.id === selected;
   });
+
+  protected isMemorizeSeen(id: string): boolean {
+    return this.seenMemorizeIds().has(id);
+  }
+
+  protected isCharacterLocked(id: string): boolean {
+    return this.phase() === 'memorize' && this.lockedSeenIds().has(id);
+  }
 
   protected readonly portraitSize = computed<PortraitSize>(() => {
     const n = this.currentMemorize()?.others.length ?? 1;
@@ -195,8 +205,10 @@ export class WhoAmI {
     });
     this.characters.set(chars);
     this.rerollsUsed.set(new Set());
+    this.lockedSeenIds.set(new Set());
     this.rerollTargetId.set(null);
-    this.memorizeIndex.set(0);
+    this.selectedMemorizeId.set(null);
+    this.seenMemorizeIds.set(new Set());
     this.holding.set(false);
     this.hasRevealed.set(false);
     this.phase.set('memorize');
@@ -204,7 +216,8 @@ export class WhoAmI {
   }
 
   protected canReroll(playerId: string): boolean {
-    if (this.phase() !== 'play') return true;
+    if (this.phase() === 'memorize') return !this.lockedSeenIds().has(playerId);
+    if (this.phase() !== 'play') return false;
     return !this.rerollsUsed().has(playerId);
   }
 
@@ -234,15 +247,45 @@ export class WhoAmI {
     }
   }
 
-  protected nextMemorize(): void {
-    if (!this.hasRevealed()) return;
-    if (this.memorizeIndex() >= this.players().length - 1) {
-      this.phase.set('play');
-      return;
-    }
+  protected pickMemorizeName(id: string): void {
+    if (this.seenMemorizeIds().has(id)) return;
+    if (!this.players().some((p) => p.id === id)) return;
+    this.selectedMemorizeId.set(id);
     this.holding.set(false);
     this.hasRevealed.set(false);
-    this.memorizeIndex.update((i) => i + 1);
+    this.rerollTargetId.set(null);
+  }
+
+  protected nextMemorize(): void {
+    if (!this.hasRevealed()) return;
+    const id = this.selectedMemorizeId();
+    if (!id) return;
+    this.lockSeenCharacters(id);
+    this.holding.set(false);
+    this.hasRevealed.set(false);
+    this.seenMemorizeIds.update((seen) => new Set(seen).add(id));
+    this.selectedMemorizeId.set(null);
+    this.rerollTargetId.set(null);
+  }
+
+  protected startPlay(): void {
+    if (!this.hasRevealed()) return;
+    const id = this.selectedMemorizeId();
+    if (id) this.lockSeenCharacters(id);
+    this.holding.set(false);
+    this.phase.set('play');
+    this.rerollTargetId.set(null);
+  }
+
+  /** After this viewer passes, everyone they saw stays fixed for later viewers. */
+  private lockSeenCharacters(viewerId: string): void {
+    this.lockedSeenIds.update((locked) => {
+      const next = new Set(locked);
+      for (const player of this.players()) {
+        if (player.id !== viewerId) next.add(player.id);
+      }
+      return next;
+    });
   }
 
   protected holdStart(event: Event): void {
@@ -290,7 +333,11 @@ export class WhoAmI {
 
   protected backSetup(): void {
     this.phase.set('setup');
+    this.selectedMemorizeId.set(null);
+    this.seenMemorizeIds.set(new Set());
+    this.lockedSeenIds.set(new Set());
     this.holding.set(false);
+    this.hasRevealed.set(false);
     this.rerollTargetId.set(null);
     this.cancelConfirm.set('idle');
     this.showHowTo.set(false);

@@ -77,8 +77,26 @@
       </button>
     }
 
+    @if (phase() === 'memorize' && !currentMemorize()) {
+      <p class="whoami__hint">{{ t().whoamiPickName }}</p>
+      <div class="whoami__reroll-chips" role="group" [attr.aria-label]="t().whoamiPickName">
+        @for (p of players(); track p.id) {
+          <button
+            type="button"
+            class="chip"
+            [disabled]="isMemorizeSeen(p.id)"
+            (click)="pickMemorizeName(p.id)"
+          >
+            {{ p.name }}
+            @if (isMemorizeSeen(p.id)) {
+              <span class="whoami__reroll-used"> · {{ t().revealSeen }}</span>
+            }
+          </button>
+        }
+      </div>
+    }
+
     @if (phase() === 'memorize' && currentMemorize(); as mem) {
-      <p class="whoami__hint">{{ memorizeProgressLabel() }}</p>
       <p class="whoami__hint">{{ t().impostorPassTo }}</p>
       <p class="display whoami__big">{{ mem.viewer }}</p>
       <button
@@ -125,8 +143,8 @@
               (click)="selectRerollTarget(p.id)"
             >
               {{ p.name }}
-              @if (!canReroll(p.id)) {
-                <span class="whoami__reroll-used"> · {{ t().whoamiRerollUsed }}</span>
+              @if (isCharacterLocked(p.id)) {
+                <span class="whoami__reroll-used">· {{ t().whoamiRerollLocked }}</span>
               }
             </button>
           }
@@ -140,14 +158,25 @@
           {{ t().whoamiReroll }}
         </button>
       </section>
-      <button
-        type="button"
-        class="die"
-        [disabled]="!hasRevealed()"
-        (click)="nextMemorize()"
-      >
-        {{ t().whoamiNext }}
-      </button>
+      @if (isLastMemorize()) {
+        <button
+          type="button"
+          class="die"
+          [disabled]="!hasRevealed()"
+          (click)="startPlay()"
+        >
+          {{ t().whoamiStart }}
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="die"
+          [disabled]="!hasRevealed()"
+          (click)="nextMemorize()"
+        >
+          {{ t().whoamiNext }}
+        </button>
+      }
     }
 
     @if (phase() === 'play') {
