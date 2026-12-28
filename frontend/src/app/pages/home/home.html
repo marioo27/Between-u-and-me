@@ -127,6 +127,35 @@
     <div class="container">
       <h2 id="close-title" class="display close__title">{{ t().homeCloseTitle }}</h2>
       <p class="close__lead">{{ t().homeCloseLead }}</p>
+
+      <div class="share" id="compartir">
+        <h2 id="share-title" class="display share__title">{{ t().homeShareTitle }}</h2>
+        <p class="share__lead">{{ t().homeShareLead }}</p>
+        <div class="share__row">
+          <img
+            class="share__qr"
+            src="/brand/share-qr.png"
+            width="296"
+            height="297"
+            [alt]="t().homeShareQrLabel"
+          />
+          <div class="share__copy">
+            <p class="share__url">
+              <a [href]="shareUrl">{{ shareUrl }}</a>
+            </p>
+            <button type="button" class="die share__btn" (click)="copyShare()">
+              {{ t().homeShareCopy }}
+            </button>
+            <p class="share__status" role="status" aria-live="polite">
+              @if (shareState() === 'copied') {
+                {{ t().homeShareCopied }}
+              } @else if (shareState() === 'failed') {
+                {{ t().homeShareCopyFailed }}
+              }
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </main>

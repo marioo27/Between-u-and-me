@@ -1,6 +1,6 @@
 ---
 name: Exhaustive QA Suite
-overview: "Plan de QA exhaustivo solo-informe (local :4200 + :3000 + navegador propio del ejecutor): arranque, salas N=1→5, suite de tests, docs, estética UI, calidad de portraits, pantallas en blanco, pruebas visuales en navegador, prueba exhaustiva de toda la funcionalidad y estética de la app, recomendaciones priorizadas, y comprobaciones extra respecto al plan del viernes 4 de diciembre. Cero cambios de código hasta que Daniel apruebe y pida ejecutar."
+overview: "Plan maestro de QA solo-informe. Modos: TODO (funcional + estética + seguridad), solo estética (E1 actual / E2 mejoras / ambas), solo seguridad. Navegador del IDE: sí abre la URL pública https://between-u-and-me.netlify.app y también local :4200. API de pruebas locales :3000. Cero código hasta que Mario apruebe."
 todos:
   - id: a-startup
     content: Arrancar y verificar backend :3000 (/api/health) + frontend :4200
@@ -27,16 +27,25 @@ todos:
     content: "Extras: bancos sync, setup list, reconnect, i18n mid-flow, consolas"
     status: pending
   - id: i-browser-visual
-    content: "Navegador propio: navegar app, salas 1-5, juegos, verificar visual UI/portraits/blank en desktop y móvil"
+    content: "Navegador IDE: abrir URL pública Netlify + local :4200; salas 1-5; visual UI/portraits/blank"
     status: pending
   - id: j-full-app-qa
-    content: Prueba exhaustiva de TODA la funcionalidad y TODA la estética de la app
+    content: Prueba exhaustiva de TODA la funcionalidad de la app
     status: pending
   - id: k-recommendations
-    content: "Recomendaciones priorizadas: funcionalidad, código, limpieza, estética y otros"
+    content: "Recomendaciones priorizadas del bloque funcional"
+    status: pending
+  - id: l-aesthetic-e1
+    content: "Estética E1: revisar lo actual (analisis-estetica.md)"
+    status: pending
+  - id: l-aesthetic-e2
+    content: "Estética E2: sugerir mejoras (analisis-estetica.md)"
+    status: pending
+  - id: m-security-review
+    content: "Seguridad: analisis-seguridad.md + checklist del repo"
     status: pending
   - id: report
-    content: Informe detallado solo-lectura; cero código
+    content: Informe del modo pedido; solo-lectura; cero código
     status: pending
 isProject: true
 ---
@@ -45,28 +54,49 @@ isProject: true
 
 Copia canónica en el repo para **re-ejecutar** (`docs/qa/`; `.cursor/` está en `.gitignore`). Origen: plan Cursor `exhaustive_qa_suite_4ffabd22` (dic 2026). Los todos arriba van en `pending` en cada nueva pasada.
 
-## Cómo re-ejecutar
+Este archivo es el **índice**. Los sub-análisis viven aparte para poder correrlos solos:
 
-Di al agente algo como:
+| Pieza | Archivo | Qué cubre |
+|-------|---------|-----------|
+| Funcional (a–k) | este archivo | Arranque, salas, tests, docs, portraits, blank, flujos |
+| Estética | [`analisis-estetica.md`](analisis-estetica.md) | **E1** revisar lo actual · **E2** sugerir mejoras |
+| Seguridad | [`analisis-seguridad.md`](analisis-seguridad.md) | Acceso, permisos, checklist del repo |
 
-- «Ejecuta el plan de QA exhaustivo» / «Corre `docs/qa/exhaustive-qa-suite.md`»
-- Opcional: «solo informe» (por defecto) o «después del informe, propone fixes»
+## Modos: qué correr
 
-El agente debe:
+Si Mario no dice modo, el default es **TODO**.
 
-1. Leer este archivo completo.
-2. Resetear mentalmente los todos a pendiente y recorrer **(a)→(k)** + entregable.
-3. Target local: UI `http://localhost:4200` + API `http://localhost:3000`, más **navegador propio**.
-4. **Cero código / cero commits / cero docs** en la pasada de informe, hasta aprobación explícita de arreglos.
+| Pedido (ejemplos) | Modo | Qué leer y ejecutar | Qué no hacer |
+|-------------------|------|---------------------|--------------|
+| «Ejecuta el plan de QA exhaustivo» / «corre todo» | **TODO** | (a)→(k) de este archivo + E1 + E2 + seguridad | Nada del alcance; sigue siendo solo informe |
+| «Solo estética» / «análisis de estética» | **ESTÉTICA** | [`analisis-estetica.md`](analisis-estetica.md) entero (E1 luego E2) | No (a–k) completo, no seguridad |
+| «Solo revisión de estética actual» / «E1» | **ESTÉTICA-E1** | Solo **E1** de estética | No E2 (no rediseño), no seguridad, no (a–k) |
+| «Sugiere mejoras de estética» / «E2» | **ESTÉTICA-E2** | **E2**; si no hay E1 reciente, E1 primero | No implementar, no seguridad |
+| «Solo seguridad» / «análisis de seguridad» | **SEGURIDAD** | [`analisis-seguridad.md`](analisis-seguridad.md) | No estética, no (a–k) salvo lo mínimo para observar la API local |
 
-Supersede el Hybrid QA del viernes 4 dic. El plan sigue siendo **solo-informe hasta que Daniel apruebe**.
+Opcional en cualquier modo: «solo informe» (por defecto) o «después del informe, propone fixes» (siguen siendo propuestas; no implementar hasta OK).
+
+## Cómo re-ejecutar (el agente)
+
+1. Leer **este archivo** y elegir modo según la tabla. Si el modo no está claro, preguntar.
+2. Leer **solo** los archivos del modo (en TODO: este + estética + seguridad).
+3. Resetear mentalmente los todos del modo a pendiente.
+4. **Navegador del IDE: sí abre la URL pública** `https://between-u-and-me.netlify.app` (la web publicada). También abre local `http://localhost:4200` + API `http://localhost:3000` para revisar el código de esta máquina. Estética y TODO: recorrer ambas. Seguridad: código + local; en la URL pública solo mirar como un visitante (nada de ataques ni escaneos contra Render/Netlify).
+5. **Cero código / cero commits / cero docs** hasta aprobación explícita de arreglos.
+
+Supersede el Hybrid QA del viernes 4 dic. El plan sigue siendo **solo-informe hasta que Mario apruebe**.
+
+---
+
+# Bloque funcional (a–k)
+
+Solo en modo **TODO**. En modos ESTÉTICA o SEGURIDAD no recorrer esta escalera, salvo el arranque mínimo que pida el sub-análisis.
 
 ## (a) Arranque backend y frontend
 
 1. Backend: `npm run dev` en [`backend/`](../../backend/) → `:3000`; `GET /api/health` OK.
 2. Frontend: `npm start` en [`frontend/`](../../frontend/) → `:4200`; splash/home cargan.
 3. Verificar que [`environment.ts`](../../frontend/src/environments/environment.ts) apunta a API local; CORS no bloquea.
-
 4. Anotar tiempos de arranque, errores en consola/terminal, reinicios necesarios.
 
 ## (b) Salas con 1 → 5 usuarios simultáneos
@@ -79,7 +109,7 @@ Escalar **sin saltar** N. Cada usuario = pestaña/sesión con `deviceId` propio.
 - **N=4 (A–D):** más seats/claims; scroll/chips; un guest sale, resto sigue.
 - **N=5 (A–E):** checklist completo; host disconnect → ¿nuevo host?; estética llena.
 
-Por juego en cada N aplicable: NHIE, Impostor, Who Am I, Hub (código inválido / sin game / waking). En cada escalón anotar regresiones N−1→N y **pantallas en blanco** en cualquier sesión.
+Por juego en cada N aplicable: NHIE, Impostor, Who Am I, Hub (código inválido / sin game / waking). Cubrir también salas de juegos posteriores si existen (p. ej. cantante, draft). En cada escalón anotar regresiones N−1→N y **pantallas en blanco** en cualquier sesión.
 
 ## (c) Suite de tests completa
 
@@ -99,7 +129,9 @@ Comparar [`README.md`](../../README.md), [`AGENTS.md`](../../AGENTS.md) y reglas
 
 ## (e) Estética UI — cajas, dropdowns, pop-ups
 
-Recorrer splash, home, menú, i18n ES/EN, NHIE/Impostor/WhoAmI local y en sala:
+Smoke visual del bloque funcional (el criterio fino está en E1):
+
+Recorrer splash, home, menú, i18n ES/EN, juegos locales y en sala, y el resto de rutas de `app.routes.ts`:
 
 - Cada caja/panel, select/dropdown, modal/pop-up: visible, alineado, sin overflow, cerrado/abierto correcto, z-index, foco.
 - Desktop + viewport estrecho; repetir con sala N=5.
@@ -131,37 +163,45 @@ Más allá del Hybrid QA viejo:
 
 ## (i) Pruebas en navegador propio del ejecutor
 
-Además de las pruebas locales en `:4200` y `:3000`, el ejecutor **debe usar su propio navegador** (herramientas de browser del agente) para:
+Usar el **navegador del IDE**. **Sí abre la URL pública** `https://between-u-and-me.netlify.app`. También abre local `http://localhost:4200`.
 
-1. **Navegar** a la aplicación en `http://localhost:4200` (splash, home, menú, cambio ES/EN).
-2. **Crear y unirse a salas** con **1 a 5 usuarios simultáneos** (varias pestañas/sesiones con `deviceId` distinto), escalando N=1 → 2 → 3 → 4 → 5 sin saltar.
-3. **Interactuar con los juegos** en sala y en modo local: NHIE, Impostor y Who Am I (lobby, start, next, claims, reveal, leave según aplique).
-4. **Verificar visualmente** en el navegador:
-   - que **no hay pantallas en blanco** para ningún usuario en ningún paso;
-   - que los **portraits** se ven bien (sin bordes, sin caras cortadas, sin faltantes, sin varias personas, sin baja calidad);
-   - que la **UI** (cajas, desplegables, pop-ups) funciona y se renderiza correctamente en **desktop** y en **viewport móvil**.
-5. Anotar hallazgos con captura/descripción, URL, N de usuarios y juego afectado. Esta pasada es **solo-informe**; no corregir código hasta aprobación explícita.
+1. Abrir la URL pública y recorrer splash, home, menú, cambio ES/EN, como un cliente que entra por primera vez.
+2. Abrir también `http://localhost:4200` y repetir lo mismo sobre el código local.
+3. Crear y unirse a salas con **1 a 5 usuarios**, N=1 → 5 sin saltar (escalera de salas en **local**, para no cargar el API público).
+4. Interactuar con los juegos en sala y en local (todos los de `app.routes.ts`).
+5. Verificar: ninguna pantalla en blanco; portraits correctos; UI usable. Si pública y local no coinciden, anotarlo.
+6. En modo TODO, los viewports 360→1440 y el criterio estético fino se completan en E1; aquí no sustituyen a E1.
+7. Anotar hallazgos con captura/descripción, URL (pública o local), N de usuarios y juego. Solo-informe.
 
-## (j) Prueba exhaustiva de TODA la funcionalidad y TODA la estética
+## (j) Prueba exhaustiva de TODA la funcionalidad
 
-Además de las secciones anteriores, el ejecutor debe recorrer de forma exhaustiva:
+1. **Funcionalidad completa:** splash → home → menú → juegos locales → hub de salas → create/join → lobbies → partidas → leave/disconnect; botones, formularios, drag-and-drop, claims/reveals, next/start, ES/EN, personalización, créditos, aleatorio, nombres, cantante, draft, 404. Cada juego de punta a punta.
+2. Anotar fallos con pantalla, acción y resultado. Solo-informe.
+3. La estética completa **no** se cierra aquí: va a E1/E2.
 
-1. **Funcionalidad completa:** todos los flujos de la app (splash → home → menú → juegos locales → hub de salas → create/join → lobbies → partidas → leave/disconnect), todos los botones, formularios, inputs, toggles, drag-and-drop de jugadores, claims/reveals, next/start, cambio de idioma ES/EN, y transiciones entre pantallas. Cubrir NHIE, Impostor y Who Am I de punta a punta (juegos completos, no solo smoke).
-2. **Estética completa:** colores, tipografía, espaciados, alineaciones, jerarquía visual, estados hover/focus/disabled, y comportamiento **responsive** (desktop + viewport móvil) en cada pantalla relevante.
-3. Anotar cualquier fallo, inconsistencia o regresión con pantalla, acción y resultado observado. Solo-informe; sin tocar código.
+## (k) Recomendaciones priorizadas (funcional)
 
-## (k) Recomendaciones priorizadas
+Mejoras del bloque funcional, prioridad alta / media / baja:
 
-El ejecutor debe proponer mejoras concretas detectadas durante la pasada y listarlas en el informe final con **prioridad** (alta / media / baja), agrupadas al menos en:
-
-- Funcionalidad / UX
+- Funcionalidad / UX de flujo
 - Código (bugs estructurales, patrones, deuda técnica)
-- Limpieza de código (duplicación, dead code, naming, estructura)
-- Estética / diseño
-- Cualquier otro aspecto relevante (docs, i18n, rendimiento, accesibilidad, ops local)
+- Limpieza de código
+- Docs, i18n, ops local
 
-Las recomendaciones son propuestas en el informe; **no implementar** hasta que Daniel apruebe.
+Estética y seguridad llevan sus propias recomendaciones en E2 y en el informe de seguridad. En modo TODO, el informe final las junta sin mezclar evidencias.
 
-## Entregable al ejecutar
+No implementar hasta que Mario apruebe.
 
-Informe único: fallos, resultados tests, salas por N, docs, UI, portraits, blank screens, extras, hallazgos del navegador propio, cobertura exhaustiva funcionalidad/estética, y **recomendaciones priorizadas**. Sin diffs en la pasada de informe.
+---
+
+# Entregable según modo
+
+Informe único del modo pedido, sin diffs:
+
+- **TODO:** fallos graves primero; (a)–(k); E1; E2; seguridad; recomendaciones agrupadas.
+- **ESTÉTICA:** E1 y E2 en bloques separados.
+- **ESTÉTICA-E1:** solo estado actual.
+- **ESTÉTICA-E2:** solo propuestas (con E1 previa si hacía falta).
+- **SEGURIDAD:** solo el informe de [`analisis-seguridad.md`](analisis-seguridad.md).
+
+Nada de «en general está bien». Cero código hasta que Mario confirme qué se toca.

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../../core/i18n/i18n';
 import { PreferencesService } from '../../core/preferences/preferences';
@@ -41,6 +41,9 @@ const GAME_ACCORDION = [
   },
 ] as const;
 
+/** Public link encoded in the share QR. */
+const SHARE_URL = 'https://between-u-and-me.netlify.app/';
+
 @Component({
   imports: [RouterLink, SiteMenu, GameAtmosphere],
   selector: 'app-home',
@@ -55,6 +58,8 @@ const GAME_ACCORDION = [
 export class Home {
   private readonly prefs = inject(PreferencesService);
   private readonly i18n = inject(I18nService);
+  private readonly destroyRef = inject(DestroyRef);
+  private shareTimer: ReturnType<typeof setTimeout> | null = null;
   protected readonly atm = computed(() => {
     const base = GAME_ATMOSPHERE.home;
     return { ...base, ...surfaceForTheme(base.paper, base.ink, this.prefs.prefs().theme) };
@@ -66,9 +71,46 @@ export class Home {
     () => this.prefs.prefs().accordionLayout === 'vertical',
   );
   protected readonly t = this.i18n.t;
+  protected readonly shareUrl = SHARE_URL;
+  protected readonly shareState = signal<'idle' | 'copied' | 'failed'>('idle');
 
   /** `null` = all panels collapsed (mouse left / tap outside). */
   protected readonly accordionOpen = signal<number | null>(null);
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.shareTimer) clearTimeout(this.shareTimer);
+    });
+  }
+
+  protected async copyShare(): Promise<void> {
+    const copied = (await this.writeClipboard(this.shareUrl)) || this.copyFallback(this.shareUrl);
+    this.shareState.set(copied ? 'copied' : 'failed');
+    if (this.shareTimer) clearTimeout(this.shareTimer);
+    this.shareTimer = setTimeout(() => this.shareState.set('idle'), 2400);
+  }
+
+  private async writeClipboard(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private copyFallback(text: string): boolean {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    const copied = document.execCommand('copy');
+    area.remove();
+    return copied;
+  }
 
   protected readonly accordionGames = computed(() => {
     const t = this.t();
