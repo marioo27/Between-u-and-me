@@ -215,6 +215,11 @@
   letter-spacing: 0.04em;
 }
 
+.play__theme {
+  margin: 0;
+  font: 700 var(--text-md) / 1.25 var(--font-outlier);
+}
+
 .play__turn {
   margin: 0;
   font: 700 var(--text-md) / 1.25 var(--font-outlier);

@@ -35,7 +35,6 @@ import {
 import {
   ImpostorHintMode,
   ImpostorWordBank,
-  RevealOrderMode,
   clampSelectedImpostors,
   listCategories,
   maxImpostors,
@@ -93,6 +92,7 @@ export class RoomShell implements OnInit, OnDestroy {
   protected readonly draftClaim = signal<string[]>([]);
   protected readonly holding = signal(false);
   protected readonly hasRevealed = signal(false);
+  protected readonly selectedRevealId = signal<string | null>(null);
   protected readonly leaveConfirm = signal<'idle' | 'one' | 'two'>('idle');
   protected readonly copyState = signal<'idle' | 'copied' | 'failed'>('idle');
   private copyTimer: ReturnType<typeof setTimeout> | null = null;
@@ -104,7 +104,6 @@ export class RoomShell implements OnInit, OnDestroy {
   protected readonly categoriesOpen = signal(false);
   protected readonly chaos = signal(false);
   protected readonly hintMode = signal<ImpostorHintMode>('hint');
-  protected readonly orderMode = signal<RevealOrderMode>('list');
   protected readonly discreet = signal(false);
 
   protected readonly seatName = computed(() => {
@@ -112,10 +111,25 @@ export class RoomShell implements OnInit, OnDestroy {
     return (id: string) => map.get(id) ?? '·';
   });
 
-  protected readonly currentRevealSeatId = computed(() => {
-    const imp = this.state()?.impostor;
-    if (!imp) return null;
-    return imp.revealOrder[imp.revealIndex] ?? null;
+  protected readonly currentRevealSeatId = computed(() => this.selectedRevealId());
+
+  protected readonly seenRevealIds = computed(
+    () => new Set(this.state()?.impostor?.seenSeatIds ?? []),
+  );
+
+  protected readonly isLastReveal = computed(() => {
+    const selected = this.selectedRevealId();
+    const seats = this.state()?.seats ?? [];
+    if (!selected) return false;
+    const seen = this.seenRevealIds();
+    const remaining = seats.filter((s) => !seen.has(s.id));
+    return remaining.length === 1 && remaining[0]?.id === selected;
+  });
+
+  protected readonly hasOpenableRevealName = computed(() => {
+    const yours = new Set(this.state()?.yourSeatIds ?? []);
+    const seen = this.seenRevealIds();
+    return (this.state()?.seats ?? []).some((s) => yours.has(s.id) && !seen.has(s.id));
   });
 
   protected readonly yourRevealSecrets = computed(() => {
@@ -207,6 +221,18 @@ export class RoomShell implements OnInit, OnDestroy {
       this.draftClaim.set([...(this.state()?.yourSeatIds ?? [])]);
     });
 
+    effect(() => {
+      const id = this.selectedRevealId();
+      if (!id) return;
+      const yours = this.state()?.yourSeatIds ?? [];
+      const seen = this.state()?.impostor?.seenSeatIds ?? [];
+      if (!yours.includes(id) || seen.includes(id)) {
+        this.selectedRevealId.set(null);
+        this.holding.set(false);
+        this.hasRevealed.set(false);
+      }
+    });
+
     effect((onCleanup) => {
       if (this.state()?.game !== 'impostor') return;
       const locale = this.i18n.locale();
@@ -289,10 +315,6 @@ export class RoomShell implements OnInit, OnDestroy {
 
   protected setHintMode(mode: ImpostorHintMode): void {
     this.hintMode.set(mode);
-  }
-
-  protected setOrderMode(mode: RevealOrderMode): void {
-    this.orderMode.set(mode);
   }
 
   protected onNameInput(value: string): void {
@@ -415,7 +437,6 @@ export class RoomShell implements OnInit, OnDestroy {
       selectedImpostors: clampSelectedImpostors(seatCount, this.selectedImpostors()),
       chaos: this.chaos(),
       hintMode: this.hintMode(),
-      orderMode: this.orderMode(),
       discreet: this.discreet(),
       locale: this.i18n.locale(),
     };
@@ -426,22 +447,53 @@ export class RoomShell implements OnInit, OnDestroy {
     if (!this.allSeatsClaimed()) return;
     await this.rooms.action('finishClaim');
     this.hasRevealed.set(false);
+    this.selectedRevealId.set(null);
   }
 
   protected async nhieNext(): Promise<void> {
     await this.rooms.action('next');
   }
 
-  protected async nextReveal(): Promise<void> {
-    if (this.isYourRevealTurn() && !this.hasRevealed()) return;
+  protected pickRevealName(seatId: string): void {
+    if (!this.canOpenRevealName(seatId)) return;
+    this.selectedRevealId.set(seatId);
     this.holding.set(false);
     this.hasRevealed.set(false);
-    await this.rooms.action('nextReveal');
+  }
+
+  protected canOpenRevealName(seatId: string): boolean {
+    if (this.seenRevealIds().has(seatId)) return false;
+    return (this.state()?.yourSeatIds ?? []).includes(seatId);
+  }
+
+  protected isRevealSeen(seatId: string): boolean {
+    return this.seenRevealIds().has(seatId);
+  }
+
+  protected isRevealYours(seatId: string): boolean {
+    return (this.state()?.yourSeatIds ?? []).includes(seatId);
+  }
+
+  protected async nextReveal(): Promise<void> {
+    const seatId = this.selectedRevealId();
+    if (!seatId || !this.hasRevealed()) return;
+    this.holding.set(false);
+    await this.rooms.action('markSeen', { seatId });
+    this.hasRevealed.set(false);
+    this.selectedRevealId.set(null);
   }
 
   protected async goPlay(): Promise<void> {
-    if (this.isYourRevealTurn() && !this.hasRevealed()) return;
+    const seatId = this.selectedRevealId();
+    if (!seatId || !this.hasRevealed()) return;
     this.holding.set(false);
+    await this.rooms.action('markSeen', { seatId });
+    await this.rooms.action('goPlay');
+    this.hasRevealed.set(false);
+    this.selectedRevealId.set(null);
+  }
+
+  protected async startAfterReveal(): Promise<void> {
     await this.rooms.action('goPlay');
   }
 

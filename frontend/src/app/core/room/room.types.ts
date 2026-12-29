@@ -12,7 +12,7 @@ export interface ImpostorSetup {
   selectedImpostors: number;
   chaos: boolean;
   hintMode: 'none' | 'hint' | 'category';
-  orderMode: 'list' | 'random';
+  orderMode?: 'list' | 'random';
   discreet: boolean;
   locale: 'es' | 'en';
 }
@@ -43,8 +43,7 @@ export interface PublicRoomState {
   };
   impostor?: {
     phase: 'reveal' | 'play' | 'revealed';
-    revealIndex: number;
-    revealOrder: string[];
+    seenSeatIds: string[];
     starterSeatId: string | null;
     impostorSeatIds: string[] | null;
     setup: ImpostorSetup;

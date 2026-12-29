@@ -206,6 +206,9 @@
 
     @if (phase() === 'play' && activeDeal(); as d) {
       <div class="play">
+        @if (playThemeTitle()) {
+          <p class="play__theme">{{ playThemeTitle() }}</p>
+        }
         @if (hammerItem(); as item) {
           <div class="play__hammer">
             <p class="play__label">{{ t().draftOnAuction }}</p>
@@ -314,6 +317,9 @@
 
     @if (phase() === 'summary' && activeDeal(); as d) {
       <div class="summary">
+        @if (playThemeTitle()) {
+          <p class="play__theme">{{ playThemeTitle() }}</p>
+        }
         <p class="summary__lead">{{ t().draftSummaryLead }}</p>
         <div class="boards">
           @for (p of d.players; track p.id; let i = $index) {

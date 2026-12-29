@@ -172,9 +172,29 @@
       </div>
     }
 
+    @if (phase() === 'reveal' && !currentPlayer()) {
+      <div class="reveal">
+        <p class="reveal__progress">{{ t().impostorPickName }}</p>
+        <div class="reveal__names">
+          @for (p of players(); track p.id) {
+            <button
+              type="button"
+              class="chip reveal__name-btn"
+              [disabled]="isRevealSeen(p.id)"
+              (click)="pickRevealName(p.id)"
+            >
+              {{ p.name.length ? p.name : '·' }}
+              @if (isRevealSeen(p.id)) {
+                <span class="reveal__seen"> · {{ t().revealSeen }}</span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    }
+
     @if (phase() === 'reveal' && currentPlayer(); as player) {
       <div class="reveal">
-        <p class="reveal__progress">{{ revealProgressLabel() }}</p>
         <p class="reveal__pass">{{ t().impostorPassTo }}</p>
         <p class="display reveal__name">{{ player.name.length ? player.name : '·' }}</p>
 
@@ -229,7 +249,7 @@
             [attr.aria-describedby]="!hasRevealed() ? 'impostor-hold-hint' : null"
             (click)="goStartGame()"
           >
-            {{ t().impostorStartGame }}
+            {{ t().impostorStart }}
           </button>
         } @else {
           <button

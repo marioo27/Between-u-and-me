@@ -255,6 +255,26 @@
   font: 600 var(--text-sm) / 1.3 var(--font-body);
 }
 
+.reveal__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.reveal__name-btn {
+  min-height: 2.75rem;
+}
+
+.reveal__seen {
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .setup__range {
   width: 100%;
 }

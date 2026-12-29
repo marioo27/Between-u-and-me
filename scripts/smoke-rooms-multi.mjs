@@ -121,29 +121,50 @@ async function impostorSecretsFlow() {
     }
   }
 
-  // Walk reveal order: each holder must have secret for current seat
-  const order = host.state.current.impostor.revealOrder;
-  for (let i = 0; i < order.length; i++) {
-    if (i > 0) {
-      await host.emit('game:action', { code, action: 'nextReveal' });
-      await waitFor(
-        () => host.state.current.impostor.revealIndex === i,
-        `idx ${i}`,
-      );
-    }
-    const seatId = order[i];
-    const holder = clients.find((c) =>
-      c.state.current.yourSeatIds.includes(seatId),
-    );
-    assert(!!holder, `holder for ${seatId}`);
+  const foreignSeat = g1.state.current.yourSeatIds[0];
+  let foreignBlocked = false;
+  try {
+    await host.emit('game:action', {
+      code,
+      action: 'markSeen',
+      data: { seatId: foreignSeat },
+    });
+  } catch {
+    foreignBlocked = true;
+  }
+  assert(foreignBlocked, 'cannot mark another phone seat');
+
+  // Each device marks its own claimed seat, out of setup order.
+  const revealOrder = [g2, host, g1];
+  for (const holder of revealOrder) {
+    const seatId = holder.state.current.yourSeatIds[0];
     await waitFor(
       () => !!holder.state.current.impostor?.yourSecrets?.[seatId],
       `secret live ${seatId}`,
     );
     const sec = holder.state.current.impostor.yourSecrets[seatId];
     const ok = sec.isImpostor || (sec.revealWord && sec.revealWord.length > 0);
-    assert(ok, `usable secret on turn ${i} for ${holder.deviceId}`);
+    assert(ok, `usable secret for ${holder.deviceId}`);
+    await holder.emit('game:action', {
+      code,
+      action: 'markSeen',
+      data: { seatId },
+    });
+    await waitFor(
+      () => (host.state.current.impostor.seenSeatIds || []).includes(seatId),
+      `seen ${seatId}`,
+    );
   }
+  assert(
+    (host.state.current.impostor.seenSeatIds || []).length === seats.length,
+    'every seat marked seen',
+  );
+
+  await g1.emit('game:action', { code, action: 'goPlay' });
+  await waitFor(
+    () => host.state.current.impostor?.phase === 'play',
+    'impostor play',
+  );
 
   host.socket.close();
   g1.socket.close();

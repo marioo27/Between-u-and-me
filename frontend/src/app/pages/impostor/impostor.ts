@@ -29,7 +29,6 @@ import {
   ImpostorRound,
   ImpostorWordBank,
   PLAYER_NAME_MAX,
-  RevealOrderMode,
   clampSelectedImpostors,
   clipGraphemes,
   dealRound,
@@ -97,11 +96,13 @@ export class Impostor {
   protected readonly categoriesOpen = signal(false);
   protected readonly chaos = signal(false);
   protected readonly hintMode = signal<ImpostorHintMode>('hint');
-  protected readonly orderMode = signal<RevealOrderMode>('list');
   protected readonly discreet = signal(false);
   protected readonly phase = signal<Phase>('setup');
   protected readonly round = signal<ImpostorRound | null>(null);
-  protected readonly revealIndex = signal(0);
+  /** Seat id whose card is open; null while the name list is showing. */
+  protected readonly selectedRevealId = signal<string | null>(null);
+  /** Names that already finished their reveal. */
+  protected readonly seenRevealIds = signal<ReadonlySet<string>>(new Set());
   protected readonly holding = signal(false);
   /** True after the current player has opened the card at least once. */
   protected readonly hasRevealed = signal(false);
@@ -138,12 +139,15 @@ export class Impostor {
     this.categories().map((id) => ({ id, label: this.categoryLabel(id) })),
   );
 
-  protected readonly currentPlayer = computed((): DealtPlayer | null => {
+  protected readonly currentPlayer = computed((): (DealtPlayer & { id: string }) | null => {
     const round = this.round();
-    if (!round) return null;
-    const index = round.revealOrder[this.revealIndex()];
-    if (index === undefined) return null;
-    return round.players[index] ?? null;
+    const selected = this.selectedRevealId();
+    if (!round || !selected) return null;
+    const index = this.players().findIndex((p) => p.id === selected);
+    if (index < 0) return null;
+    const dealt = round.players[index];
+    if (!dealt) return null;
+    return { ...dealt, id: selected };
   });
 
   protected readonly starterName = computed(() => {
@@ -153,19 +157,16 @@ export class Impostor {
   });
 
   protected readonly isLastReveal = computed(() => {
-    const round = this.round();
-    if (!round) return false;
-    return this.revealIndex() >= round.revealOrder.length - 1;
+    const selected = this.selectedRevealId();
+    if (!selected) return false;
+    const seen = this.seenRevealIds();
+    const remaining = this.players().filter((p) => !seen.has(p.id));
+    return remaining.length === 1 && remaining[0]?.id === selected;
   });
 
-  protected readonly revealProgressLabel = computed(() => {
-    const round = this.round();
-    if (!round?.revealOrder.length) return '';
-    const current = Math.min(this.revealIndex() + 1, round.revealOrder.length);
-    return this.t()
-      .impostorRevealProgress.replace('{current}', String(current))
-      .replace('{total}', String(round.revealOrder.length));
-  });
+  protected isRevealSeen(id: string): boolean {
+    return this.seenRevealIds().has(id);
+  }
 
   protected readonly impostorNames = computed(() => {
     const round = this.round();
@@ -294,10 +295,6 @@ export class Impostor {
     this.hintMode.set(mode);
   }
 
-  protected setOrderMode(mode: RevealOrderMode): void {
-    this.orderMode.set(mode);
-  }
-
   protected startRound(): void {
     if (!this.canStart()) return;
     const cats = this.selectedCategories();
@@ -308,11 +305,12 @@ export class Impostor {
       selectedImpostors: this.selectedImpostors(),
       chaos: this.chaos(),
       hintMode: this.hintMode(),
-      orderMode: this.orderMode(),
+      orderMode: 'list',
       discreet: this.discreet(),
     });
     this.round.set(round);
-    this.revealIndex.set(0);
+    this.selectedRevealId.set(null);
+    this.seenRevealIds.set(new Set());
     this.holding.set(false);
     this.hasRevealed.set(false);
     this.impostorsShown.set(false);
@@ -339,16 +337,23 @@ export class Impostor {
     this.holding.set(false);
   }
 
+  protected pickRevealName(id: string): void {
+    if (this.seenRevealIds().has(id)) return;
+    if (!this.players().some((p) => p.id === id)) return;
+    this.selectedRevealId.set(id);
+    this.holding.set(false);
+    this.hasRevealed.set(false);
+  }
+
   protected nextReveal(): void {
     if (!this.hasRevealed()) {
       return;
     }
+    const id = this.selectedRevealId();
+    if (!id) return;
     this.holding.set(false);
-    if (this.isLastReveal()) {
-      this.phase.set('play');
-      return;
-    }
-    this.revealIndex.update((i) => i + 1);
+    this.seenRevealIds.update((seen) => new Set(seen).add(id));
+    this.selectedRevealId.set(null);
     this.hasRevealed.set(false);
   }
 
@@ -404,7 +409,8 @@ export class Impostor {
 
   protected resetToSetupKeepSettings(): void {
     this.round.set(null);
-    this.revealIndex.set(0);
+    this.selectedRevealId.set(null);
+    this.seenRevealIds.set(new Set());
     this.holding.set(false);
     this.hasRevealed.set(false);
     this.impostorsShown.set(false);

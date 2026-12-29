@@ -205,6 +205,12 @@ export class Draft {
     return this.themes().find((th) => th.id === id) ?? null;
   });
 
+  /** Theme title shown during play and summary. */
+  protected readonly playThemeTitle = computed(() => {
+    if (this.themeMode() === 'custom') return this.t().draftOwnList;
+    return this.selectedTheme()?.title ?? '';
+  });
+
   /** A few sample items from the selected pack (for setup preview). */
   protected readonly themeExamples = computed(() => {
     const theme = this.selectedTheme();
@@ -607,7 +613,7 @@ export class Draft {
           id: String(p.id || nextId('p')),
           name: String(p.name || '').slice(0, 20),
         }));
-        if (restored.length >= DRAFT_MIN_PLAYERS) {
+        if (restored.length > 0) {
           this.players.set(restored);
         }
       }
