@@ -11,7 +11,14 @@
   /* Tint lives on the page host; layer stays transparent so content never gets covered */
   background: transparent;
   /* Fade the whole motif field as one group (light/dark via token). */
-  opacity: var(--atmosphere-strength, 0.42);
+  opacity: var(--atmosphere-strength, 0.3);
+  /* Keep motifs off the reading column so copy and player rows stay clear. */
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 62% at 50% 46%,
+    transparent 0%,
+    #000 78%
+  );
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, transparent 0%, #000 78%);
 }
 
 .atmosphere__motif {

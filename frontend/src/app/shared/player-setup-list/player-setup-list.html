@@ -49,3 +49,11 @@
     </li>
   }
 </ul>
+@if (pendingUndo() && undoLabel()) {
+  <p class="player-list__undo" role="status">
+    <span>{{ removedText() }}</span>
+    <button type="button" class="player-list__undo-btn" (click)="undoRemove()">
+      {{ undoLabel() }}
+    </button>
+  </p>
+}

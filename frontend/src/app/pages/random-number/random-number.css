@@ -12,16 +12,25 @@
 .rng__bar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-sm);
   min-height: 56px;
   padding-block: var(--space-sm);
 }
 
 .rng__title {
+  flex: 1 1 auto;
   margin: 0;
   font-size: var(--text-title);
   text-align: left;
+}
+
+.rng__bands-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  cursor: pointer;
 }
 
 .rng__panel {
@@ -472,6 +481,7 @@
 
 .flip-card--open .flip-card__face--back {
   opacity: 0;
+  visibility: hidden;
   z-index: 0;
   pointer-events: none;
 }

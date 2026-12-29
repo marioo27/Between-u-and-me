@@ -25,6 +25,7 @@ Any game (or room lobby) with a **list of named players/seats** must support the
 1. **Edit name** anytime in setup (inline input).
 2. **Reorder** with drag handles on the **left**.
 3. **Remove** with **×** on the **right**.
+4. **Undo** after remove: restore the same name at the same index for a few seconds.
 
 Reuse `frontend/src/app/shared/player-setup-list/` (do not invent a one-off list). In rooms, host-only edits; sync rename/reorder/remove to all devices. Applies to Impostor, Who Am I, and **any future player-based game**.
 

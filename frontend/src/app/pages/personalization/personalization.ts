@@ -2,10 +2,11 @@ import { Component, computed, inject } from '@angular/core';
 import { Location } from '@angular/common';
 import { I18nService, type Locale } from '../../core/i18n/i18n';
 import { PreferencesService } from '../../core/preferences/preferences';
+import { HomeMark } from '../../shared/home-mark/home-mark';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 
 @Component({
-  imports: [SiteMenu],
+  imports: [SiteMenu, HomeMark],
   selector: 'app-personalization',
   styleUrl: './personalization.css',
   templateUrl: './personalization.html',

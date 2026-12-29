@@ -12,13 +12,13 @@
 .not-found__bar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-sm);
   min-height: 56px;
   padding-block: var(--space-sm);
 }
 
 .not-found__title {
+  flex: 1 1 auto;
   margin: 0;
   font-size: var(--text-title);
   text-align: left;

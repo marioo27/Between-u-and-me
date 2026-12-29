@@ -56,6 +56,15 @@
   flex: 0 0 auto;
 }
 
+@media (max-width: 40rem) {
+  .wordmark {
+    font-size: 0;
+    gap: 0;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
 .masthead__actions {
   display: flex;
   flex-wrap: nowrap;
@@ -192,9 +201,10 @@
   max-width: 100%;
   margin: 0;
   padding: 0.15em 0.2em;
-  font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+  font-size: var(--text-title);
   line-height: 1.05;
   color: var(--color-paper);
+  background: color-mix(in oklab, var(--color-ink) 55%, transparent);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   text-shadow: 0 1px 0 color-mix(in oklab, var(--color-ink) 55%, transparent);
@@ -407,9 +417,26 @@
 }
 
 .hero__title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35em;
   margin: 0;
+  max-width: none;
   font-size: var(--text-display-s);
-  max-width: 12ch;
+}
+
+.hero__title-line {
+  display: block;
+}
+
+@media (min-width: 40rem) {
+  .hero__title {
+    flex-wrap: nowrap;
+  }
+
+  .hero__title-line {
+    display: inline;
+  }
 }
 
 @media (max-width: 40rem) {
@@ -514,7 +541,7 @@
 
 .bill__title {
   margin: 0;
-  font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+  font-size: var(--text-title);
 }
 
 .bill p {
@@ -560,7 +587,7 @@
 
 .others__name {
   margin: 0;
-  font-size: clamp(1.45rem, 4vw, 2.1rem);
+  font-size: var(--text-title);
 }
 
 .others__blurb {
@@ -684,7 +711,7 @@
   }
 
   .hero__title {
-    font-size: clamp(1.75rem, 9vw, 2.5rem);
+    font-size: var(--text-display-s);
     max-width: none;
   }
 

@@ -42,16 +42,6 @@ export class CategoryTicketStrip {
       .map((c) => c.label);
   });
 
-  /** Duplicate for seamless marquee when enough tickets. */
-  protected readonly marqueeLabels = computed(() => {
-    const labels = this.selectedLabels();
-    if (labels.length === 0) return [];
-    if (labels.length < 3) return labels;
-    return [...labels, ...labels];
-  });
-
-  protected readonly shouldMarquee = computed(() => this.selectedLabels().length >= 3);
-
   protected onStripActivate(): void {
     this.openToggle.emit();
   }

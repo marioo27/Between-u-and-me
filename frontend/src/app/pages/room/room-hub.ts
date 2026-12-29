@@ -12,6 +12,7 @@ import {
   GAME_ATMOSPHERE,
   type GameAtmospherePreset,
 } from '../../shared/game-atmosphere/game-atmosphere.model';
+import { HomeMark } from '../../shared/home-mark/home-mark';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 
 function parseGame(raw: string | null | undefined): GameId | null {
@@ -20,7 +21,7 @@ function parseGame(raw: string | null | undefined): GameId | null {
 }
 
 @Component({
-  imports: [RouterLink, SiteMenu, GameAtmosphere],
+  imports: [RouterLink, SiteMenu, GameAtmosphere, HomeMark],
   selector: 'app-room-hub',
   styleUrl: './room.css',
   templateUrl: './room-hub.html',
@@ -131,8 +132,11 @@ export class RoomHub {
     this.rooms.error.set(null);
   }
 
-  protected onCodeInput(value: string): void {
-    this.joinCode.set(value.toUpperCase());
+  protected onCodeInput(value: string, input?: HTMLInputElement): void {
+    const next = value.replace(/\s+/g, '').toUpperCase().slice(0, 6);
+    this.joinCode.set(next);
+    // [value] skips the DOM write when the sanitized code did not change.
+    if (input && input.value !== next) input.value = next;
   }
 
   protected onCodeBlur(): void {

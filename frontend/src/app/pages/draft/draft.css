@@ -49,27 +49,11 @@
   height: 100%;
 }
 
-.game__back {
-  flex: 0 1 auto;
-  max-width: 36%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font: 600 var(--text-sm) / 1.2 var(--font-outlier);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-}
-
 .game__title {
   flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   text-align: right;
-  font-size: 1.5rem;
-  line-height: 1.1;
 }
 
 .game__panel {

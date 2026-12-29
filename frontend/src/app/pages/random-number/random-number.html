@@ -1,6 +1,7 @@
 <main class="rng">
   <header class="rng__bar">
     <div class="container rng__bar-inner">
+      <app-home-mark [withLabel]="false" />
       <h1 class="display rng__title">{{ t().rngTitle }}</h1>
       <app-site-menu />
     </div>
@@ -33,9 +34,12 @@
       </label>
     </div>
 
-    <section class="rng__block">
+    <details class="rng__block rng__bands">
+      <summary class="rng__bands-summary">
+        <span class="rng__heading">{{ t().rngBands }} · {{ bands().length }}</span>
+        <span class="rng__hint">{{ t().rngBandsEdit }}</span>
+      </summary>
       <div class="rng__bands-head">
-        <h2 class="rng__heading">{{ t().rngBands }}</h2>
         <button type="button" class="rng__text-btn" data-rng="fill" (click)="fillBands()">
           {{ t().rngFillBands }}
         </button>
@@ -133,7 +137,7 @@
           </div>
         </article>
       }
-    </section>
+    </details>
 
     <section class="rng__block">
       <h2 class="rng__heading">{{ t().rngCount }}</h2>

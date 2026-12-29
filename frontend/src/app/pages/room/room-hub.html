@@ -2,7 +2,11 @@
   <app-game-atmosphere [preset]="atmPreset()" />
   <header class="room__bar">
     <div class="container room__bar-inner">
-      <a class="room__back" [routerLink]="backLink()">{{ backLabel() }}</a>
+      @if (game()) {
+        <a class="room__back" [routerLink]="backLink()">{{ backLabel() }}</a>
+      } @else {
+        <app-home-mark [withLabel]="false" />
+      }
       <h1 class="display room__title">{{ t().roomTitle }}</h1>
       <app-site-menu />
     </div>
@@ -118,12 +122,12 @@
               inputmode="text"
               autocomplete="off"
               autocapitalize="characters"
-              maxlength="6"
+              maxlength="16"
               [value]="joinCode()"
               [attr.placeholder]="t().roomCodePlaceholder"
               [attr.aria-invalid]="codeTouched() && !codeReady() ? true : null"
               [attr.aria-describedby]="joinHint() ? 'room-join-hint' : null"
-              (input)="onCodeInput($any($event.target).value)"
+              (input)="onCodeInput($any($event.target).value, $any($event.target))"
               (blur)="onCodeBlur()"
               (keydown.enter)="$event.preventDefault(); join()"
             />

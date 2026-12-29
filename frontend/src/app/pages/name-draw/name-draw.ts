@@ -1,7 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../../core/i18n/i18n';
-import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
+import { HomeMark } from '../../shared/home-mark/home-mark';
+import {
+  PlayerSetupList,
+  type SetupListRestore,
+} from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   NAME_DRAW_MAX,
@@ -32,7 +36,7 @@ function clipName(value: string): string {
 }
 
 @Component({
-  imports: [RouterLink, SiteMenu, PlayerSetupList],
+  imports: [RouterLink, SiteMenu, PlayerSetupList, HomeMark],
   selector: 'app-name-draw',
   styleUrl: './name-draw.css',
   templateUrl: './name-draw.html',
@@ -100,6 +104,16 @@ export class NameDraw {
 
   protected removePerson(id: string): void {
     this.people.update((list) => list.filter((person) => person.id !== id));
+    this.onRosterChanged();
+  }
+
+  protected restorePerson(event: SetupListRestore): void {
+    this.people.update((list) => {
+      if (list.some((person) => person.id === event.player.id)) return list;
+      const next = [...list];
+      next.splice(Math.min(event.index, next.length), 0, event.player);
+      return next;
+    });
     this.onRosterChanged();
   }
 

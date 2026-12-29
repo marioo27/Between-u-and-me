@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   ElementRef,
   Injector,
   afterNextRender,
@@ -12,7 +13,10 @@ import {
 
 export type SetupListPlayer = { id: string; name: string };
 
+export type SetupListRestore = { player: SetupListPlayer; index: number };
+
 const PLAYER_NAME_MAX = 20;
+const UNDO_MS = 5000;
 
 function clipGraphemes(value: string, max: number): string {
   const chars = [...value];
@@ -27,7 +31,9 @@ function clipGraphemes(value: string, max: number): string {
 })
 export class PlayerSetupList {
   private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly listEl = viewChild<ElementRef<HTMLElement>>('list');
+  private undoTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Players currently in the list (order = play order). */
   readonly players = input.required<SetupListPlayer[]>();
@@ -41,20 +47,53 @@ export class PlayerSetupList {
   readonly emptyLabel = input('');
   /** When false, rows are read-only (guests in a room lobby). */
   readonly editable = input(true);
+  /** Undo control label. Empty hides the undo bar. */
+  readonly undoLabel = input('');
+  /** Status line after a remove, with `{name}` replaced. */
+  readonly removedLabel = input('');
 
   readonly rename = output<{ id: string; name: string }>();
   readonly remove = output<string>();
   readonly reorder = output<{ from: number; to: number }>();
+  readonly restore = output<SetupListRestore>();
 
   protected readonly nameMax = PLAYER_NAME_MAX;
   protected readonly dragFrom = signal<number | null>(null);
+  protected readonly pendingUndo = signal<SetupListRestore | null>(null);
+
+  constructor() {
+    this.destroyRef.onDestroy(() => this.clearUndoTimer());
+  }
+
+  protected removedText(): string {
+    const pending = this.pendingUndo();
+    if (!pending) return '';
+    const name = pending.player.name.length ? pending.player.name : '·';
+    const template = this.removedLabel();
+    return template ? template.replace('{name}', name) : name;
+  }
 
   protected onNameInput(id: string, value: string): void {
     this.rename.emit({ id, name: clipGraphemes(value, PLAYER_NAME_MAX) });
   }
 
   protected removePlayer(id: string): void {
+    const list = this.players();
+    const index = list.findIndex((p) => p.id === id);
+    const player = index >= 0 ? list[index] : undefined;
     this.remove.emit(id);
+    if (!player || !this.undoLabel()) return;
+    this.clearUndoTimer();
+    this.pendingUndo.set({ player, index });
+    this.undoTimer = setTimeout(() => this.pendingUndo.set(null), UNDO_MS);
+  }
+
+  protected undoRemove(): void {
+    const pending = this.pendingUndo();
+    if (!pending) return;
+    this.clearUndoTimer();
+    this.pendingUndo.set(null);
+    this.restore.emit(pending);
   }
 
   protected startReorder(index: number, event: PointerEvent): void {
@@ -85,6 +124,13 @@ export class PlayerSetupList {
 
   protected endReorder(): void {
     this.dragFrom.set(null);
+  }
+
+  private clearUndoTimer(): void {
+    if (this.undoTimer) {
+      clearTimeout(this.undoTimer);
+      this.undoTimer = null;
+    }
   }
 
   private animateReorder(mutate: () => void): void {
