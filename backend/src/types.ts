@@ -24,7 +24,7 @@ export interface ImpostorSetup {
   selectedImpostors: number;
   chaos: boolean;
   hintMode: 'none' | 'hint' | 'category';
-  orderMode: 'list' | 'random';
+  orderMode?: 'list' | 'random';
   discreet: boolean;
   locale: 'es' | 'en';
 }
@@ -39,8 +39,8 @@ export interface ImpostorSeatSecret {
 
 export interface ImpostorPublicState {
   phase: 'reveal' | 'play' | 'revealed';
-  revealIndex: number;
-  revealOrder: string[];
+  /** Seat ids that already finished their reveal. */
+  seenSeatIds: string[];
   starterSeatId: string | null;
   impostorSeatIds: string[] | null;
   setup: ImpostorSetup;

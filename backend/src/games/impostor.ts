@@ -20,7 +20,7 @@ export function startImpostorRound(room: Room, setup: ImpostorSetup): void {
     selectedImpostors: setup.selectedImpostors,
     chaos: setup.chaos,
     hintMode: setup.hintMode,
-    orderMode: setup.orderMode,
+    orderMode: setup.orderMode ?? 'list',
     discreet: setup.discreet,
   });
 
@@ -36,7 +36,6 @@ export function startImpostorRound(room: Room, setup: ImpostorSetup): void {
     });
   });
 
-  const revealOrder = dealt.revealOrder.map((i) => room.seats[i]!.id);
   const starterSeatId = room.seats[dealt.starterIndex]?.id ?? null;
 
   room.impostor = {
@@ -44,8 +43,7 @@ export function startImpostorRound(room: Room, setup: ImpostorSetup): void {
     secrets,
     public: {
       phase: 'reveal',
-      revealIndex: 0,
-      revealOrder,
+      seenSeatIds: [],
       starterSeatId,
       impostorSeatIds: null,
       setup,
@@ -55,20 +53,31 @@ export function startImpostorRound(room: Room, setup: ImpostorSetup): void {
   room.claims.clear();
 }
 
-export function impostorAdvanceReveal(room: Room): void {
+export function impostorMarkSeen(room: Room, seatId: string): void {
   const imp = room.impostor;
-  if (!imp || imp.public.phase !== 'reveal') return;
-  if (imp.public.revealIndex >= imp.public.revealOrder.length - 1) {
-    imp.public.phase = 'play';
-    room.phase = 'playing';
-    return;
+  if (!imp || imp.public.phase !== 'reveal') {
+    throw new Error('Not revealing');
   }
-  imp.public.revealIndex += 1;
+  if (!room.seats.some((s) => s.id === seatId)) {
+    throw new Error('Unknown seat');
+  }
+  if (imp.public.seenSeatIds.includes(seatId)) {
+    throw new Error('Already seen');
+  }
+  imp.public.seenSeatIds = [...imp.public.seenSeatIds, seatId];
+}
+
+export function impostorAllSeen(room: Room): boolean {
+  const seen = new Set(room.impostor?.public.seenSeatIds ?? []);
+  return room.seats.length > 0 && room.seats.every((s) => seen.has(s.id));
 }
 
 export function impostorGoPlay(room: Room): void {
   const imp = room.impostor;
   if (!imp) return;
+  if (!impostorAllSeen(room)) {
+    throw new Error('Everyone must see their card first');
+  }
   imp.public.phase = 'play';
   room.phase = 'playing';
 }

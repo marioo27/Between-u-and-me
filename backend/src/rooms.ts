@@ -2,8 +2,9 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { GameId, ImpostorSetup, PublicRoomState, Room, Seat } from './types.js';
 import { initNhie, nhieNext, nhiePublic } from './games/nhie.js';
 import {
-  impostorAdvanceReveal,
+  impostorAllSeen,
   impostorGoPlay,
+  impostorMarkSeen,
   impostorReveal,
   impostorSecretsFor,
   startImpostorRound,
@@ -333,11 +334,22 @@ export function gameAction(
   }
 
   if (room.game === 'impostor') {
-    if (action === 'nextReveal') {
-      if (!isHostSocket(room, socketId)) throw new Error('Only host advances');
-      impostorAdvanceReveal(room);
+    if (action === 'markSeen') {
+      const deviceId = deviceOf(room, socketId);
+      if (!deviceOnline(room, deviceId)) throw new Error('Not in room');
+      const seatId = String(data?.seatId ?? '');
+      const yourSeats = new Set(room.claims.get(deviceId) ?? []);
+      if (!yourSeats.has(seatId)) throw new Error('Seat not yours');
+      impostorMarkSeen(room, seatId);
     } else if (action === 'goPlay') {
-      if (!isHostSocket(room, socketId)) throw new Error('Only host advances');
+      const deviceId = deviceOf(room, socketId);
+      if (!deviceOnline(room, deviceId)) throw new Error('Not in room');
+      if ((room.claims.get(deviceId) ?? []).length === 0) {
+        throw new Error('Not in room');
+      }
+      if (!impostorAllSeen(room)) {
+        throw new Error('Everyone must see their card first');
+      }
       impostorGoPlay(room);
     } else if (action === 'revealImpostors') {
       if (!isHostSocket(room, socketId)) throw new Error('Only host reveals');

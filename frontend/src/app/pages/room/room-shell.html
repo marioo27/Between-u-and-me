@@ -120,16 +120,6 @@
                 </button>
               </div>
 
-              <h2 class="room__heading">{{ t().impostorOrder }}</h2>
-              <div class="room__chips">
-                <button type="button" class="chip" [class.chip--active]="orderMode() === 'list'" [attr.aria-pressed]="orderMode() === 'list'" (click)="setOrderMode('list')">
-                  {{ t().impostorOrderList }}
-                </button>
-                <button type="button" class="chip" [class.chip--active]="orderMode() === 'random'" [attr.aria-pressed]="orderMode() === 'random'" (click)="setOrderMode('random')">
-                  {{ t().impostorOrderRandom }}
-                </button>
-              </div>
-
               <label class="room__check">
                 <input type="checkbox" [checked]="discreet()" (change)="discreet.set($any($event.target).checked)" />
                 <span><strong>{{ t().impostorDiscreet }}</strong> — {{ t().impostorDiscreetHint }}</span>
@@ -226,74 +216,90 @@
       @if (st.game === 'impostor' && (st.phase === 'playing' || st.phase === 'claim') && st.impostor; as imp) {
         @if (imp.phase === 'reveal' && st.phase === 'playing') {
           @if (currentRevealSeatId(); as rid) {
-            <p class="room__progress">
-              {{
-                t()
-                  .impostorRevealProgress.replace('{current}', '' + (imp.revealIndex + 1))
-                  .replace('{total}', '' + imp.revealOrder.length)
-              }}
-            </p>
             <p class="room__hint">{{ t().impostorPassTo }}</p>
             <p class="display room__phrase">{{ seatName()(rid) }}</p>
-            @if (isYourRevealTurn()) {
+            <button
+              type="button"
+              class="flip-card"
+              [class.flip-card--open]="holding()"
+              [attr.aria-label]="
+                holding() ? null : seatName()(rid) + '. ' + t().impostorHold
+              "
+              (pointerdown)="holdStart($event)"
+              (pointerup)="holdEnd()"
+              (pointercancel)="holdEnd()"
+            >
+              <span class="flip-card__face flip-card__face--back" [attr.aria-hidden]="holding() ? true : null">
+                <span class="flip-card__name">{{ seatName()(rid) }}</span>
+                <span class="flip-card__hold">{{ t().impostorHold }}</span>
+              </span>
+              <span class="flip-card__face flip-card__face--front" [attr.aria-hidden]="holding() ? null : true">
+                @if (secretFor(rid); as sec) {
+                  @if (sec.isImpostor) {
+                    <span class="flip-card__role flip-card__role--impostor">{{ t().impostorRoleImpostor }}</span>
+                    @if (sec.revealHintMode === 'hint' && sec.revealHintWord) {
+                      <span class="flip-card__meta">{{ t().impostorHintLabel }}: {{ sec.revealHintWord }}</span>
+                    }
+                    @if (sec.revealHintMode === 'category') {
+                      <span class="flip-card__meta">{{ t().impostorCategoryLabel }}: {{ categoryLabel(sec.revealCategory ?? '') }}</span>
+                    }
+                  } @else if (sec.revealWord) {
+                    <span class="flip-card__word">{{ sec.revealWord }}</span>
+                  } @else {
+                    <span class="flip-card__meta">{{ t().impostorError }}</span>
+                  }
+                } @else {
+                  <span class="flip-card__meta">{{ t().whoamiClaimFirst }}</span>
+                }
+              </span>
+            </button>
+            @if (!hasRevealed()) {
+              <p class="room__hint">{{ t().impostorHoldBeforeNext }}</p>
+            }
+            @if (isLastReveal()) {
               <button
                 type="button"
-                class="flip-card"
-                [class.flip-card--open]="holding()"
-                [attr.aria-label]="
-                  holding() ? null : seatName()(rid) + '. ' + t().impostorHold
-                "
-                (pointerdown)="holdStart($event)"
-                (pointerup)="holdEnd()"
-                (pointercancel)="holdEnd()"
+                class="die"
+                [disabled]="!hasRevealed()"
+                (click)="goPlay()"
               >
-                <span class="flip-card__face flip-card__face--back" [attr.aria-hidden]="holding() ? true : null">
-                  <span class="flip-card__name">{{ seatName()(rid) }}</span>
-                  <span class="flip-card__hold">{{ t().impostorHold }}</span>
-                </span>
-                <span class="flip-card__face flip-card__face--front" [attr.aria-hidden]="holding() ? null : true">
-                  @if (secretFor(rid); as sec) {
-                    @if (sec.isImpostor) {
-                      <span class="flip-card__role flip-card__role--impostor">{{ t().impostorRoleImpostor }}</span>
-                      @if (sec.revealHintMode === 'hint' && sec.revealHintWord) {
-                        <span class="flip-card__meta">{{ t().impostorHintLabel }}: {{ sec.revealHintWord }}</span>
-                      }
-                      @if (sec.revealHintMode === 'category') {
-                        <span class="flip-card__meta">{{ t().impostorCategoryLabel }}: {{ categoryLabel(sec.revealCategory ?? '') }}</span>
-                      }
-                    } @else if (sec.revealWord) {
-                      <span class="flip-card__word">{{ sec.revealWord }}</span>
-                    } @else {
-                      <span class="flip-card__meta">{{ t().impostorError }}</span>
-                    }
-                  } @else {
-                    <span class="flip-card__meta">{{ t().whoamiClaimFirst }}</span>
-                  }
-                </span>
+                {{ t().impostorStart }}
               </button>
             } @else {
-              <p class="room__status">{{ t().roomWaitReveal }}</p>
+              <button
+                type="button"
+                class="die"
+                [disabled]="!hasRevealed()"
+                (click)="nextReveal()"
+              >
+                {{ t().impostorNext }}
+              </button>
             }
-            @if (st.youAreHost) {
-              @if (imp.revealIndex >= imp.revealOrder.length - 1) {
+          } @else {
+            <p class="room__hint">{{ t().impostorPickName }}</p>
+            <div class="room__chips">
+              @for (seat of st.seats; track seat.id) {
                 <button
                   type="button"
-                  class="die"
-                  [disabled]="isYourRevealTurn() && !hasRevealed()"
-                  (click)="goPlay()"
+                  class="chip"
+                  [disabled]="!canOpenRevealName(seat.id)"
+                  (click)="pickRevealName(seat.id)"
                 >
-                  {{ t().impostorStartGame }}
-                </button>
-              } @else {
-                <button
-                  type="button"
-                  class="die"
-                  [disabled]="isYourRevealTurn() && !hasRevealed()"
-                  (click)="nextReveal()"
-                >
-                  {{ t().impostorNext }}
+                  {{ seat.name }}
+                  @if (isRevealSeen(seat.id)) {
+                    <span> · {{ t().revealSeen }}</span>
+                  } @else if (!isRevealYours(seat.id)) {
+                    <span> · {{ t().revealOtherPhone }}</span>
+                  }
                 </button>
               }
+            </div>
+            @if (imp.seenSeatIds.length >= st.seats.length) {
+              <button type="button" class="die" (click)="startAfterReveal()">
+                {{ t().impostorStart }}
+              </button>
+            } @else if (!hasOpenableRevealName()) {
+              <p class="room__status">{{ t().roomWaitReveal }}</p>
             }
           }
         }

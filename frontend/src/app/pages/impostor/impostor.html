@@ -132,18 +132,6 @@
         </section>
 
         <section class="setup__block">
-          <h2 class="setup__heading">{{ t().impostorOrder }}</h2>
-          <div class="setup__chips">
-            <button type="button" class="chip" [class.chip--active]="orderMode() === 'list'" [attr.aria-pressed]="orderMode() === 'list'" (click)="setOrderMode('list')">
-              {{ t().impostorOrderList }}
-            </button>
-            <button type="button" class="chip" [class.chip--active]="orderMode() === 'random'" [attr.aria-pressed]="orderMode() === 'random'" (click)="setOrderMode('random')">
-              {{ t().impostorOrderRandom }}
-            </button>
-          </div>
-        </section>
-
-        <section class="setup__block">
           <label class="setup__check">
             <input type="checkbox" [checked]="discreet()" (change)="discreet.set($any($event.target).checked)" />
             <span>
@@ -165,9 +153,29 @@
       </div>
     }
 
+    @if (phase() === 'reveal' && !currentPlayer()) {
+      <div class="reveal">
+        <p class="reveal__progress">{{ t().impostorPickName }}</p>
+        <div class="reveal__names">
+          @for (p of players(); track p.id) {
+            <button
+              type="button"
+              class="chip reveal__name-btn"
+              [disabled]="isRevealSeen(p.id)"
+              (click)="pickRevealName(p.id)"
+            >
+              {{ p.name.length ? p.name : '·' }}
+              @if (isRevealSeen(p.id)) {
+                <span class="reveal__seen"> · {{ t().revealSeen }}</span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    }
+
     @if (phase() === 'reveal' && currentPlayer(); as player) {
       <div class="reveal">
-        <p class="reveal__progress">{{ revealProgressLabel() }}</p>
         <p class="reveal__pass">{{ t().impostorPassTo }}</p>
         <p class="display reveal__name">{{ player.name.length ? player.name : '·' }}</p>
 
@@ -222,7 +230,7 @@
             [attr.aria-describedby]="!hasRevealed() ? 'impostor-hold-hint' : null"
             (click)="goStartGame()"
           >
-            {{ t().impostorStartGame }}
+            {{ t().impostorStart }}
           </button>
         } @else {
           <button
