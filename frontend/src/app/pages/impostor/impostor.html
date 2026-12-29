@@ -136,16 +136,6 @@
             </button>
           </div>
 
-          <h2 class="setup__heading">{{ t().impostorOrder }}</h2>
-          <div class="setup__chips">
-            <button type="button" class="chip" [class.chip--active]="orderMode() === 'list'" [attr.aria-pressed]="orderMode() === 'list'" (click)="setOrderMode('list')">
-              {{ t().impostorOrderList }}
-            </button>
-            <button type="button" class="chip" [class.chip--active]="orderMode() === 'random'" [attr.aria-pressed]="orderMode() === 'random'" (click)="setOrderMode('random')">
-              {{ t().impostorOrderRandom }}
-            </button>
-          </div>
-
           <label class="setup__check">
             <input type="checkbox" [checked]="discreet()" (change)="discreet.set($any($event.target).checked)" />
             <span>
