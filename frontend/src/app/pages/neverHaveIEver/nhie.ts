@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
 import { PreferencesService } from '../../core/preferences/preferences';
 import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
+import { HomeMark } from '../../shared/home-mark/home-mark';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   atmosphereMotifs,
@@ -34,7 +35,7 @@ const PROMPT_FILES: Record<Locale, string> = {
 };
 
 @Component({
-  imports: [RouterLink, SiteMenu],
+  imports: [RouterLink, SiteMenu, HomeMark],
   selector: 'app-nhie',
   styleUrl: './nhie.css',
   templateUrl: './nhie.html',

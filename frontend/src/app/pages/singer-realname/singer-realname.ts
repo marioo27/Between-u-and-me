@@ -8,13 +8,13 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
 import { InAppBackService } from '../../core/navigation/in-app-back';
 import { PreferencesService } from '../../core/preferences/preferences';
 import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
+import { HomeMark } from '../../shared/home-mark/home-mark';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   filterArtistSuggestions,
@@ -66,7 +66,7 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 @Component({
-  imports: [RouterLink, SiteMenu, GameAtmosphere],
+  imports: [SiteMenu, GameAtmosphere, HomeMark],
   selector: 'app-singer-realname',
   styleUrl: './singer-realname.css',
   templateUrl: './singer-realname.html',

@@ -43,17 +43,35 @@
 }
 
 .room__back {
-  max-width: 36%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   font: 600 var(--text-sm) / 1.2 var(--font-outlier);
 }
 
 .room__title {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
-  font-size: var(--text-md);
-  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+.room__code-block {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: 2px solid var(--color-ink);
+  background: color-mix(in oklab, var(--color-paper) 82%, var(--surface-lift));
+}
+
+.room__code-label {
+  margin: 0;
+  color: var(--color-muted);
+  font: 600 var(--text-sm) / 1.2 var(--font-outlier);
+}
+
+.room__code-value {
+  margin: 0;
+  font-size: clamp(2.2rem, 10vw, 3.5rem);
+  letter-spacing: 0.12em;
   font-variant-numeric: slashed-zero tabular-nums;
 }
 
@@ -471,6 +489,7 @@
 
 .flip-card--open .flip-card__face--back {
   opacity: 0;
+  visibility: hidden;
   z-index: 0;
   pointer-events: none;
 }

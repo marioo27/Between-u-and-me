@@ -43,17 +43,11 @@
   height: 100%;
 }
 
-.whoami__back {
-  max-width: 36%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font: 600 var(--text-sm) / 1.2 var(--font-outlier);
-}
-
 .whoami__title {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
-  font-size: var(--text-md);
+  text-align: right;
 }
 
 .whoami__panel {

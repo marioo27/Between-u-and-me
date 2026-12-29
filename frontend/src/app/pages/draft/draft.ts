@@ -8,16 +8,17 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { I18nService, Locale } from '../../core/i18n/i18n';
 import { InAppBackService } from '../../core/navigation/in-app-back';
 import { PreferencesService } from '../../core/preferences/preferences';
 import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
+import { HomeMark } from '../../shared/home-mark/home-mark';
 import {
   PlayerSetupList,
   SetupListPlayer,
+  type SetupListRestore,
 } from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
@@ -64,7 +65,7 @@ function nextId(prefix: string): string {
 }
 
 @Component({
-  imports: [RouterLink, SiteMenu, GameAtmosphere, PlayerSetupList],
+  imports: [SiteMenu, GameAtmosphere, PlayerSetupList, HomeMark],
   selector: 'app-draft',
   styleUrl: './draft.css',
   templateUrl: './draft.html',
@@ -314,9 +315,16 @@ export class Draft {
   }
 
   protected removePlayer(id: string): void {
+    this.players.update((list) => list.filter((p) => p.id !== id));
+  }
+
+  protected restorePlayer(event: SetupListRestore): void {
     this.players.update((list) => {
-      if (list.length <= DRAFT_MIN_PLAYERS) return list;
-      return list.filter((p) => p.id !== id);
+      if (list.some((p) => p.id === event.player.id)) return list;
+      if (list.length >= DRAFT_MAX_PLAYERS) return list;
+      const next = [...list];
+      next.splice(Math.min(event.index, next.length), 0, event.player);
+      return next;
     });
   }
 
@@ -370,6 +378,15 @@ export class Draft {
 
   protected removeCustom(id: string): void {
     this.customItems.update((list) => list.filter((p) => p.id !== id));
+  }
+
+  protected restoreCustom(event: SetupListRestore): void {
+    this.customItems.update((list) => {
+      if (list.some((p) => p.id === event.player.id)) return list;
+      const next = [...list];
+      next.splice(Math.min(event.index, next.length), 0, event.player);
+      return next;
+    });
   }
 
   protected reorderCustom(event: { from: number; to: number }): void {

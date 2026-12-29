@@ -121,5 +121,9 @@ export class PreferencesService {
       delete root.dataset['reducedMotion'];
     }
     root.style.colorScheme = p.theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', p.theme === 'dark' ? '#0c121a' : '#e8e4d8');
+    }
   }
 }

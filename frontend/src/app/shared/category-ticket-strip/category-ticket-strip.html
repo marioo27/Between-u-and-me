@@ -12,11 +12,11 @@
     (click)="onStripActivate()"
   >
     <span class="cat-strip__rail">
-      <span class="cat-strip__track" [class.cat-strip__track--marquee]="shouldMarquee()">
+      <span class="cat-strip__track">
         @if (selectedLabels().length === 0) {
           <span class="cat-strip__ticket cat-strip__ticket--empty">{{ summary() }}</span>
         } @else {
-          @for (label of marqueeLabels(); track $index) {
+          @for (label of selectedLabels(); track $index) {
             <span class="cat-strip__ticket">{{ label }}</span>
           }
         }

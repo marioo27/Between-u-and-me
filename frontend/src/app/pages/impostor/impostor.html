@@ -2,7 +2,7 @@
   <app-game-atmosphere preset="impostor" />
   <header class="game__bar">
     <div class="container game__bar-inner">
-      <a class="game__back" routerLink="/">{{ t().impostorBack }}</a>
+      <app-home-mark class="page-home--compact" [label]="t().impostorBack" />
       <h1 class="display game__title">{{ t().impostorTitle }}</h1>
       <app-site-menu />
     </div>
@@ -16,7 +16,11 @@
     }
 
     @if (loadState() === 'loading') {
-      <p class="game__status" role="status">{{ t().impostorLoading }}</p>
+      <div class="load-skel" role="status">
+        <span class="sr-only">{{ t().impostorLoading }}</span>
+        <span class="load-skel__bar" aria-hidden="true"></span>
+        <span class="load-skel__card" aria-hidden="true"></span>
+      </div>
     }
     @if (loadState() === 'error') {
       <p class="game__status game__status--error" role="alert">{{ t().impostorError }}</p>
@@ -25,10 +29,10 @@
     @if (phase() === 'setup' && loadState() === 'ready') {
       <div class="setup">
         <div class="setup__tools">
-          <button type="button" class="die die--sm die--cool setup__howto" (click)="openHowTo()">
+          <button type="button" class="setup__tool-link" (click)="openHowTo()">
             {{ t().impostorHowToPlay }}
           </button>
-          <a class="die die--sm die--warm setup__room" routerLink="/room" [queryParams]="{ game: 'impostor' }">
+          <a class="setup__tool-link" routerLink="/room" [queryParams]="{ game: 'impostor' }">
             {{ t().roomPlayOnline }}
           </a>
         </div>
@@ -64,13 +68,13 @@
             [reorderLabel]="t().impostorReorder"
             [removeLabel]="t().impostorRemove"
             [nameLabel]="t().playerNameLabel"
+            [undoLabel]="t().playerUndo"
+            [removedLabel]="t().playerRemoved"
             (rename)="renamePlayer($event)"
             (remove)="removePlayerById($event)"
             (reorder)="reorderPlayers($event)"
+            (restore)="restorePlayer($event)"
           />
-          @if (players().length < 3) {
-            <p class="setup__note" id="impostor-need-players">{{ t().impostorNeedPlayers }}</p>
-          }
         </section>
 
         <section class="setup__block">
@@ -107,6 +111,10 @@
             (input)="setImpostors(+$any($event.target).value)"
           />
           <p class="setup__value">{{ selectedImpostors() }}</p>
+        </section>
+
+        <details class="setup__more">
+          <summary>{{ t().impostorMoreOptions }}</summary>
           <label class="setup__check">
             <input type="checkbox" [checked]="chaos()" (change)="chaos.set($any($event.target).checked)" />
             <span>
@@ -114,9 +122,7 @@
               — {{ t().impostorChaosHint }}
             </span>
           </label>
-        </section>
 
-        <section class="setup__block">
           <h2 class="setup__heading">{{ t().impostorHintMode }}</h2>
           <div class="setup__chips">
             <button type="button" class="chip" [class.chip--active]="hintMode() === 'none'" [attr.aria-pressed]="hintMode() === 'none'" (click)="setHintMode('none')">
@@ -129,9 +135,7 @@
               {{ t().impostorHintCategory }}
             </button>
           </div>
-        </section>
 
-        <section class="setup__block">
           <h2 class="setup__heading">{{ t().impostorOrder }}</h2>
           <div class="setup__chips">
             <button type="button" class="chip" [class.chip--active]="orderMode() === 'list'" [attr.aria-pressed]="orderMode() === 'list'" (click)="setOrderMode('list')">
@@ -141,9 +145,7 @@
               {{ t().impostorOrderRandom }}
             </button>
           </div>
-        </section>
 
-        <section class="setup__block">
           <label class="setup__check">
             <input type="checkbox" [checked]="discreet()" (change)="discreet.set($any($event.target).checked)" />
             <span>
@@ -151,17 +153,22 @@
               — {{ t().impostorDiscreetHint }}
             </span>
           </label>
-        </section>
+        </details>
 
-        <button
-          type="button"
-          class="die setup__start"
-          [disabled]="!canStart()"
-          [attr.aria-describedby]="players().length < 3 ? 'impostor-need-players' : null"
-          (click)="startRound()"
-        >
-          {{ t().impostorStart }}
-        </button>
+        <div class="setup__start-bar">
+          @if (players().length < 3) {
+            <p class="setup__note" id="impostor-need-players">{{ t().impostorNeedPlayersShort }}</p>
+          }
+          <button
+            type="button"
+            class="die setup__start"
+            [disabled]="!canStart()"
+            [attr.aria-describedby]="players().length < 3 ? 'impostor-need-players' : null"
+            (click)="startRound()"
+          >
+            {{ t().impostorStart }}
+          </button>
+        </div>
       </div>
     }
 

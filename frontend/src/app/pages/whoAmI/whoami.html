@@ -2,7 +2,7 @@
   <app-game-atmosphere preset="whoami" />
   <header class="whoami__bar">
     <div class="container whoami__bar-inner">
-      <a class="whoami__back" routerLink="/">{{ t().whoamiBack }}</a>
+      <app-home-mark class="page-home--compact" [label]="t().whoamiBack" />
       <h1 class="display whoami__title">{{ t().whoamiTitle }}</h1>
       <app-site-menu />
     </div>
@@ -16,7 +16,11 @@
     }
 
     @if (loadState() === 'loading') {
-      <p role="status">{{ t().impostorLoading }}</p>
+      <div class="load-skel" role="status">
+        <span class="sr-only">{{ t().impostorLoading }}</span>
+        <span class="load-skel__bar" aria-hidden="true"></span>
+        <span class="load-skel__card" aria-hidden="true"></span>
+      </div>
     }
     @if (loadState() === 'error') {
       <p class="whoami__error" role="alert">{{ t().impostorError }}</p>
@@ -24,10 +28,10 @@
 
     @if (phase() === 'setup' && loadState() === 'ready') {
       <div class="whoami__tools">
-        <button type="button" class="die die--sm die--cool" (click)="openHowTo()">
+        <button type="button" class="setup__tool-link" (click)="openHowTo()">
           {{ t().whoamiHowToPlay }}
         </button>
-        <a class="die die--sm die--warm whoami__room" routerLink="/room" [queryParams]="{ game: 'whoami' }">
+        <a class="setup__tool-link" routerLink="/room" [queryParams]="{ game: 'whoami' }">
           {{ t().roomPlayOnline }}
         </a>
       </div>
@@ -59,22 +63,27 @@
         [reorderLabel]="t().impostorReorder"
         [removeLabel]="t().impostorRemove"
         [nameLabel]="t().playerNameLabel"
+        [undoLabel]="t().playerUndo"
+        [removedLabel]="t().playerRemoved"
         (rename)="renamePlayer($event)"
         (remove)="removePlayerById($event)"
         (reorder)="reorderPlayers($event)"
+        (restore)="restorePlayer($event)"
       />
-      @if (players().length < 2) {
-        <p class="whoami__note" id="whoami-need-players">{{ t().whoamiNeedPlayers }}</p>
-      }
-      <button
-        type="button"
-        class="die"
-        [disabled]="!canStart()"
-        [attr.aria-describedby]="players().length < 2 ? 'whoami-need-players' : null"
-        (click)="start()"
-      >
-        {{ t().whoamiStart }}
-      </button>
+      <div class="setup__start-bar">
+        @if (players().length < 2) {
+          <p class="whoami__note" id="whoami-need-players">{{ t().whoamiNeedPlayersShort }}</p>
+        }
+        <button
+          type="button"
+          class="die"
+          [disabled]="!canStart()"
+          [attr.aria-describedby]="players().length < 2 ? 'whoami-need-players' : null"
+          (click)="start()"
+        >
+          {{ t().whoamiStart }}
+        </button>
+      </div>
     }
 
     @if (phase() === 'memorize' && currentMemorize(); as mem) {

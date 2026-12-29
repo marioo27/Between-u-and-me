@@ -17,7 +17,11 @@ import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
 import { CategoryTicketStrip } from '../../shared/category-ticket-strip/category-ticket-strip';
-import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
+import { HomeMark } from '../../shared/home-mark/home-mark';
+import {
+  PlayerSetupList,
+  type SetupListRestore,
+} from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   DealtPlayer,
@@ -55,7 +59,7 @@ const BACK_HOWTO = 'impostor-howto';
 const BACK_END = 'impostor-end';
 
 @Component({
-  imports: [RouterLink, SiteMenu, GameAtmosphere, PlayerSetupList, CategoryTicketStrip],
+  imports: [RouterLink, SiteMenu, GameAtmosphere, PlayerSetupList, CategoryTicketStrip, HomeMark],
   selector: 'app-impostor',
   styleUrl: './impostor.css',
   templateUrl: './impostor.html',
@@ -235,6 +239,16 @@ export class Impostor {
 
   protected removePlayerById(id: string): void {
     this.players.update((list) => list.filter((p) => p.id !== id));
+    this.syncImpostorSelection();
+  }
+
+  protected restorePlayer(event: SetupListRestore): void {
+    this.players.update((list) => {
+      if (list.some((p) => p.id === event.player.id)) return list;
+      const next = [...list];
+      next.splice(Math.min(event.index, next.length), 0, event.player);
+      return next;
+    });
     this.syncImpostorSelection();
   }
 

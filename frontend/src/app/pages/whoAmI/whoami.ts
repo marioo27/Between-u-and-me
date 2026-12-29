@@ -16,7 +16,11 @@ import { surfaceForTheme } from '../../core/preferences/theme-surfaces';
 import type { WhoamiCharacter } from '../../core/whoami/whoami-portrait';
 import { GameAtmosphere } from '../../shared/game-atmosphere/game-atmosphere';
 import { GAME_ATMOSPHERE } from '../../shared/game-atmosphere/game-atmosphere.model';
-import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
+import { HomeMark } from '../../shared/home-mark/home-mark';
+import {
+  PlayerSetupList,
+  type SetupListRestore,
+} from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   PortraitSize,
@@ -44,7 +48,7 @@ const BACK_HOWTO = 'whoami-howto';
 const BACK_CANCEL = 'whoami-cancel';
 
 @Component({
-  imports: [RouterLink, SiteMenu, WhoamiPortrait, GameAtmosphere, PlayerSetupList],
+  imports: [RouterLink, SiteMenu, WhoamiPortrait, GameAtmosphere, PlayerSetupList, HomeMark],
   selector: 'app-whoami',
   styleUrls: ['./whoami.css', '../../shared/whoami-portrait/whoami-seen-layout.css'],
   templateUrl: './whoami.html',
@@ -175,6 +179,15 @@ export class WhoAmI {
 
   protected removePlayerById(id: string): void {
     this.players.update((list) => list.filter((p) => p.id !== id));
+  }
+
+  protected restorePlayer(event: SetupListRestore): void {
+    this.players.update((list) => {
+      if (list.some((p) => p.id === event.player.id)) return list;
+      const next = [...list];
+      next.splice(Math.min(event.index, next.length), 0, event.player);
+      return next;
+    });
   }
 
   protected reorderPlayers(event: { from: number; to: number }): void {

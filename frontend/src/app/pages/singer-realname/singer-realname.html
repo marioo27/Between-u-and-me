@@ -2,7 +2,7 @@
   <app-game-atmosphere preset="cantante" />
   <header class="cantante__bar">
     <div class="container cantante__bar-inner">
-      <a class="cantante__back" routerLink="/">{{ t().cantanteBack }}</a>
+      <app-home-mark class="page-home--compact" [label]="t().cantanteBack" />
       <h1 class="display cantante__title">{{ t().cantanteTitle }}</h1>
       <app-site-menu />
     </div>
@@ -10,7 +10,11 @@
 
   <section class="container cantante__panel">
     @if (loadState() === 'loading') {
-      <p role="status">{{ t().cantanteLoading }}</p>
+      <div class="load-skel" role="status">
+        <span class="sr-only">{{ t().cantanteLoading }}</span>
+        <span class="load-skel__bar" aria-hidden="true"></span>
+        <span class="load-skel__card" aria-hidden="true"></span>
+      </div>
     }
     @if (loadState() === 'error') {
       <p class="cantante__error" role="alert">{{ t().cantanteError }}</p>
@@ -18,7 +22,7 @@
 
     @if (phase() === 'setup' && loadState() === 'ready') {
       <div class="cantante__tools">
-        <button type="button" class="die die--sm die--cool" (click)="openHowTo()">
+        <button type="button" class="setup__tool-link" (click)="openHowTo()">
           {{ t().cantanteHowToPlay }}
         </button>
       </div>
@@ -117,11 +121,11 @@
                   [style.--crop-h]="cropAxis(hint, 3)"
                   [attr.aria-label]="t().cantanteHintCrop"
                 >
-                  <img [src]="hint.value" alt="" />
+                  <img [src]="hint.value" [alt]="t().cantanteHintCrop" />
                 </div>
               } @else if (hint.type === 'silhouette') {
                 <div class="cantante__silhouette" [attr.aria-label]="t().cantanteHintSilhouette">
-                  <img [src]="hint.value" alt="" />
+                  <img [src]="hint.value" [alt]="t().cantanteHintSilhouette" />
                 </div>
               }
             </li>

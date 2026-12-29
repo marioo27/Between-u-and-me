@@ -12,16 +12,24 @@
 .prefs__bar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-sm);
   min-height: 56px;
   padding-block: var(--space-sm);
 }
 
 .prefs__title {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   font-size: var(--text-title);
   text-align: left;
+}
+
+@media (max-width: 40rem) {
+  .prefs__title {
+    font-size: clamp(0.88rem, 3.8vw, 1.1rem);
+    line-height: 1.15;
+  }
 }
 
 .prefs__back {

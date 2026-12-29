@@ -23,7 +23,10 @@ import {
   type GameAtmospherePreset,
 } from '../../shared/game-atmosphere/game-atmosphere.model';
 import { CategoryTicketStrip } from '../../shared/category-ticket-strip/category-ticket-strip';
-import { PlayerSetupList } from '../../shared/player-setup-list/player-setup-list';
+import {
+  PlayerSetupList,
+  type SetupListRestore,
+} from '../../shared/player-setup-list/player-setup-list';
 import { SiteMenu } from '../../shared/site-menu/site-menu';
 import {
   PortraitSize,
@@ -91,6 +94,8 @@ export class RoomShell implements OnInit, OnDestroy {
   protected readonly holding = signal(false);
   protected readonly hasRevealed = signal(false);
   protected readonly leaveConfirm = signal<'idle' | 'one' | 'two'>('idle');
+  protected readonly copyState = signal<'idle' | 'copied' | 'failed'>('idle');
+  private copyTimer: ReturnType<typeof setTimeout> | null = null;
   protected readonly rerollTargetId = signal<string | null>(null);
 
   protected readonly categories = signal<string[]>([]);
@@ -242,6 +247,7 @@ export class RoomShell implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.copyTimer) clearTimeout(this.copyTimer);
     this.inAppBack.detach();
     // Leaving /room/:code (Inicio, another game, refresh) must drop presence.
     // Resume tokens stay so a refresh can rejoin the same seat.
@@ -311,6 +317,48 @@ export class RoomShell implements OnInit, OnDestroy {
 
   protected async removeSeat(id: string): Promise<void> {
     await this.rooms.removeSeat(id);
+  }
+
+  protected async restoreSeat(event: SetupListRestore): Promise<void> {
+    await this.rooms.addSeat(event.player.name);
+    const seats = this.state()?.seats;
+    if (!seats || seats.length < 2) return;
+    const last = seats[seats.length - 1];
+    if (!last) return;
+    const ids = seats.map((s) => s.id).filter((id) => id !== last.id);
+    ids.splice(Math.min(event.index, ids.length), 0, last.id);
+    await this.rooms.reorderSeats(ids);
+  }
+
+  protected async copyCode(): Promise<void> {
+    const code = this.state()?.code;
+    if (!code) return;
+    const copied = (await this.writeClipboard(code)) || this.copyFallback(code);
+    this.copyState.set(copied ? 'copied' : 'failed');
+    if (this.copyTimer) clearTimeout(this.copyTimer);
+    this.copyTimer = setTimeout(() => this.copyState.set('idle'), 2400);
+  }
+
+  private async writeClipboard(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private copyFallback(text: string): boolean {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    const copied = document.execCommand('copy');
+    area.remove();
+    return copied;
   }
 
   protected async renameSeat(event: { id: string; name: string }): Promise<void> {

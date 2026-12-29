@@ -20,7 +20,8 @@ Short map for AI agents. Project rules live in [`.cursor/rules/`](.cursor/rules/
 - In-app back (gesture / browser): `frontend/src/app/core/navigation/in-app-back.ts` — games push a layer on leave-setup so back returns to setup, not home
 - Personalization: `frontend/src/app/pages/personalization/` → `/personalizacion`
 - Credits: `frontend/src/app/pages/credits/` → `/creditos`
-- Shared player setup list: `frontend/src/app/shared/player-setup-list/`
+- Shared player setup list: `frontend/src/app/shared/player-setup-list/` (edit, left drag-reorder, right ×, undo)
+- Home mark on title-only bars: `frontend/src/app/shared/home-mark/`
 - Prod API URL: `frontend/src/environments/environment.prod.ts` → `https://between-u-and-me.onrender.com`
 
 ## Deploy
@@ -35,7 +36,7 @@ Short map for AI agents. Project rules live in [`.cursor/rules/`](.cursor/rules/
 2. **Docs**: if code contradicts or outgrows README/docs, warn and get confirmation before editing docs.
 3. Prefer small, reversible edits; no secrets; no push unless asked.
 4. **Tone**: explain what you did at a high level (what/why). Not just “Hecho” + file bullets; more detail only if asked.
-5. **Player games**: any new/changed game with named players uses the shared setup list — edit names, left drag-reorder, right × remove (`frontend/src/app/shared/player-setup-list/`). Same in room lobbies (host + sync).
+5. **Player games**: any new/changed game with named players uses the shared setup list — edit names, left drag-reorder, right × remove, undo after remove (`frontend/src/app/shared/player-setup-list/`). Same in room lobbies (host + sync).
 6. **Shared fame bank**: any person/famous character added to another game must also land in Who Am I (4 banks + good portrait per `WHOAMI_PORTRAIT_RULES.md`) in the same change. Exception: Pokémon — only a few iconic ones in Who Am I; full Pokédex stays in the Pokémon game.
 
 ## Re-runnable QA plan

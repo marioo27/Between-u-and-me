@@ -153,7 +153,7 @@ En smoke, juegos locales y **cada N=1…5**: ninguna sesión se queda en blanco 
 Más allá del Hybrid QA viejo:
 
 - Consistencia bancos front+back (conteo ~portraits).
-- Sync rename/reorder/remove host-only en player-setup-list.
+- Sync rename/reorder/remove host-only en player-setup-list. Tras quitar, Deshacer restaura el mismo índice unos segundos.
 - Reconnect / refresh mid-game.
 - Cambio ES↔EN mid-flow.
 - Rutas rotas / deep links.
@@ -199,8 +199,8 @@ No implementar hasta que Mario apruebe.
 Informe único del modo pedido, sin diffs:
 
 - **TODO:** fallos graves primero; (a)–(k); E1; E2; seguridad; recomendaciones agrupadas.
-- **ESTÉTICA:** E1 y E2 en bloques separados.
-- **ESTÉTICA-E1:** solo estado actual.
+- **ESTÉTICA:** resumen y 5 fallos más graves; E1 y E2 en bloques separados; arreglos de E2 por impacto; si el look es genérico, 2–3 direcciones.
+- **ESTÉTICA-E1:** resumen, 5 fallos y estado actual. Sin rediseño.
 - **ESTÉTICA-E2:** solo propuestas (con E1 previa si hacía falta).
 - **SEGURIDAD:** solo el informe de [`analisis-seguridad.md`](analisis-seguridad.md).
 

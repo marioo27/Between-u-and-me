@@ -1,6 +1,7 @@
 <main class="names">
   <header class="names__bar">
     <div class="container names__bar-inner">
+      <app-home-mark [withLabel]="false" />
       <h1 class="display names__title">{{ t().namesTitle }}</h1>
       <app-site-menu />
     </div>
@@ -47,9 +48,12 @@
         [reorderLabel]="t().namesReorder"
         [removeLabel]="t().namesRemove"
         [nameLabel]="t().playerNameLabel"
+        [undoLabel]="t().playerUndo"
+        [removedLabel]="t().playerRemoved"
         (rename)="renamePerson($event)"
         (remove)="removePerson($event)"
         (reorder)="reorderPeople($event)"
+        (restore)="restorePerson($event)"
       />
       @if (!canAct()) {
         <p class="names__hint">{{ t().namesNeed }}</p>

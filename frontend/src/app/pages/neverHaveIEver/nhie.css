@@ -1,7 +1,7 @@
 :host {
   display: flex;
   flex-direction: column;
-  min-height: 100%;
+  min-height: 100dvh;
   --atmosphere-paper: var(--color-paper);
   --atmosphere-ink: var(--color-muted);
   background: var(--atmosphere-paper);
@@ -29,7 +29,7 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  min-height: 100%;
+  min-height: 100dvh;
   background: transparent;
   color: var(--color-ink);
 }
@@ -42,6 +42,13 @@
   overflow: hidden;
   pointer-events: none;
   background: var(--atmosphere-paper);
+  opacity: var(--atmosphere-strength, 0.3);
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 62% at 50% 46%,
+    transparent 0%,
+    #000 78%
+  );
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, transparent 0%, #000 78%);
 }
 
 .atmosphere__motif {
@@ -51,7 +58,7 @@
   width: var(--size);
   height: var(--size);
   color: var(--atmosphere-ink);
-  opacity: 0.42;
+  opacity: 1;
   /* Separate transform bits so the float path actually animates */
   translate: -50% -50%;
   rotate: 0deg;
@@ -132,32 +139,11 @@
   box-sizing: border-box;
 }
 
-.game__back {
-  flex: 0 1 auto;
-  max-width: 36%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font: 600 var(--text-sm) / 1.2 var(--font-outlier);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--color-accent);
-  text-underline-offset: 0.2em;
-}
-
-.game__back:hover {
-  text-decoration-color: var(--color-ink);
-}
-
 .game__title {
   flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   text-align: right;
-  font-size: 1.5rem;
-  line-height: 1.1;
 }
 
 .game__panel {
@@ -435,7 +421,7 @@
   .atmosphere__motif {
     width: calc(var(--size) * 0.75);
     height: calc(var(--size) * 0.75);
-    opacity: 0.34;
+    opacity: 1;
   }
 }
 

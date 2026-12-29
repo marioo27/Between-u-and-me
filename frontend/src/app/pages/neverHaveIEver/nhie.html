@@ -155,7 +155,7 @@
 
   <header class="game__bar">
     <div class="container game__bar-inner">
-      <a class="game__back" routerLink="/">{{ t().nhieBack }}</a>
+      <app-home-mark class="page-home--compact" [label]="t().nhieBack" />
       <h1 class="display game__title">{{ t().nhieTitle }}</h1>
       <app-site-menu />
     </div>
@@ -163,7 +163,11 @@
 
   <section class="game__panel container">
     @if (loadState() === 'loading') {
-      <p class="game__status" role="status">{{ t().nhieLoading }}</p>
+      <div class="load-skel" role="status">
+        <span class="sr-only">{{ t().nhieLoading }}</span>
+        <span class="load-skel__bar" aria-hidden="true"></span>
+        <span class="load-skel__card" aria-hidden="true"></span>
+      </div>
     }
 
     @if (loadState() === 'error') {
@@ -174,10 +178,10 @@
 
     @if (loadState() === 'ready') {
       <div class="game__tools">
-        <button type="button" class="die die--sm die--cool game__howto" (click)="openHowTo()">
+        <button type="button" class="setup__tool-link" (click)="openHowTo()">
           {{ t().menuHowToPlay }}
         </button>
-        <a class="die die--sm die--warm game__room" routerLink="/room" [queryParams]="{ game: 'nhie' }">
+        <a class="setup__tool-link" routerLink="/room" [queryParams]="{ game: 'nhie' }">
           {{ t().roomPlayOnline }}
         </a>
       </div>

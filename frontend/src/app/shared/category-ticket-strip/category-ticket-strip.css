@@ -29,7 +29,6 @@
 .cat-strip__rail {
   display: block;
   min-width: 0;
-  overflow: hidden;
 }
 
 .cat-strip__track {
@@ -39,26 +38,6 @@
   padding: 0.15rem 0;
   width: 100%;
   box-sizing: border-box;
-}
-
-.cat-strip__track--marquee {
-  flex-wrap: nowrap;
-  width: max-content;
-  animation: cat-strip-marquee 36s linear infinite;
-}
-
-.cat-strip__hit:hover .cat-strip__track--marquee,
-.cat-strip__hit:focus-visible .cat-strip__track--marquee {
-  animation-play-state: paused;
-}
-
-@keyframes cat-strip-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 .cat-strip__ticket {
@@ -178,10 +157,3 @@
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cat-strip__track--marquee {
-    animation: none;
-    flex-wrap: wrap;
-    width: 100%;
-  }
-}

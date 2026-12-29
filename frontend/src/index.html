@@ -10,6 +10,23 @@
       content="Between U & Me — el almacén de juegos entre amigos."
     />
     <meta name="theme-color" content="#e8e4d8" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('bum-prefs');
+          var theme = 'light';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.theme === 'dark') theme = 'dark';
+          }
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c121a' : '#e8e4d8');
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Between U & Me" />
     <meta property="og:title" content="Between U & Me" />

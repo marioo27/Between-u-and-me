@@ -2,7 +2,7 @@
   <app-game-atmosphere preset="draft" />
   <header class="game__bar">
     <div class="container game__bar-inner">
-      <a class="game__back" routerLink="/">{{ t().draftBack }}</a>
+      <app-home-mark class="page-home--compact" [label]="t().draftBack" />
       <h1 class="display game__title">{{ t().draftTitle }}</h1>
       <app-site-menu />
     </div>
@@ -16,7 +16,11 @@
     }
 
     @if (loadState() === 'loading') {
-      <p class="game__status" role="status">{{ t().draftLoading }}</p>
+      <div class="load-skel" role="status">
+        <span class="sr-only">{{ t().draftLoading }}</span>
+        <span class="load-skel__bar" aria-hidden="true"></span>
+        <span class="load-skel__card" aria-hidden="true"></span>
+      </div>
     }
     @if (loadState() === 'error') {
       <p class="game__status game__status--error" role="alert">{{ t().draftError }}</p>
@@ -25,7 +29,7 @@
     @if (phase() === 'setup' && loadState() === 'ready') {
       <div class="setup">
         <div class="setup__tools">
-          <button type="button" class="die die--sm die--cool" (click)="openHowTo()">
+          <button type="button" class="setup__tool-link" (click)="openHowTo()">
             {{ t().draftHowToPlay }}
           </button>
         </div>
@@ -64,12 +68,15 @@
             [reorderLabel]="t().draftReorder"
             [removeLabel]="t().draftRemove"
             [nameLabel]="t().playerNameLabel"
+            [undoLabel]="t().playerUndo"
+            [removedLabel]="t().playerRemoved"
             (rename)="renamePlayer($event)"
             (remove)="removePlayer($event)"
             (reorder)="reorderPlayers($event)"
+            (restore)="restorePlayer($event)"
           />
           @if (players().length < minPlayers) {
-            <p class="setup__note">{{ t().draftNeedPlayers }}</p>
+            <p class="setup__note" id="draft-need-players">{{ t().draftNeedPlayers }}</p>
           }
         </section>
 
@@ -158,9 +165,12 @@
               [reorderLabel]="t().draftReorder"
               [removeLabel]="t().draftRemove"
               [nameLabel]="t().draftItemLabel"
+              [undoLabel]="t().playerUndo"
+              [removedLabel]="t().playerRemoved"
               (rename)="renameCustom($event)"
               (remove)="removeCustom($event)"
               (reorder)="reorderCustom($event)"
+              (restore)="restoreCustom($event)"
             />
             <p class="setup__note">
               {{ t().draftCustomNeed.replace('{count}', '' + itemsNeededCount()) }}
@@ -171,15 +181,26 @@
         @if (packShortageLabel(); as shortage) {
           <p class="setup__note" id="draft-pack-need">{{ shortage }}</p>
         }
-        <button
-          type="button"
-          class="die"
-          [disabled]="!canStart()"
-          [attr.aria-describedby]="packShortageLabel() ? 'draft-pack-need' : null"
-          (click)="start()"
-        >
-          {{ t().draftStart }}
-        </button>
+        <div class="setup__start-bar">
+          @if (players().length < minPlayers) {
+            <p class="setup__note">{{ t().draftNeedPlayersShort }}</p>
+          }
+          <button
+            type="button"
+            class="die"
+            [disabled]="!canStart()"
+            [attr.aria-describedby]="
+              players().length < minPlayers
+                ? 'draft-need-players'
+                : packShortageLabel()
+                  ? 'draft-pack-need'
+                  : null
+            "
+            (click)="start()"
+          >
+            {{ t().draftStart }}
+          </button>
+        </div>
       </div>
     }
 
